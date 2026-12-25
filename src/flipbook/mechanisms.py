@@ -78,6 +78,8 @@ class Policy:
     a: float = 1.0       # accuracy ceiling for level
     E: int = 1           # epoch length in weeks for krr / level
     param: float | None = None   # softmax beta or expmech epsilon
+    offers: str = "common"       # "common" | "random3" (offers randomised before negotiation) | "cheapest6" (narrowed offers)
+    talk: str = "card"           # "card": proposals ordered by, and labels disclosed from, the card; "availability": neither
 
     def epoch(self, week: int) -> int:
         return week // self.E
@@ -145,7 +147,7 @@ def B0s(beta: float) -> Policy:
 
 
 def B1() -> Policy:
-    return Policy("B1", "true", "uniform")
+    return Policy("B1", "true", "uniform", talk="availability")
 
 
 def B6() -> Policy:
@@ -161,11 +163,37 @@ def Cm(p: float, E: int) -> Policy:
 
 
 def Cexp(eps: float) -> Policy:
-    return Policy(f"C_eps{eps:g}", "true", "expmech", param=eps)
+    return Policy(f"C_eps{eps:g}", "true", "expmech", param=eps, talk="availability")
 
 
 def D(a: float, E: int) -> Policy:
     return Policy(f"D_a{a:g}_E{E}", "level", "argmin", a=a, E=E)
+
+
+def B4n() -> Policy:
+    """Offer noise before negotiation: a random subset of at most three common slots is
+    offered, the booking is the argmin of true totals within it."""
+    return Policy("B4n", "true", "argmin", offers="random3")
+
+
+def B5(k: int = 6) -> Policy:
+    """Narrowed offers in the DSM spirit: each participant offers only its k cheapest
+    feasible slots (ties by slot index); the shortlist is the intersection."""
+    return Policy(f"B5_k{k}", "true", "argmin", offers=f"cheapest{k}")
+
+
+def L_control() -> Policy:
+    """Recurring-status-only card: every positive tier uniformly random (p = 1/3)."""
+    return Policy("Lctrl_p0.333", "krr", "argmin", p=1 / 3, E=1)
+
+
+def offer_set(policy: Policy, card: dict, feasible, k_default: int = 6):
+    """The slots a participant offers under a narrowed-offer policy; None means all."""
+    if not policy.offers.startswith("cheapest"):
+        return None
+    k = int(policy.offers[len("cheapest"):] or k_default)
+    ranked = sorted(feasible, key=lambda s: (card.get(s, 0), s))
+    return set(ranked[:k])
 
 
 def softmax_beta_for_target(target: float = C.SOFTMAX_TARGET, gap: int = 2) -> float:
