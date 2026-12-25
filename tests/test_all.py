@@ -251,3 +251,27 @@ def test_decision_floor_terms_two_slot():
         rec = simulate(g, M.B0(), "natural")
         Ds = [D for _, D in decision_floor_terms(rec, g, t, 0)]
         assert Ds == [max(0, 2 - abs(d))] * 5
+
+
+# ----------------------------------------------------------------------------- robustness
+def test_attack_workload_forces_the_pair():
+    from flipbook.robust05 import attack_workload
+    g = rota.make_group(3, "base", weeks=4)
+    for focal in g["users"]:
+        ga = attack_workload(g, focal)
+        rec = simulate(ga, M.B0(), "attack")
+        for wk in rec["weeks"]:
+            assert len(wk["decisions"]) == 1
+            assert wk["decisions"][0]["shortlist"] == sorted(ga["profiles"][focal]["pair"])
+            assert focal in wk["decisions"][0]["participants"]
+
+
+def test_make_group_sizes_default_to_the_suite():
+    import json
+    a = rota.make_group(5, "base", weeks=3)
+    b = rota.make_group(5, "base", weeks=3, users=C.USERS_PER_GROUP, meetings_per_week=C.MEETINGS_PER_WEEK,
+                        blocked_per_week=C.BLOCKED_PER_WEEK, participants=C.PARTICIPANTS)
+    assert json.dumps(rota._jsonable(a), sort_keys=True) == json.dumps(rota._jsonable(b), sort_keys=True)
+    c = rota.make_group(5, "base", weeks=3, users=8, meetings_per_week=5, blocked_per_week=8)
+    assert len(c["users"]) == 8 and len(c["weeks"]["natural"][0]["meetings"]) == 5
+    assert all(len(b_) == 8 for b_ in c["weeks"]["natural"][0]["blocked"].values())

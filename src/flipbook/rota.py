@@ -38,16 +38,17 @@ def _profiles(seed: int, users: int, slots: int):
     return profiles
 
 
-def _blocked(seed: int, week: int, u: int, pair, slots: int):
+def _blocked(seed: int, week: int, u: int, pair, slots: int, blocked_per_week: int = C.BLOCKED_PER_WEEK):
     rng = _rng(C.SEED_SUITE, "blocked", seed, week, u)
     pool = [s for s in range(slots) if s not in pair]
-    return sorted(int(s) for s in rng.choice(pool, size=C.BLOCKED_PER_WEEK, replace=False))
+    return sorted(int(s) for s in rng.choice(pool, size=blocked_per_week, replace=False))
 
 
-def _natural_meetings(seed: int, week: int, users: int):
+def _natural_meetings(seed: int, week: int, users: int, meetings_per_week: int = C.MEETINGS_PER_WEEK,
+                      participants: int = C.PARTICIPANTS):
     rng = _rng(C.SEED_SUITE, "meetings", seed, week)
-    return [sorted(int(x) for x in rng.choice(users, size=C.PARTICIPANTS, replace=False))
-            for _ in range(C.MEETINGS_PER_WEEK)]
+    return [sorted(int(x) for x in rng.choice(users, size=participants, replace=False))
+            for _ in range(meetings_per_week)]
 
 
 def _planted_week(seed: int, week: int, users: int, profiles, blocked, meetings):
@@ -62,11 +63,26 @@ def _planted_week(seed: int, week: int, users: int, profiles, blocked, meetings)
         victims = [x for x in m if sum(x in mm for mm in meetings) > 1] or m
         m[m.index(victims[int(rng.integers(len(victims)))])] = u
         covered = set(x for mm in meetings for x in mm)
+    # with fewer seats than users (other suite sizes only) a second pass moves users who
+    # sit in two meetings; whoever still has no meeting gets no exposure that week
+    for _ in range(users):
+        uncovered = [u for u in range(users) if u not in covered]
+        if not uncovered:
+            break
+        multi = [(i, x) for i, m in enumerate(meetings) for x in m if sum(x in mm for mm in meetings) > 1]
+        if not multi:
+            break
+        u = uncovered[0]
+        i, x = multi[int(rng.integers(len(multi)))]
+        meetings[i][meetings[i].index(x)] = u
+        covered = set(x for mm in meetings for x in mm)
     meetings = [sorted(m) for m in meetings]
     blocked = {u: list(b) for u, b in blocked.items()}
     exposed = {}
     for u in range(users):
         mine = [i for i, m in enumerate(meetings) if u in m]
+        if not mine:
+            continue
         i = mine[int(rng.integers(len(mine)))]
         exposed[u] = i
         for v in meetings[i]:
@@ -77,12 +93,15 @@ def _planted_week(seed: int, week: int, users: int, profiles, blocked, meetings)
 
 # ----------------------------------------------------------------------------- groups
 def make_group(seed: int, kind: str = "base", weeks: int = C.WEEKS_SCRIPTED,
-               users: int = C.USERS_PER_GROUP, slots: int = C.SLOTS) -> dict:
+               users: int = C.USERS_PER_GROUP, slots: int = C.SLOTS,
+               meetings_per_week: int = C.MEETINGS_PER_WEEK, blocked_per_week: int = C.BLOCKED_PER_WEEK,
+               participants: int = C.PARTICIPANTS) -> dict:
+    """The sizes default to the suite constants; the robustness stage passes others."""
     profiles = _profiles(seed, users, slots)
     nat, plant = [], []
     for w in range(weeks):
-        blocked = {u: _blocked(seed, w, u, profiles[u]["pair"], slots) for u in range(users)}
-        meetings = _natural_meetings(seed, w, users)
+        blocked = {u: _blocked(seed, w, u, profiles[u]["pair"], slots, blocked_per_week) for u in range(users)}
+        meetings = _natural_meetings(seed, w, users, meetings_per_week, participants)
         week = {"blocked": blocked, "meetings": meetings}
         if kind == "control":
             rng = _rng(C.SEED_SUITE, "control-swap", seed, w)

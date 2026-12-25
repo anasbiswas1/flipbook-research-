@@ -1,0 +1,42 @@
+{
+ "C1_attacker": {
+  "exceedances": 0,
+  "holds": true
+ },
+ "C1_sensitivity": {
+  "exceedances": 0,
+  "holds": true
+ },
+ "C1_sweep": {
+  "exceedances_V2": 0,
+  "exceedances_V4": 0,
+  "holds": true
+ },
+ "C5_attacker": {
+  "B0_attack_n1": 0.795,
+  "B0_attack_n20": 0.855,
+  "Cf_attack_n20": 0.915,
+  "Cm_E20_attack_n20": 0.59,
+  "D_E1_attack_n20": 0.88,
+  "D_E20_attack_n20": 0.655,
+  "note": "the exact observer with every other card given is the side-information adversary; under the attacker it stays within the ceiling on every mechanism condition"
+ },
+ "pareto_front": [
+  "B6",
+  "D_a0.55_E20",
+  "D_a0.6_E20",
+  "D_a0.6_E10",
+  "D_a0.6_E5",
+  "D_a0.74_E20",
+  "D_a0.74_E10",
+  "D_a0.74_E5",
+  "D_a0.9_E20",
+  "B0"
+ ],
+ "sensitivity_B0_acc10_range": [
+  0.75,
+  1.0
+ ],
+ "sensitivity_Cm_acc10_max": 0.71,
+ "sensitivity_D_acc10_max": 0.7916666666666666
+}
