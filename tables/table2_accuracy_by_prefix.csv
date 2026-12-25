@@ -1,0 +1,41 @@
+workload,condition,1 weeks,5 weeks,10 weeks,20 weeks
+natural,Undefended argmin (B0),0.615,0.825,0.9249999999999998,0.9825
+natural,Undefended softmax (B0s),0.55,0.6549999999999999,0.795,0.8099999999999999
+natural,Availability only (B1),0.5,0.5,0.5,0.5
+natural,Offer noise (B4n),0.6125,0.7975,0.905,0.98
+natural,Narrowed offers (B5),0.5549999999999999,0.74,0.8750000000000002,0.945
+natural,Indicator card (B6),0.5,0.5,0.5,0.5
+natural,"Exponential mechanism, eps = 0.5",0.505,0.53,0.53,0.5700000000000001
+natural,"Exponential mechanism, eps = 1",0.5325,0.59,0.59,0.6199999999999999
+natural,"Exponential mechanism, eps = 2",0.565,0.655,0.6699999999999999,0.7
+natural,"Fresh card, p = 0.6",0.565,0.6575,0.7324999999999999,0.79
+natural,"Stored card, p = 0.5, E = 20",0.5599999999999999,0.575,0.58,0.5875000000000001
+natural,"Stored card, p = 0.6, E = 20",0.5399999999999999,0.615,0.6399999999999999,0.6725000000000001
+natural,"Stored card, p = 0.6, E = 5",0.5575,0.6524999999999999,0.7300000000000002,0.8375
+natural,"Stored card, p = 0.75, E = 20",0.59,0.6625,0.725,0.7825
+natural,"FlipBook-D, a = 0.6, E = 20",0.53,0.55,0.57,0.575
+natural,"FlipBook-D, a = 0.74, E = 1",0.5725,0.6575,0.7325000000000002,0.8350000000000002
+natural,"FlipBook-D, a = 0.74, E = 20",0.555,0.615,0.675,0.7
+natural,"FlipBook-D, a = 0.74, E = 5",0.5799999999999998,0.6575,0.7274999999999999,0.8300000000000001
+natural,"FlipBook-D, a = 0.9, E = 20",0.6449999999999999,0.7674999999999998,0.835,0.8949999999999999
+natural,Status-only card (control),0.5,0.5,0.5,0.5
+planted,Undefended argmin (B0),0.635,0.8450000000000003,0.935,0.98
+planted,Undefended softmax (B0s),0.595,0.7500000000000001,0.78,0.8699999999999999
+planted,Availability only (B1),0.5,0.5,0.5,0.5
+planted,Offer noise (B4n),0.635,0.8699999999999998,0.9575,1.0
+planted,Narrowed offers (B5),0.52,0.57,0.6399999999999999,0.7549999999999999
+planted,Indicator card (B6),0.5,0.5,0.5,0.5
+planted,"Exponential mechanism, eps = 0.5",0.515,0.53,0.5599999999999999,0.6299999999999999
+planted,"Exponential mechanism, eps = 1",0.5475,0.575,0.61,0.6950000000000001
+planted,"Exponential mechanism, eps = 2",0.5774999999999999,0.64,0.705,0.775
+planted,"Fresh card, p = 0.6",0.54,0.655,0.7324999999999999,0.8300000000000001
+planted,"Stored card, p = 0.5, E = 20",0.5275,0.605,0.6025,0.635
+planted,"Stored card, p = 0.6, E = 20",0.5225000000000001,0.6225,0.6649999999999999,0.6875
+planted,"Stored card, p = 0.6, E = 5",0.5475,0.6125,0.6799999999999999,0.76
+planted,"Stored card, p = 0.75, E = 20",0.5675000000000001,0.7249999999999999,0.7475,0.7725000000000001
+planted,"FlipBook-D, a = 0.6, E = 20",0.515,0.5549999999999999,0.56,0.5700000000000001
+planted,"FlipBook-D, a = 0.74, E = 1",0.5849999999999999,0.7325,0.8025,0.8724999999999999
+planted,"FlipBook-D, a = 0.74, E = 20",0.565,0.6499999999999999,0.67,0.6849999999999999
+planted,"FlipBook-D, a = 0.74, E = 5",0.5624999999999999,0.6649999999999999,0.755,0.835
+planted,"FlipBook-D, a = 0.9, E = 20",0.6049999999999999,0.7724999999999999,0.8324999999999999,0.8999999999999998
+planted,Status-only card (control),0.5,0.5,0.5,0.5
