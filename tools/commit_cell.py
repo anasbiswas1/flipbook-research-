@@ -35,14 +35,17 @@ def run(cmd, check=False, **kw):
 
 
 def restore_credentials():
-    src = REPO.parent / ".git-credentials"
+    """Same convention as the other projects: the token lives in the Drive project folder,
+    under .secrets/git-credentials or as .git-credentials, and is copied to the home folder."""
     dst = Path.home() / ".git-credentials"
-    if src.exists():
-        shutil.copyfile(src, dst)
-        os.chmod(dst, 0o600)
-        print(f"credentials restored from {src}")
+    for src in (REPO.parent / ".secrets" / "git-credentials", REPO.parent / ".git-credentials"):
+        if src.exists():
+            shutil.copyfile(src, dst)
+            os.chmod(dst, 0o600)
+            print(f"credentials restored from {src}")
+            break
     else:
-        print(f"no credentials file at {src}; push will prompt or fail")
+        print(f"no credentials file under {REPO.parent}; push will prompt or fail")
     run(["git", "config", "credential.helper", "store"])
     run(["git", "config", "user.name", NAME])
     run(["git", "config", "user.email", EMAIL])
