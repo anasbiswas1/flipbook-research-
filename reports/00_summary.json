@@ -1,0 +1,32 @@
+{
+ "dev_B0_natural_accuracy_by_prefix": {
+  "acc_1": 0.578,
+  "acc_10": 0.92,
+  "acc_20": 0.983,
+  "acc_5": 0.795
+ },
+ "dev_decisive_share": {
+  "natural": 0.05953460932598746,
+  "planted": 0.04586913845287618
+ },
+ "dev_regret": {
+  "B0": 0.0,
+  "B0s_b0.549306": 0.7557142857142857,
+  "C_eps1": 1.495978835978836,
+  "Cm_p0.6_E20": 0.16849206349206353,
+  "D_a0.74_E20": 0.06079365079365079
+ },
+ "gates": {
+  "control_at_chance": true,
+  "flipbook_d_on_floor": true,
+  "pilot_ceilings": true,
+  "tests": true
+ },
+ "runtime_version": 1,
+ "suite": {
+  "base_groups": 120,
+  "control_groups": 20,
+  "weeks": 21
+ },
+ "tests_passed": true
+}

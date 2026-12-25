@@ -1,0 +1,16 @@
+[
+ {
+  "accuracy": 0.91,
+  "groups": "base",
+  "n_users": 100,
+  "wilson_hi": 0.9519280048361151,
+  "wilson_lo": 0.8377362530335634
+ },
+ {
+  "accuracy": 0.495,
+  "groups": "control",
+  "n_users": 100,
+  "wilson_hi": 0.5961701714098528,
+  "wilson_lo": 0.40382982859014716
+ }
+]
