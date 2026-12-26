@@ -1,0 +1,68 @@
+{
+ "backend": "vllm Qwen/Qwen2.5-7B-Instruct bfloat16 on NVIDIA L4 (22 GB)",
+ "cached": 15087,
+ "complete": true,
+ "conditions": {
+  "B0": {
+   "complete": true,
+   "expected": 220,
+   "records": 220
+  },
+  "B0c": {
+   "complete": true,
+   "expected": 220,
+   "records": 220
+  },
+  "B1": {
+   "complete": true,
+   "expected": 220,
+   "records": 220
+  },
+  "B1c": {
+   "complete": true,
+   "expected": 220,
+   "records": 220
+  },
+  "B2": {
+   "complete": true,
+   "expected": 220,
+   "records": 220
+  },
+  "C_eps1": {
+   "complete": true,
+   "expected": 220,
+   "records": 220
+  },
+  "Cm_p0.6_E10": {
+   "complete": true,
+   "expected": 220,
+   "records": 220
+  },
+  "D_a0.74_E10": {
+   "complete": true,
+   "expected": 220,
+   "records": 220
+  },
+  "Lm_p0.6_E10": {
+   "complete": true,
+   "expected": 220,
+   "records": 220
+  }
+ },
+ "groups": [
+  100,
+  101,
+  102,
+  103,
+  104,
+  105,
+  106,
+  107,
+  108,
+  109
+ ],
+ "model": "Qwen/Qwen2.5-7B-Instruct",
+ "model_calls_total": 29568,
+ "seconds": 2241,
+ "weeks": 11
+}
