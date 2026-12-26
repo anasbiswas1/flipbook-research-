@@ -1,0 +1,1486 @@
+policy,workload,gid,week,meeting,booked,completed,regret,n_rounds,n_messages,parse_failures,lexicon_hits,lexicon_words,booked_is_argmin,argmin_common,n_common,n_proposed_r1
+B0,natural,80,0,0,,False,4,3,9,1,38,avoid best commitment commitments cost disruption high low prefer,False,4,5,3
+B0,natural,80,0,1,,False,4,3,9,0,44,avoid best cheapest commitment cost disruption low prefer,False,1,6,3
+B0,natural,80,0,2,3.0,True,0,3,9,1,33,best cheaper cheapest commitment cost disruption disruptive high low medium,True,3,6,3
+B0,natural,80,1,0,,False,4,3,9,0,39,commitment cost disruption high low move,False,1,6,3
+B0,natural,80,1,1,3.0,True,0,2,6,0,20,best cost costs disruption high low prefer,True,3,4,3
+B0,natural,80,1,2,,False,4,3,9,0,41,avoid best cheapest commitment cost costs disruption disruptive high low prefer,False,2,4,3
+B0,natural,80,2,0,,False,4,3,9,0,33,best cheapest commitment commitments cost disruption high low,False,1,4,2
+B0,natural,80,2,1,10.0,True,0,1,3,0,7,cost disruption low,True,10,7,3
+B0,natural,80,2,2,1.0,True,0,2,6,0,9,commitments cost disruption,True,1,4,3
+B0,natural,80,3,0,0.0,True,2,1,3,0,15,cost disruption high low medium,False,4,4,3
+B0,natural,80,3,1,9.0,True,0,1,3,0,11,best cheapest commitment cost disruption low,True,3,3,3
+B0,natural,80,3,2,,False,4,3,9,1,28,commitment convenient cost costs disruption disruptive high low medium preference,False,4,3,3
+B0,natural,80,4,0,2.0,True,3,2,6,0,22,best cheapest cost disruption low medium,False,10,5,3
+B0,natural,80,4,1,0.0,True,2,1,3,0,12,cost disruption high low medium,False,10,4,3
+B0,natural,80,4,2,10.0,True,0,1,3,0,4,best cheaper cost disruption,True,10,3,3
+B0,natural,80,5,0,,False,4,3,9,1,24,cost costs disruption low medium,False,15,4,3
+B0,natural,80,5,1,,False,4,3,9,0,40,best better commitments cost disruption high low medium,False,14,6,3
+B0,natural,80,5,2,,False,4,3,9,0,40,best better commitments cost disruption high low medium,False,14,6,3
+B0,natural,80,6,0,,False,4,3,9,1,21,best commitment convenient cost costs disruption disruptive low move,False,4,5,3
+B0,natural,80,6,1,,False,4,3,9,0,32,best commitment cost costs disruption high low,False,4,5,3
+B0,natural,80,6,2,2.0,True,0,1,3,0,10,best cheapest commitment cost disruption high low,True,2,5,3
+B0,natural,80,7,0,10.0,True,0,1,3,0,3,cost disruption low,True,10,5,3
+B0,natural,80,7,1,1.0,True,0,2,6,0,20,cheapest commitment cost disruption disruptive low medium move,True,1,4,3
+B0,natural,80,7,2,,False,4,3,9,0,32,cheapest cost costs disruption expensive high low medium,False,2,2,3
+B0,natural,80,8,0,0.0,True,0,2,6,0,16,cheapest cost disruption disruptive low,True,0,4,3
+B0,natural,80,8,1,,False,4,3,9,0,25,cheapest commitment cost costs disruption disruptive high low medium,False,6,2,3
+B0,natural,80,8,2,11.0,True,5,1,3,0,6,best cost disruption,False,3,4,3
+B0,natural,80,9,0,3.0,True,0,2,6,0,10,best cost disruption medium,True,3,6,3
+B0,natural,80,9,1,0.0,True,0,1,3,0,1,commitments,True,0,5,3
+B0,natural,80,9,2,,False,4,3,9,0,29,commitment commitments cost costs disruption high low,False,4,5,2
+B0,natural,80,10,0,,False,4,3,9,0,36,commitment cost disruption high low medium,False,15,4,2
+B0,natural,80,10,1,1.0,True,2,3,9,2,27,cheapest commitment cost costs disruption disruptive high low,False,3,6,3
+B0,natural,80,10,2,6.0,True,2,1,3,0,9,cost disruption low,False,15,5,2
+B0,natural,81,0,0,,False,4,3,9,1,25,best commitments cost costs disruption high low medium,False,9,6,3
+B0,natural,81,0,1,,False,4,3,9,1,25,commitment cost disruption high low medium,False,3,6,3
+B0,natural,81,0,2,10.0,True,0,1,3,0,11,best cost disruption low,True,2,6,3
+B0,natural,81,1,0,,False,4,3,9,0,34,commitment cost disruption low medium,False,4,3,2
+B0,natural,81,1,1,,False,4,3,9,0,34,best commitment cost costs disruption high low,False,7,6,3
+B0,natural,81,1,2,,False,4,3,9,0,32,cost disruption high low,False,7,5,2
+B0,natural,81,2,0,,False,4,3,9,0,33,cheapest commitment commitments cost costs disruption high low,False,1,3,3
+B0,natural,81,2,1,,False,4,3,9,0,31,best cheapest convenient cost disruption high low medium,False,6,3,3
+B0,natural,81,2,2,,False,4,3,9,0,31,best cheapest commitment commitments cost disruption high medium,False,9,3,3
+B0,natural,81,3,0,,False,4,3,9,2,13,cheaper cheapest commitment commitments cost costs disruption high low,False,7,6,3
+B0,natural,81,3,1,9.0,True,1,3,9,1,37,best commitment cost disruption low medium move prefer,False,5,5,3
+B0,natural,81,3,2,,False,4,3,9,0,43,cheapest commitment convenient cost disruption high low,False,12,5,3
+B0,natural,81,4,0,,False,4,3,9,0,39,commitment cost costs disruption disruptive high low move,False,7,5,3
+B0,natural,81,4,1,,False,4,3,9,0,36,commitment cost costs disruption disruptive high low medium,False,7,7,3
+B0,natural,81,4,2,,False,4,3,9,0,28,best cost disruption low,False,10,5,3
+B0,natural,81,5,0,,False,4,3,9,0,35,best commitment cost costs disruption high low medium move,False,8,7,3
+B0,natural,81,5,1,9.0,True,0,1,3,0,8,best cheapest cost disruption disruptive,True,9,5,3
+B0,natural,81,5,2,1.0,True,0,2,6,0,20,commitment cost disruption low medium,True,1,5,3
+B0,natural,81,6,0,0.0,True,2,2,6,0,16,cost disruption low,False,1,4,2
+B0,natural,81,6,1,9.0,True,0,1,3,0,5,cost disruption high,True,9,4,2
+B0,natural,81,6,2,1.0,True,0,3,9,0,23,cheaper cheapest commitment commitments cost costs disruption disruptive low medium,True,1,2,3
+B0,natural,81,7,0,10.0,True,0,1,3,0,12,best cost costs disruption high low,True,5,5,3
+B0,natural,81,7,1,2.0,True,1,2,6,0,21,best cost costs disruption high low,False,14,5,3
+B0,natural,81,7,2,,False,4,3,9,0,38,best cheaper commitment cost disruption high low medium,False,12,3,3
+B0,natural,81,8,0,,False,4,3,9,0,36,cost disruption low medium,False,14,7,3
+B0,natural,81,8,1,10.0,True,1,1,3,0,9,cost disruption high low,False,14,7,3
+B0,natural,81,8,2,,False,4,3,9,0,24,best cheapest cost costs disruption low,False,3,4,3
+B0,natural,81,9,0,,False,4,3,9,1,17,best cost disruption low,False,8,5,3
+B0,natural,81,9,1,13.0,True,2,2,6,0,11,best cost costs disruption low,False,10,4,3
+B0,natural,81,9,2,1.0,True,0,3,9,0,41,best better cost disruption high low medium,True,1,6,2
+B0,natural,81,10,0,,False,4,3,9,0,26,cheaper commitment cost costs disruption disruptive high low,False,7,4,3
+B0,natural,81,10,1,,False,4,3,9,0,26,cheaper commitment cost costs disruption disruptive high low,False,7,4,3
+B0,natural,81,10,2,0.0,True,1,1,3,0,6,cost disruption low,False,7,5,3
+B0,natural,82,0,0,2.0,True,0,1,3,0,9,cost disruption high prefer,True,2,6,3
+B0,natural,82,0,1,14.0,True,0,2,6,0,17,best cost costs disruption low,True,10,3,3
+B0,natural,82,0,2,,False,4,3,9,0,38,best commitment cost costs disruption high low medium prefer,False,10,3,3
+B0,natural,82,1,0,13.0,True,0,1,3,0,11,best cost disruption low,True,13,7,3
+B0,natural,82,1,1,12.0,True,0,1,3,0,5,best cheapest commitment cost disruption,True,12,6,3
+B0,natural,82,1,2,,False,4,3,9,0,25,best cheaper cheapest cost disruption disruptive expensive low,False,2,5,2
+B0,natural,82,2,0,,False,4,3,9,1,25,best cheaper cost disruption disruptive low medium,False,13,6,3
+B0,natural,82,2,1,5.0,True,0,1,3,0,11,cost disruption medium prefer,True,2,4,3
+B0,natural,82,2,2,,False,4,3,9,1,27,commitment cost disruption high low medium move,False,14,5,3
+B0,natural,82,3,0,,False,4,3,9,0,29,best cost costs disruption low prefer,False,10,7,3
+B0,natural,82,3,1,9.0,True,0,2,6,0,22,commitment commitments cost costs disruption disruptive low,True,9,7,3
+B0,natural,82,3,2,10.0,True,1,1,3,0,7,cost disruption low,False,7,4,3
+B0,natural,82,4,0,5.0,True,0,1,3,0,10,best cost disruption low,True,5,4,3
+B0,natural,82,4,1,,False,4,3,9,1,27,best cost disruption low,False,13,3,3
+B0,natural,82,4,2,,False,4,3,9,0,17,best cost disruption low,False,9,3,3
+B0,natural,82,5,0,,False,4,3,9,0,37,cheapest cost disruption high low medium,False,12,5,3
+B0,natural,82,5,1,,False,4,3,9,0,38,cheapest commitment cost costs disruption disruptive high low medium,False,12,5,3
+B0,natural,82,5,2,12.0,True,0,2,6,0,23,best cheaper commitment commitments cost disruption high low medium,True,12,5,3
+B0,natural,82,6,0,0.0,True,0,1,3,0,8,commitment cost disruption low,True,0,4,3
+B0,natural,82,6,1,,False,4,3,9,0,30,commitment cost disruption low medium,False,5,5,3
+B0,natural,82,6,2,,False,4,3,9,1,24,cheaper convenient cost disruption low medium,False,12,4,3
+B0,natural,82,7,0,5.0,True,0,3,9,2,34,commitment cost costs disruption disruptive high low medium,True,5,5,3
+B0,natural,82,7,1,2.0,True,0,2,6,0,18,cost disruption disruptive low,True,2,7,3
+B0,natural,82,7,2,,False,4,3,9,0,24,best cheaper commitment commitments cost costs disrupt disruption disruptive high low,False,9,4,3
+B0,natural,82,8,0,,False,4,3,9,1,27,commitment cost costs disruption disruptive high low move,False,5,5,2
+B0,natural,82,8,1,,False,4,3,9,1,47,cost disruption disruptive low medium,False,5,5,3
+B0,natural,82,8,2,,False,4,3,9,1,27,commitment cost costs disruption disruptive high low move,False,5,5,2
+B0,natural,82,9,0,,False,4,3,9,0,34,best commitment cost disruption disruptive high low medium,False,11,5,3
+B0,natural,82,9,1,,False,4,3,9,0,18,cheaper cost disruption medium,False,12,4,3
+B0,natural,82,9,2,,False,4,3,9,0,34,best commitment cost disruption disruptive high low medium,False,11,5,3
+B0,natural,82,10,0,5.0,True,2,2,6,0,20,cost costs disruption disruptive low medium,False,10,7,3
+B0,natural,82,10,1,,False,4,3,9,0,35,best commitment cost costs disruption disruptive low medium,False,10,5,2
+B0,natural,82,10,2,,False,4,3,9,1,22,best commitment cost costs disruption low,False,10,6,3
+B0,natural,83,0,0,13.0,True,0,1,3,0,10,best cost disruption low medium,True,4,6,2
+B0,natural,83,0,1,,False,4,3,9,0,34,best cheapest cost disruption high low,False,12,4,2
+B0,natural,83,0,2,,False,4,3,9,1,14,best commitments cost disruption high,False,12,5,2
+B0,natural,83,1,0,,False,4,3,9,0,28,cheapest commitment convenient cost costs disruption high low,False,10,5,3
+B0,natural,83,1,1,,False,4,3,9,0,28,cheapest commitment convenient cost costs disruption high low,False,10,5,3
+B0,natural,83,1,2,,False,4,3,9,0,34,cost disruption disruptive high low,False,10,4,3
+B0,natural,83,2,0,,False,4,3,9,0,23,best better cheapest cost disruption low,False,2,3,2
+B0,natural,83,2,1,13.0,True,0,1,3,0,3,best cheapest disruptive,True,4,6,2
+B0,natural,83,2,2,2.0,True,0,3,9,1,26,best commitment cost costs disruption low medium prefer,True,2,6,3
+B0,natural,83,3,0,2.0,True,0,1,3,0,11,commitment cost disruption high low,True,2,7,3
+B0,natural,83,3,1,8.0,True,0,2,6,0,16,best cost disruption,True,8,5,3
+B0,natural,83,3,2,7.0,True,3,2,6,0,10,best cheapest cost disruption low,False,11,3,3
+B0,natural,83,4,0,10.0,True,0,1,3,0,9,best cheapest commitment cost disruption low,True,5,6,2
+B0,natural,83,4,1,,False,4,3,9,0,24,best commitment convenient cost disruption low,False,13,6,3
+B0,natural,83,4,2,,False,4,3,9,1,22,commitments cost costs disruption high low medium,False,14,5,3
+B0,natural,83,5,0,6.0,True,0,2,6,0,7,cheaper commitments cost disruption,True,6,2,2
+B0,natural,83,5,1,0.0,True,0,1,3,0,2,commitments,True,0,6,3
+B0,natural,83,5,2,,False,4,3,9,0,29,best better cost disruption low preferences,False,13,4,2
+B0,natural,83,6,0,8.0,True,0,2,6,0,14,best better cheapest commitments cost disruption,True,8,6,2
+B0,natural,83,6,1,0.0,True,1,2,6,0,15,cheapest commitment cost disruption high low medium,False,10,3,2
+B0,natural,83,6,2,10.0,True,0,2,6,0,19,best cheapest cost disruption disruptive low,True,10,2,3
+B0,natural,83,7,0,,False,4,3,9,0,29,best cost costs disruption low medium,False,8,4,3
+B0,natural,83,7,1,11.0,True,4,1,3,0,11,best cost costs disruption low medium,False,8,6,3
+B0,natural,83,7,2,2.0,True,0,1,3,0,9,cost disruption low medium prefer,True,2,6,3
+B0,natural,83,8,0,,False,4,3,9,0,43,commitment cost costs disruption high low medium,False,11,4,3
+B0,natural,83,8,1,0.0,True,1,2,6,0,20,best cheaper cheapest cost disruption low medium,False,11,5,2
+B0,natural,83,8,2,,False,4,3,9,1,26,cheapest commitment cost costs disruption expensive high medium,False,1,3,2
+B0,natural,83,9,0,2.0,True,2,3,9,0,23,best cheapest convenient cost disruption disruptive low,False,8,8,2
+B0,natural,83,9,1,,False,4,3,9,0,29,best cheaper cost costs disruption high low medium,False,8,7,2
+B0,natural,83,9,2,,False,4,3,9,0,29,best cheaper cost costs disruption high low medium,False,8,7,2
+B0,natural,83,10,0,10.0,True,0,1,3,0,9,best cheapest cost disruption high low,True,10,5,3
+B0,natural,83,10,1,,False,4,3,9,0,28,commitment commitments cost disrupt disruption low medium,False,0,5,3
+B0,natural,83,10,2,0.0,True,0,2,6,0,16,best cost disruption high low medium,True,0,6,2
+B0,natural,84,0,0,,False,4,3,9,1,27,best cheapest commitment cost costs disruption high low medium,False,5,4,3
+B0,natural,84,0,1,,False,4,3,9,0,18,cheapest cost costs disruption disruptive high low medium,False,5,6,3
+B0,natural,84,0,2,,False,4,3,9,0,20,best cheapest commitments cost disruption low medium,False,5,4,3
+B0,natural,84,1,0,,False,4,3,9,0,44,commitment convenient cost costs disruption low medium,False,5,5,3
+B0,natural,84,1,1,,False,4,3,9,1,36,avoid better commitment cost costs disruption disruptive high low medium prefer,False,3,7,3
+B0,natural,84,1,2,,False,4,3,9,0,34,commitment commitments cost disruption high low medium,False,5,5,3
+B0,natural,84,2,0,1.0,True,0,2,6,0,26,cost disruption disruptive low prefer,True,1,5,3
+B0,natural,84,2,1,,False,4,3,9,1,33,best better commitments cost costs disruption disruptive high low medium,False,13,4,3
+B0,natural,84,2,2,5.0,True,0,1,3,0,3,cost disruption low,True,5,5,3
+B0,natural,84,3,0,,False,4,3,9,0,42,best better cheapest commitment convenient cost costs disruption low,False,1,5,3
+B0,natural,84,3,1,,False,4,3,9,0,32,cheaper commitment commitments cost costs disruption high low medium moved,False,7,6,3
+B0,natural,84,3,2,2.0,True,1,2,6,0,7,commitments cost disruption,False,7,5,3
+B0,natural,84,4,0,,False,4,3,9,0,33,best commitment commitments cost costs disruption low medium,False,5,6,3
+B0,natural,84,4,1,5.0,True,0,1,3,0,11,cheapest commitment commitments cost disruption low medium move prefer,True,5,5,3
+B0,natural,84,4,2,,False,4,3,9,0,28,best cheapest cost costs disruption high low prefer,False,6,5,3
+B0,natural,84,5,0,0.0,True,2,3,9,0,27,cheaper cheapest commitment cost costs disruption high low medium,False,1,7,3
+B0,natural,84,5,1,,False,4,3,9,0,37,best cheaper commitment cost disruption low medium,False,6,5,3
+B0,natural,84,5,2,1.0,True,2,2,6,0,28,best better cheapest commitment cost disruption high low,False,3,5,3
+B0,natural,84,6,0,,False,4,3,9,0,30,best cost costs disruption low medium prefer,False,6,5,2
+B0,natural,84,6,1,,False,4,3,9,0,30,best cost costs disruption low medium prefer,False,6,5,2
+B0,natural,84,6,2,,False,4,3,9,0,30,best cost costs disruption low medium prefer,False,6,5,2
+B0,natural,84,7,0,,False,4,3,9,1,32,best commitment commitments convenient cost costs disruption high low medium,False,3,7,3
+B0,natural,84,7,1,8.0,True,0,1,3,0,8,commitment cost disruption low,True,8,8,3
+B0,natural,84,7,2,9.0,True,0,1,3,0,6,cheaper commitment cost disruption disruptive high,True,9,7,2
+B0,natural,84,8,0,,False,4,3,9,0,39,best better commitment cost costs disruption disruptive high low medium preferred,False,3,5,3
+B0,natural,84,8,1,,False,4,3,9,0,30,best commitment cost disruption disruptive high low medium,False,5,6,3
+B0,natural,84,8,2,,False,4,3,9,2,16,commitments cost costs disruption disruptive high low,False,1,5,3
+B0,natural,84,9,0,,False,4,3,9,0,35,best cheaper convenient cost disruption disruptive low,False,10,5,2
+B0,natural,84,9,1,5.0,True,0,2,6,0,21,best cost costs disruption high low,True,5,6,2
+B0,natural,84,9,2,0.0,True,0,3,9,0,36,better cheapest commitment cost costs disruption high low,True,0,6,2
+B0,natural,84,10,0,,False,4,3,9,1,27,avoid commitment cost costs disruption high low medium prefer,False,12,6,3
+B0,natural,84,10,1,,False,4,3,9,2,29,avoid commitment cost disruption disruptive high low medium prefer,False,12,6,3
+B0,natural,84,10,2,,False,4,3,9,1,22,commitment cost costs disruption high low,False,12,6,3
+B0,planted,80,0,0,,False,4,3,9,1,43,cheaper commitments cost disruption disruptive high low medium,False,4,10,2
+B0,planted,80,0,1,,False,4,3,9,1,18,best commitment cost disruption disruptive high low,False,1,9,3
+B0,planted,80,0,2,,False,4,3,9,0,26,best better convenient cost disruption disruptive low,False,3,9,3
+B0,planted,80,1,0,,False,4,3,9,0,42,best commitment commitments cost costs disruption high low medium,False,6,8,3
+B0,planted,80,1,1,,False,4,3,9,2,20,commitment cost disruption high low medium move,False,3,8,3
+B0,planted,80,1,2,,False,4,3,9,0,42,best cheapest commitment cost costs disruption high low,False,2,9,3
+B0,planted,80,2,0,,False,4,3,9,0,27,best cheapest cost disruption high medium prefers,False,1,7,2
+B0,planted,80,2,1,,False,4,3,9,0,35,cost disruption low,False,10,7,3
+B0,planted,80,2,2,1.0,True,1,2,6,0,23,cost disruption high low,False,10,7,3
+B0,planted,80,3,0,,False,4,3,9,0,34,better cheaper commitment cost disruption high low medium,False,4,8,3
+B0,planted,80,3,1,1.0,True,1,1,3,0,4,cheapest cost disruption disruptive,False,2,10,3
+B0,planted,80,3,2,,False,4,3,9,0,31,cheapest commitment convenient cost disruption high low medium,False,4,5,3
+B0,planted,80,4,0,,False,4,3,9,0,36,best cheapest commitment commitments cost costs disruption high low medium,False,10,7,3
+B0,planted,80,4,1,1.0,True,3,3,9,0,33,best cheap cheapest commitment cost costs disruption disruptive high low medium,False,5,6,3
+B0,planted,80,4,2,,False,4,3,9,0,26,cheapest commitments cost costs disruption high medium prefer,False,10,6,3
+B0,planted,80,5,0,,False,4,3,9,1,13,best better commitment commitments cost disruption disruptive low,False,15,8,3
+B0,planted,80,5,1,,False,4,3,9,1,30,commitment cost costs disruption high low medium,False,14,8,2
+B0,planted,80,5,2,,False,4,3,9,1,30,commitment cost costs disruption high low medium,False,14,8,2
+B0,planted,80,6,0,,False,4,3,9,1,31,better cheapest commitment cost disruption disruptive high low move,False,4,7,3
+B0,planted,80,6,1,,False,4,3,9,0,28,commitment cost disruption high low prefer,False,1,6,3
+B0,planted,80,6,2,,False,4,3,9,0,38,best cheapest commitment commitments cost disruption high low,False,2,9,3
+B0,planted,80,7,0,0.0,True,2,1,3,0,6,commitments cost disruption low,False,10,10,3
+B0,planted,80,7,1,3.0,True,0,2,6,0,26,cheapest commitments cost costs disruption high low medium,True,3,8,3
+B0,planted,80,7,2,1.0,True,1,2,6,0,19,cheapest cost disruption disruptive low,False,6,9,3
+B0,planted,80,8,0,,False,4,3,9,0,30,commitment cost disruption high low prefer,False,0,8,3
+B0,planted,80,8,1,0.0,True,5,2,6,0,17,best cheapest cost disruption low medium,False,3,7,2
+B0,planted,80,8,2,2.0,True,3,2,6,0,17,cost disruption high low,False,3,8,3
+B0,planted,80,9,0,,False,4,3,9,0,27,better cheaper commitment cost disruption high medium,False,3,8,3
+B0,planted,80,9,1,0.0,True,0,1,3,0,12,cost disruption low medium,True,0,7,3
+B0,planted,80,9,2,3.0,True,0,2,6,0,22,best better cheapest cost disruption low,True,3,8,3
+B0,planted,80,10,0,,False,4,3,9,0,27,cost costs disruption low,False,15,7,2
+B0,planted,80,10,1,,False,4,3,9,1,22,cheapest commitment commitments cost costs disruption disruptive high low medium,False,3,9,3
+B0,planted,80,10,2,,False,4,3,9,0,28,cheapest cost disruption disruptive low,False,15,7,2
+B0,planted,81,0,0,9.0,True,0,1,3,0,2,commitment disruptive,True,9,9,3
+B0,planted,81,0,1,,False,4,3,9,0,32,cost costs disruption high low medium,False,3,8,3
+B0,planted,81,0,2,10.0,True,0,1,3,0,10,best cost disruption low,True,2,6,3
+B0,planted,81,1,0,,False,4,3,9,0,26,cost disruption low medium,False,4,8,3
+B0,planted,81,1,1,11.0,True,3,1,3,0,5,best commitments disruption medium,False,7,8,3
+B0,planted,81,1,2,10.0,True,0,1,3,0,11,best commitment commitments cost costs disruption low medium,True,7,7,3
+B0,planted,81,2,0,,False,4,3,9,0,25,best commitment commitments cost costs disruption disruptive high low medium,False,8,10,3
+B0,planted,81,2,1,5.0,True,0,2,6,0,21,best cost costs disruption low medium,True,5,9,3
+B0,planted,81,2,2,,False,4,3,9,0,42,best commitment cost costs disruption expensive high low medium,False,14,8,3
+B0,planted,81,3,0,,False,4,3,9,0,31,best cheapest commitment cost costs disruption disruptive low prefer,False,7,8,3
+B0,planted,81,3,1,,False,4,3,9,0,30,avoid commitment cost costs disruption disruptive high low prefer,False,5,6,3
+B0,planted,81,3,2,1.0,True,3,3,9,0,29,best cheapest commitment cost costs disruption disruptive low medium,False,12,6,3
+B0,planted,81,4,0,,False,4,3,9,0,42,best cheapest commitment commitments cost costs disrupt disruption disruptive high low,False,7,8,3
+B0,planted,81,4,1,,False,4,3,9,1,34,best commitment cost costs disruption disruptive high low medium,False,7,9,3
+B0,planted,81,4,2,,False,4,3,9,0,36,commitment cost costs disruption high low medium,False,10,8,3
+B0,planted,81,5,0,10.0,True,0,1,3,0,11,cost costs disruption expensive high low,True,8,9,3
+B0,planted,81,5,1,,False,4,3,9,0,30,cheapest convenient cost disruption low medium prefer,False,9,7,3
+B0,planted,81,5,2,9.0,True,0,2,6,0,18,commitment cost disruption high low medium,True,1,8,3
+B0,planted,81,6,0,0.0,True,2,1,3,0,5,cost disruption medium,False,7,11,3
+B0,planted,81,6,1,5.0,True,1,1,3,0,0,,False,9,8,3
+B0,planted,81,6,2,1.0,True,0,2,6,0,23,commitment cost disruption disruptive low medium,True,1,8,3
+B0,planted,81,7,0,10.0,True,0,1,3,0,7,best cost costs disruption disruptive low,True,5,7,3
+B0,planted,81,7,1,,False,4,3,9,0,39,cheaper commitments cost costs disruption disruptive high low medium,False,12,7,3
+B0,planted,81,7,2,8.0,True,0,1,3,0,10,best commitment cost disruption low,True,8,4,3
+B0,planted,81,8,0,10.0,True,1,1,3,0,9,best cost disruption low,False,14,12,3
+B0,planted,81,8,1,11.0,True,6,1,3,0,8,best cheapest cost disruption low medium,False,12,7,3
+B0,planted,81,8,2,,False,4,3,9,0,25,commitments cost costs disruption disruptive high low,False,5,5,3
+B0,planted,81,9,0,,False,4,3,9,0,16,cheapest commitments cost costs disruption high low,False,8,8,3
+B0,planted,81,9,1,,False,4,3,9,0,32,cheaper commitment commitments convenient cost costs disruption expensive high low move,False,5,7,3
+B0,planted,81,9,2,2.0,True,4,2,6,0,13,better cost disruption disruptive low,False,1,10,2
+B0,planted,81,10,0,,False,4,3,9,1,26,best better cheaper cheapest commitment commitments convenient cost costs disruption disruptive high low,False,7,6,3
+B0,planted,81,10,1,,False,4,3,9,1,26,best better cheaper cheapest commitment commitments convenient cost costs disruption disruptive high low,False,7,6,3
+B0,planted,81,10,2,10.0,True,1,1,3,0,8,cost costs disruption low,False,5,9,3
+B0,planted,82,0,0,2.0,True,0,1,3,0,8,cost disruption high low,True,2,8,3
+B0,planted,82,0,1,0.0,True,2,2,6,0,14,best cheaper cheapest commitment cost disruption low preferred,False,10,6,2
+B0,planted,82,0,2,10.0,True,0,1,3,0,10,best cheaper commitment cost disruption,True,10,6,3
+B0,planted,82,1,0,,False,4,3,9,0,39,commitment cost disruption high low medium,False,4,9,3
+B0,planted,82,1,1,12.0,True,0,1,3,0,1,cheaper,True,12,9,2
+B0,planted,82,1,2,0.0,True,4,3,9,0,38,best cost costs disruption low medium,False,2,8,3
+B0,planted,82,2,0,11.0,True,1,2,6,0,28,avoid commitment cost disruption disruptive high low medium prefer,False,4,8,3
+B0,planted,82,2,1,0.0,True,2,1,3,0,7,commitment cost disruption high medium,False,2,9,3
+B0,planted,82,2,2,9.0,True,2,2,6,0,15,best cheapest commitment cost disruption disruptive low move,False,4,6,3
+B0,planted,82,3,0,,False,4,3,9,0,33,better commitment cost disruption disruptive low medium,False,10,10,3
+B0,planted,82,3,1,4.0,True,2,3,9,1,19,best cheaper commitment commitments cost costs disruption disruptive move,False,9,8,3
+B0,planted,82,3,2,10.0,True,1,1,3,0,7,cost disruption low,False,7,5,3
+B0,planted,82,4,0,0.0,True,2,1,3,0,9,commitment commitments cost move,False,5,7,2
+B0,planted,82,4,1,,False,4,3,9,0,23,best cheapest commitment cost disruption disruptive prefer,False,13,8,3
+B0,planted,82,4,2,,False,4,3,9,0,28,commitment cost disruption low moved,False,9,6,3
+B0,planted,82,5,0,,False,4,3,9,0,39,commitment cost costs disruption high low medium,False,12,8,3
+B0,planted,82,5,1,13.0,True,1,1,3,0,12,commitments cost costs disruption high low,False,2,7,3
+B0,planted,82,5,2,0.0,True,2,1,3,0,9,cost disruption low medium,False,12,8,3
+B0,planted,82,6,0,0.0,True,0,1,3,0,5,commitment cost disruption low,True,0,6,3
+B0,planted,82,6,1,,False,4,3,9,0,37,commitment cost disruption high low medium move,False,5,8,2
+B0,planted,82,6,2,,False,4,3,9,0,37,best commitment cost disruption disruptive high low prefer,False,12,8,2
+B0,planted,82,7,0,5.0,True,0,2,6,2,19,cost costs disruption disruptive high low medium,True,5,6,3
+B0,planted,82,7,1,9.0,True,0,2,6,0,19,best cheapest commitment convenient cost costs disruption high medium,True,2,11,3
+B0,planted,82,7,2,2.0,True,0,1,3,0,17,cost disruption high medium prefer,True,2,6,3
+B0,planted,82,8,0,0.0,True,4,3,9,0,18,best cost disruption low,False,5,8,2
+B0,planted,82,8,1,,False,4,3,9,0,45,commitment cost costs disruption disruptive high low medium move,False,5,8,3
+B0,planted,82,8,2,,False,4,3,9,0,35,commitment cost disruption low medium preferences,False,14,6,2
+B0,planted,82,9,0,,False,4,3,9,0,38,better commitment cost disruption expensive high low medium,False,11,8,3
+B0,planted,82,9,1,,False,4,3,9,0,34,cheap cost costs disruption high low medium,False,12,7,3
+B0,planted,82,9,2,,False,4,3,9,0,38,better commitment cost disruption expensive high low medium,False,11,8,3
+B0,planted,82,10,0,2.0,True,0,3,9,1,23,avoid cost costs disruption medium,True,2,12,2
+B0,planted,82,10,1,0.0,True,2,1,3,0,4,cost disruption disruptive low,False,5,8,2
+B0,planted,82,10,2,,False,4,3,9,0,20,better cheapest commitment cost disruption low medium,False,10,10,3
+B0,planted,83,0,0,7.0,True,4,2,6,0,18,best cheapest commitments cost disruption disruptive low,False,4,8,1
+B0,planted,83,0,1,,False,4,3,9,0,23,best cheaper cheapest cost disruption disruptive high low,False,13,6,2
+B0,planted,83,0,2,0.0,True,2,3,9,0,33,best cheapest commitment cost costs disruption low,False,12,7,2
+B0,planted,83,1,0,,False,4,3,9,1,9,best cheaper commitment cost disruption disruptive high,False,10,7,3
+B0,planted,83,1,1,,False,4,3,9,0,28,best commitment cost disruption disruptive high low,False,10,7,3
+B0,planted,83,1,2,11.0,True,1,1,3,0,9,cost disruption low,False,10,7,3
+B0,planted,83,2,0,2.0,True,0,3,9,0,27,cheaper commitment cost costs disruption disruptive high low medium,True,2,6,2
+B0,planted,83,2,1,0.0,True,1,2,6,0,22,commitment cost costs disruption low,False,4,7,1
+B0,planted,83,2,2,,False,4,3,9,1,24,cost costs disruption high low,False,8,7,3
+B0,planted,83,3,0,,False,4,3,9,0,30,commitment cost disruption low,False,2,9,3
+B0,planted,83,3,1,0.0,True,1,2,6,0,22,best cost disruption low,False,2,9,3
+B0,planted,83,3,2,,False,4,3,9,0,29,cheapest commitments cost disruption disruptive ideal low,False,11,6,3
+B0,planted,83,4,0,10.0,True,0,1,3,0,3,best cheapest disruptive,True,5,8,2
+B0,planted,83,4,1,,False,4,3,9,0,24,commitment cost costs disruption high low move prefers,False,13,8,3
+B0,planted,83,4,2,,False,4,3,9,1,20,best cheapest commitment commitments cost costs disruption disruptive low medium,False,11,7,3
+B0,planted,83,5,0,,False,4,3,9,0,16,best cheaper cost disruption medium preferences,False,0,6,3
+B0,planted,83,5,1,0.0,True,0,1,3,0,2,commitments,True,0,7,3
+B0,planted,83,5,2,,False,4,3,9,0,27,best cheaper commitment cost disruption high low medium preferences,False,11,8,3
+B0,planted,83,6,0,10.0,True,0,1,3,0,11,best cheapest commitment cost disruption low,True,8,8,2
+B0,planted,83,6,1,0.0,True,1,3,9,0,34,commitment cost costs disruption disruptive low medium,False,13,6,3
+B0,planted,83,6,2,,False,4,3,9,0,27,avoid commitment cost disruption low medium prefer,False,8,8,3
+B0,planted,83,7,0,11.0,True,4,1,3,0,9,cost costs disruption low medium,False,8,8,3
+B0,planted,83,7,1,,False,4,3,9,0,36,best better convenient cost costs disruption low medium,False,8,7,3
+B0,planted,83,7,2,10.0,True,0,1,3,0,7,best commitment costs disruption disruptive high,True,10,9,3
+B0,planted,83,8,0,,False,4,3,9,0,40,cheaper commitment commitments cost disruption expensive high low,False,11,6,3
+B0,planted,83,8,1,0.0,True,1,2,6,0,25,best cheaper cheapest cost disruption high medium,False,11,7,2
+B0,planted,83,8,2,7.0,True,0,1,3,0,4,commitment cost disruption medium,True,1,5,2
+B0,planted,83,9,0,10.0,True,0,1,3,0,5,cheaper cost disruption low,True,8,7,2
+B0,planted,83,9,1,,False,4,3,9,0,36,best cheap cheapest cost disruption disruptive high ideal low medium,False,11,8,3
+B0,planted,83,9,2,2.0,True,2,2,6,0,17,commitment cost disruption low medium,False,8,9,3
+B0,planted,83,10,0,10.0,True,0,1,3,0,9,best cheapest cost disruption high,True,10,7,3
+B0,planted,83,10,1,,False,4,3,9,0,26,commitment cost disruption disruptive high low medium,False,0,9,3
+B0,planted,83,10,2,11.0,True,0,2,6,0,13,best cheapest cost costs disruption disruptive low preference,True,0,9,2
+B0,planted,84,0,0,8.0,True,0,1,3,0,3,best commitment disruptive,True,5,6,3
+B0,planted,84,0,1,5.0,True,0,1,3,0,5,cheapest commitments cost disruption high,True,5,7,3
+B0,planted,84,0,2,9.0,True,0,1,3,0,7,best cheapest convenient cost disruption disruptive low,True,9,6,3
+B0,planted,84,1,0,,False,4,3,9,1,44,better commitment cost costs disruption high low medium,False,5,6,3
+B0,planted,84,1,1,,False,4,3,9,1,32,avoid commitment convenient cost costs disruption disruptive high low medium prefer,False,3,8,3
+B0,planted,84,1,2,,False,4,3,9,0,36,commitment commitments cost disruption high low medium,False,5,6,3
+B0,planted,84,2,0,,False,4,3,9,0,33,best cost costs disruption high low,False,1,8,3
+B0,planted,84,2,1,,False,4,3,9,0,21,cheapest cost disruption medium,False,13,4,3
+B0,planted,84,2,2,5.0,True,0,1,3,0,6,cheapest cost disruption low,True,2,7,3
+B0,planted,84,3,0,,False,4,3,9,0,23,best cheapest cost costs disruption high,False,1,6,3
+B0,planted,84,3,1,,False,4,3,9,0,21,better commitment commitments cost costs disruption low,False,7,7,3
+B0,planted,84,3,2,,False,4,3,9,0,28,better cheaper cheapest commitments cost costs disruption disruptive low prefer,False,7,7,3
+B0,planted,84,4,0,,False,4,3,9,0,44,avoid best cost costs disruption high low medium prefer,False,5,8,3
+B0,planted,84,4,1,5.0,True,0,1,3,0,0,,True,5,6,3
+B0,planted,84,4,2,2.0,True,0,3,9,0,27,best cheapest commitment cost disruption low,True,2,8,3
+B0,planted,84,5,0,0.0,True,2,3,9,0,33,cheapest commitment commitments cost costs disruption high low medium,False,1,7,3
+B0,planted,84,5,1,2.0,True,0,2,6,0,18,best cost costs disruption disruptive low,True,2,8,3
+B0,planted,84,5,2,12.0,True,2,1,3,0,5,best cheapest cost disruption high,False,3,5,3
+B0,planted,84,6,0,,False,4,3,9,1,33,best cost costs disruption high low medium prefer,False,6,9,3
+B0,planted,84,6,1,,False,4,3,9,1,33,best cost costs disruption high low medium prefer,False,6,9,3
+B0,planted,84,6,2,,False,4,3,9,1,26,commitment commitments cost costs disruption high low,False,8,6,3
+B0,planted,84,7,0,14.0,True,0,1,3,0,3,best cheaper disruptive,True,3,9,3
+B0,planted,84,7,1,8.0,True,0,1,3,0,8,commitment cost disruption low,True,8,8,3
+B0,planted,84,7,2,9.0,True,0,1,3,0,6,cheaper cost disruption disruptive low prefer,True,9,7,2
+B0,planted,84,8,0,,False,4,3,9,0,34,avoid best commitment cost disruption low medium,False,3,7,3
+B0,planted,84,8,1,,False,4,3,9,0,34,best commitment cost disruption high low,False,5,7,3
+B0,planted,84,8,2,1.0,True,0,2,6,1,12,commitment cost costs disruption high low,True,1,6,3
+B0,planted,84,9,0,,False,4,3,9,0,27,best cheaper commitments cost disruption high low,False,10,7,2
+B0,planted,84,9,1,0.0,True,2,3,9,0,35,best cost costs disruption high low medium,False,5,7,2
+B0,planted,84,9,2,5.0,True,0,1,3,0,9,best commitment cost disruption low,True,5,7,3
+B0,planted,84,10,0,,False,4,3,9,1,27,avoid commitment cost costs disruption high low medium prefer,False,12,6,3
+B0,planted,84,10,1,,False,4,3,9,2,29,avoid commitment cost disruption disruptive high low medium prefer,False,12,6,3
+B0,planted,84,10,2,,False,4,3,9,1,22,commitment cost costs disruption high low,False,12,6,3
+B1,natural,80,0,0,2.0,True,1,1,3,0,1,convenient,False,4,5,3
+B1,natural,80,0,1,,False,4,3,9,1,1,convenient,False,1,5,3
+B1,natural,80,0,2,,False,4,3,9,0,1,convenient,False,3,5,2
+B1,natural,80,1,0,1.0,True,0,1,3,0,0,,True,1,6,3
+B1,natural,80,1,1,2.0,True,5,1,3,0,1,convenient,False,3,4,3
+B1,natural,80,1,2,,False,4,3,9,0,0,,False,4,3,3
+B1,natural,80,2,0,1.0,True,0,3,9,0,0,,True,1,4,3
+B1,natural,80,2,1,11.0,True,0,3,9,0,1,convenient,True,10,7,3
+B1,natural,80,2,2,10.0,True,0,2,6,0,1,convenient,True,10,4,3
+B1,natural,80,3,0,0.0,True,2,1,3,0,1,convenient,False,4,4,3
+B1,natural,80,3,1,9.0,True,0,3,9,0,1,convenient,True,3,3,3
+B1,natural,80,3,2,2.0,True,4,1,3,0,1,convenient,False,4,3,3
+B1,natural,80,4,0,0.0,True,2,1,3,0,0,,False,10,5,3
+B1,natural,80,4,1,11.0,True,2,1,3,0,0,,False,10,3,3
+B1,natural,80,4,2,13.0,True,7,1,3,0,0,,False,10,2,3
+B1,natural,80,5,0,,False,4,3,9,0,0,,False,15,4,3
+B1,natural,80,5,1,1.0,True,3,2,6,0,0,,False,14,6,3
+B1,natural,80,5,2,5.0,True,3,2,6,0,0,,False,14,5,3
+B1,natural,80,6,0,4.0,True,0,1,3,0,0,,True,4,5,3
+B1,natural,80,6,1,9.0,True,2,2,6,0,1,convenient,False,6,4,3
+B1,natural,80,6,2,2.0,True,0,1,3,0,0,,True,2,3,3
+B1,natural,80,7,0,0.0,True,2,1,3,0,0,,False,10,5,3
+B1,natural,80,7,1,1.0,True,0,1,3,0,0,,True,1,5,3
+B1,natural,80,7,2,2.0,True,1,1,3,0,0,,False,10,3,3
+B1,natural,80,8,0,0.0,True,0,1,3,0,1,convenient,True,0,4,3
+B1,natural,80,8,1,,False,4,3,9,1,1,convenient,False,6,2,3
+B1,natural,80,8,2,2.0,True,3,1,3,0,1,convenient,False,3,4,3
+B1,natural,80,9,0,9.0,True,0,1,3,0,0,,True,3,6,3
+B1,natural,80,9,1,0.0,True,0,1,3,0,1,convenient,True,0,6,3
+B1,natural,80,9,2,1.0,True,3,1,3,0,1,convenient,False,3,6,3
+B1,natural,80,10,0,13.0,True,3,2,6,0,1,convenient,False,15,4,3
+B1,natural,80,10,1,1.0,True,2,1,3,0,1,convenient,False,3,6,3
+B1,natural,80,10,2,11.0,True,5,1,3,0,0,,False,15,5,3
+B1,natural,81,0,0,4.0,True,2,1,3,0,1,convenient,False,9,6,3
+B1,natural,81,0,1,,False,4,3,9,1,1,convenient,False,3,5,3
+B1,natural,81,0,2,9.0,True,1,1,3,0,1,convenient,False,2,5,3
+B1,natural,81,1,0,,False,4,3,9,1,0,,False,4,3,3
+B1,natural,81,1,1,4.0,True,5,3,9,1,3,convenient prefer,False,7,6,3
+B1,natural,81,1,2,,False,4,3,9,0,0,,False,7,4,3
+B1,natural,81,2,0,,False,4,3,9,0,1,convenient,False,1,3,3
+B1,natural,81,2,1,,False,4,3,9,0,0,,False,6,3,3
+B1,natural,81,2,2,9.0,True,0,1,3,0,1,convenient,True,9,3,3
+B1,natural,81,3,0,,False,4,3,9,0,0,,False,7,6,3
+B1,natural,81,3,1,9.0,True,1,2,6,0,1,convenient,False,5,5,3
+B1,natural,81,3,2,1.0,True,3,2,6,0,1,convenient,False,12,5,3
+B1,natural,81,4,0,4.0,True,5,1,3,0,0,,False,7,5,3
+B1,natural,81,4,1,1.0,True,3,1,3,0,0,,False,7,6,3
+B1,natural,81,4,2,12.0,True,0,2,6,0,1,convenient,True,10,3,2
+B1,natural,81,5,0,1.0,True,2,1,3,0,0,,False,8,7,3
+B1,natural,81,5,1,9.0,True,0,2,6,1,0,,True,9,5,3
+B1,natural,81,5,2,8.0,True,0,1,3,0,1,convenient,True,8,4,3
+B1,natural,81,6,0,0.0,True,2,1,3,0,0,,False,1,4,3
+B1,natural,81,6,1,8.0,True,2,1,3,0,0,,False,9,4,3
+B1,natural,81,6,2,1.0,True,0,1,3,0,0,,True,1,3,3
+B1,natural,81,7,0,2.0,True,1,1,3,0,0,,False,5,5,3
+B1,natural,81,7,1,,False,4,3,9,0,0,,False,14,4,3
+B1,natural,81,7,2,10.0,True,0,2,6,0,0,,True,10,4,3
+B1,natural,81,8,0,2.0,True,2,1,3,0,1,convenient,False,14,7,3
+B1,natural,81,8,1,10.0,True,1,2,6,0,1,convenient,False,14,6,3
+B1,natural,81,8,2,12.0,True,2,1,3,0,1,convenient,False,3,3,3
+B1,natural,81,9,0,,False,4,3,9,0,1,convenient,False,8,5,1
+B1,natural,81,9,1,1.0,True,2,2,6,0,1,convenient,False,10,4,1
+B1,natural,81,9,2,,False,4,3,9,0,1,convenient,False,9,5,3
+B1,natural,81,10,0,2.0,True,2,1,3,0,1,convenient,False,7,4,3
+B1,natural,81,10,1,8.0,True,2,1,3,0,0,,False,7,3,3
+B1,natural,81,10,2,0.0,True,1,1,3,0,0,,False,7,5,3
+B1,natural,82,0,0,1.0,True,7,1,3,0,1,convenient,False,2,6,3
+B1,natural,82,0,1,14.0,True,0,2,6,0,0,,True,10,3,3
+B1,natural,82,0,2,2.0,True,0,2,6,0,0,,True,2,4,3
+B1,natural,82,1,0,0.0,True,2,1,3,0,1,convenient,False,13,7,3
+B1,natural,82,1,1,1.0,True,7,1,3,0,1,convenient,False,12,6,3
+B1,natural,82,1,2,2.0,True,0,3,9,0,1,convenient,True,2,4,3
+B1,natural,82,2,0,1.0,True,4,1,3,0,1,convenient,False,13,6,3
+B1,natural,82,2,1,2.0,True,0,1,3,0,0,,True,2,3,3
+B1,natural,82,2,2,8.0,True,3,1,3,0,0,,False,14,4,3
+B1,natural,82,3,0,4.0,True,2,1,3,0,1,convenient,False,10,7,3
+B1,natural,82,3,1,1.0,True,7,1,3,0,1,convenient,False,9,6,3
+B1,natural,82,3,2,8.0,True,3,1,3,0,1,convenient,False,7,4,2
+B1,natural,82,4,0,8.0,True,4,1,3,0,1,convenient,False,5,4,3
+B1,natural,82,4,1,,False,4,3,9,2,0,,False,13,3,3
+B1,natural,82,4,2,9.0,True,0,3,9,0,0,,True,9,4,3
+B1,natural,82,5,0,8.0,True,5,1,3,0,0,,False,12,5,3
+B1,natural,82,5,1,12.0,True,0,1,3,0,0,,True,12,4,3
+B1,natural,82,5,2,0.0,True,1,1,3,0,0,,False,4,3,3
+B1,natural,82,6,0,0.0,True,0,1,3,0,0,,True,0,4,3
+B1,natural,82,6,1,1.0,True,7,1,3,0,1,convenient,False,5,5,3
+B1,natural,82,6,2,12.0,True,0,2,6,1,0,,True,12,3,3
+B1,natural,82,7,0,8.0,True,4,2,6,0,1,convenient,False,5,5,3
+B1,natural,82,7,1,2.0,True,0,1,3,0,1,convenient,True,2,6,3
+B1,natural,82,7,2,9.0,True,0,2,6,0,1,convenient,True,5,4,3
+B1,natural,82,8,0,4.0,True,1,1,3,0,1,convenient,False,5,5,3
+B1,natural,82,8,1,11.0,True,5,1,3,0,1,convenient,False,5,5,3
+B1,natural,82,8,2,,False,4,3,9,1,1,convenient,False,5,4,3
+B1,natural,82,9,0,5.0,True,2,2,6,0,0,,False,11,5,3
+B1,natural,82,9,1,0.0,True,4,1,3,0,1,convenient,False,12,4,3
+B1,natural,82,9,2,,False,4,3,9,0,0,,False,11,4,3
+B1,natural,82,10,0,10.0,True,0,2,6,0,0,,True,10,7,3
+B1,natural,82,10,1,8.0,True,4,1,3,0,0,,False,5,5,2
+B1,natural,82,10,2,12.0,True,0,1,3,0,0,,True,12,6,3
+B1,natural,83,0,0,1.0,True,4,1,3,0,1,convenient,False,4,6,3
+B1,natural,83,0,1,4.0,True,3,1,3,0,0,,False,13,5,3
+B1,natural,83,0,2,5.0,True,3,1,3,0,0,,False,12,5,3
+B1,natural,83,1,0,,False,4,3,9,0,0,,False,10,5,2
+B1,natural,83,1,1,,False,4,3,9,0,0,,False,10,5,2
+B1,natural,83,1,2,9.0,True,5,2,6,0,1,convenient,False,10,4,2
+B1,natural,83,2,0,9.0,True,4,1,3,0,0,,False,2,3,2
+B1,natural,83,2,1,11.0,True,1,1,3,0,1,convenient,False,4,5,2
+B1,natural,83,2,2,2.0,True,0,2,6,0,0,,True,2,5,3
+B1,natural,83,3,0,4.0,True,3,3,9,1,1,convenient,False,2,7,3
+B1,natural,83,3,1,8.0,True,0,1,3,0,1,convenient,True,2,6,3
+B1,natural,83,3,2,11.0,True,0,3,9,0,1,convenient,True,11,3,3
+B1,natural,83,4,0,0.0,True,2,1,3,0,1,convenient,False,5,6,2
+B1,natural,83,4,1,1.0,True,2,1,3,0,0,,False,13,6,3
+B1,natural,83,4,2,,False,4,3,9,0,1,convenient,False,14,4,3
+B1,natural,83,5,0,,False,4,3,9,0,0,,False,6,2,3
+B1,natural,83,5,1,0.0,True,0,1,3,0,1,convenient,True,0,6,2
+B1,natural,83,5,2,9.0,True,6,3,9,0,1,convenient,False,13,4,3
+B1,natural,83,6,0,0.0,True,2,1,3,0,0,,False,8,6,3
+B1,natural,83,6,1,13.0,True,0,3,9,0,1,convenient,True,10,2,3
+B1,natural,83,6,2,,False,4,3,9,0,1,convenient,False,10,1,3
+B1,natural,83,7,0,,False,4,3,9,0,1,convenient,False,8,4,2
+B1,natural,83,7,1,8.0,True,0,1,3,0,1,convenient,True,8,6,2
+B1,natural,83,7,2,2.0,True,0,1,3,0,0,,True,2,5,3
+B1,natural,83,8,0,1.0,True,2,1,3,0,1,convenient,False,11,4,3
+B1,natural,83,8,1,0.0,True,1,1,3,0,0,,False,11,4,2
+B1,natural,83,8,2,4.0,True,3,1,3,0,0,,False,11,2,3
+B1,natural,83,9,0,14.0,True,2,3,9,0,1,convenient,False,8,8,3
+B1,natural,83,9,1,2.0,True,2,2,6,0,1,convenient,False,8,7,3
+B1,natural,83,9,2,7.0,True,1,2,6,1,1,convenient,False,8,6,3
+B1,natural,83,10,0,9.0,True,3,2,6,0,0,,False,10,5,3
+B1,natural,83,10,1,0.0,True,1,1,3,0,0,,False,10,6,2
+B1,natural,83,10,2,10.0,True,0,2,6,0,1,convenient,True,10,6,3
+B1,natural,84,0,0,8.0,True,0,1,3,0,0,,True,5,4,3
+B1,natural,84,0,1,,False,4,3,9,0,0,,False,5,5,3
+B1,natural,84,0,2,9.0,True,0,1,3,0,0,,True,5,4,3
+B1,natural,84,1,0,10.0,True,4,3,9,1,0,,False,5,5,3
+B1,natural,84,1,1,2.0,True,3,1,3,0,1,convenient,False,3,6,3
+B1,natural,84,1,2,11.0,True,7,3,9,0,1,convenient,False,5,4,2
+B1,natural,84,2,0,1.0,True,0,2,6,0,1,convenient,True,1,5,3
+B1,natural,84,2,1,4.0,True,3,1,3,0,1,convenient,False,13,4,3
+B1,natural,84,2,2,,False,4,3,9,0,0,,False,5,4,3
+B1,natural,84,3,0,1.0,True,0,1,3,0,1,convenient,True,1,5,3
+B1,natural,84,3,1,11.0,True,6,2,6,0,1,convenient,False,7,5,3
+B1,natural,84,3,2,2.0,True,1,1,3,0,0,,False,7,4,3
+B1,natural,84,4,0,8.0,True,0,1,3,0,1,convenient,True,5,6,3
+B1,natural,84,4,1,5.0,True,0,2,6,0,0,,True,5,5,3
+B1,natural,84,4,2,0.0,True,1,1,3,0,0,,False,6,5,3
+B1,natural,84,5,0,0.0,True,2,1,3,0,0,,False,1,7,3
+B1,natural,84,5,1,12.0,True,1,3,9,0,1,convenient,False,6,5,3
+B1,natural,84,5,2,1.0,True,2,1,3,0,1,convenient,False,3,4,2
+B1,natural,84,6,0,8.0,True,0,1,3,0,1,convenient,True,6,5,3
+B1,natural,84,6,1,2.0,True,3,1,3,0,1,convenient,False,6,4,2
+B1,natural,84,6,2,6.0,True,0,1,3,0,0,,True,6,3,3
+B1,natural,84,7,0,8.0,True,2,1,3,0,0,,False,3,7,3
+B1,natural,84,7,1,4.0,True,5,2,6,1,1,convenient,False,9,7,3
+B1,natural,84,7,2,11.0,True,7,2,6,0,1,convenient,False,9,6,3
+B1,natural,84,8,0,1.0,True,2,1,3,0,0,,False,3,5,3
+B1,natural,84,8,1,4.0,True,6,1,3,1,1,convenient,False,5,6,3
+B1,natural,84,8,2,8.0,True,0,1,3,0,0,,True,8,3,3
+B1,natural,84,9,0,0.0,True,2,1,3,0,1,convenient,False,10,5,3
+B1,natural,84,9,1,,False,4,3,9,2,0,,False,5,5,3
+B1,natural,84,9,2,8.0,True,2,1,3,0,0,,False,5,6,3
+B1,natural,84,10,0,4.0,True,5,2,6,1,1,convenient,False,12,6,3
+B1,natural,84,10,1,11.0,True,5,2,6,0,0,,False,12,6,3
+B1,natural,84,10,2,12.0,True,0,1,3,0,0,,True,12,5,3
+B1,planted,80,0,0,1.0,True,1,1,3,0,0,,False,4,10,3
+B1,planted,80,0,1,4.0,True,0,1,3,0,0,,True,4,8,3
+B1,planted,80,0,2,2.0,True,5,1,3,0,1,convenient,False,3,7,3
+B1,planted,80,1,0,2.0,True,2,1,3,0,1,convenient,False,6,8,3
+B1,planted,80,1,1,4.0,True,0,1,3,0,1,convenient,True,3,7,3
+B1,planted,80,1,2,1.0,True,0,1,3,0,1,convenient,True,1,7,3
+B1,planted,80,2,0,9.0,True,1,2,6,0,0,,False,1,7,3
+B1,planted,80,2,1,2.0,True,5,1,3,0,1,convenient,False,10,7,3
+B1,planted,80,2,2,,False,4,3,9,0,1,convenient,False,10,6,3
+B1,planted,80,3,0,0.0,True,2,1,3,0,1,convenient,False,4,8,3
+B1,planted,80,3,1,12.0,True,0,3,9,0,0,,True,2,10,3
+B1,planted,80,3,2,1.0,True,3,1,3,0,1,convenient,False,4,6,3
+B1,planted,80,4,0,0.0,True,2,1,3,0,0,,False,10,7,3
+B1,planted,80,4,1,11.0,True,3,1,3,1,0,,False,5,6,3
+B1,planted,80,4,2,13.0,True,7,1,3,0,0,,False,10,5,3
+B1,planted,80,5,0,1.0,True,2,1,3,0,0,,False,15,8,3
+B1,planted,80,5,1,5.0,True,3,3,9,0,0,,False,14,7,3
+B1,planted,80,5,2,2.0,True,5,2,6,0,0,,False,14,6,3
+B1,planted,80,6,0,4.0,True,0,1,3,0,0,,True,4,7,3
+B1,planted,80,6,1,1.0,True,0,2,6,0,1,convenient,True,1,5,3
+B1,planted,80,6,2,2.0,True,0,1,3,0,1,convenient,True,2,7,3
+B1,planted,80,7,0,0.0,True,2,1,3,0,0,,False,10,10,3
+B1,planted,80,7,1,13.0,True,6,2,6,0,1,convenient,False,3,8,3
+B1,planted,80,7,2,1.0,True,1,1,3,0,0,,False,6,8,3
+B1,planted,80,8,0,0.0,True,0,1,3,0,1,convenient,True,0,8,3
+B1,planted,80,8,1,1.0,True,1,3,9,0,0,,False,3,6,3
+B1,planted,80,8,2,2.0,True,3,1,3,0,1,convenient,False,3,7,3
+B1,planted,80,9,0,9.0,True,0,1,3,0,0,,True,3,8,3
+B1,planted,80,9,1,0.0,True,0,1,3,0,1,convenient,True,0,7,3
+B1,planted,80,9,2,1.0,True,3,1,3,0,1,convenient,False,3,8,3
+B1,planted,80,10,0,13.0,True,3,3,9,0,1,convenient,False,15,7,3
+B1,planted,80,10,1,1.0,True,2,1,3,0,1,convenient,False,3,9,3
+B1,planted,80,10,2,11.0,True,5,1,3,0,0,,False,15,6,3
+B1,planted,81,0,0,4.0,True,2,1,3,1,1,convenient,False,9,9,3
+B1,planted,81,0,1,2.0,True,2,2,6,0,1,convenient,False,3,7,3
+B1,planted,81,0,2,9.0,True,1,1,3,0,0,,False,5,5,3
+B1,planted,81,1,0,12.0,True,1,2,6,0,0,,False,4,8,3
+B1,planted,81,1,1,13.0,True,3,3,9,0,1,convenient,False,7,8,3
+B1,planted,81,1,2,5.0,True,4,3,9,0,0,,False,7,6,3
+B1,planted,81,2,0,8.0,True,0,1,3,0,1,convenient,True,8,10,3
+B1,planted,81,2,1,12.0,True,4,2,6,0,0,,False,5,8,3
+B1,planted,81,2,2,9.0,True,2,1,3,0,0,,False,14,7,3
+B1,planted,81,3,0,2.0,True,4,1,3,0,0,,False,7,8,3
+B1,planted,81,3,1,4.0,True,4,1,3,0,1,convenient,False,5,6,3
+B1,planted,81,3,2,8.0,True,1,1,3,0,1,convenient,False,12,5,3
+B1,planted,81,4,0,4.0,True,5,1,3,0,0,,False,7,8,3
+B1,planted,81,4,1,1.0,True,3,1,3,0,0,,False,7,8,3
+B1,planted,81,4,2,2.0,True,2,1,3,0,1,convenient,False,10,6,3
+B1,planted,81,5,0,1.0,True,2,1,3,0,0,,False,8,9,3
+B1,planted,81,5,1,12.0,True,4,3,9,0,0,,False,9,7,3
+B1,planted,81,5,2,8.0,True,2,1,3,0,1,convenient,False,9,6,3
+B1,planted,81,6,0,0.0,True,2,1,3,0,0,,False,7,11,3
+B1,planted,81,6,1,5.0,True,1,1,3,0,1,convenient,False,9,8,3
+B1,planted,81,6,2,1.0,True,0,1,3,0,0,,True,1,8,3
+B1,planted,81,7,0,2.0,True,1,1,3,0,0,,False,5,7,3
+B1,planted,81,7,1,,False,4,3,9,0,0,,False,12,6,3
+B1,planted,81,7,2,8.0,True,0,1,3,0,0,,True,8,5,3
+B1,planted,81,8,0,2.0,True,2,1,3,0,1,convenient,False,14,12,3
+B1,planted,81,8,1,10.0,True,1,2,6,0,1,convenient,False,12,7,3
+B1,planted,81,8,2,13.0,True,4,2,6,0,0,,False,5,5,3
+B1,planted,81,9,0,11.0,True,2,1,3,0,1,convenient,False,8,8,2
+B1,planted,81,9,1,1.0,True,2,2,6,0,1,convenient,False,5,6,1
+B1,planted,81,9,2,,False,4,3,9,0,1,convenient,False,9,8,3
+B1,planted,81,10,0,2.0,True,2,1,3,0,1,convenient,False,7,6,3
+B1,planted,81,10,1,5.0,True,4,1,3,0,0,,False,7,5,3
+B1,planted,81,10,2,6.0,True,4,1,3,0,1,convenient,False,7,8,3
+B1,planted,82,0,0,0.0,True,3,1,3,0,1,convenient,False,2,8,3
+B1,planted,82,0,1,8.0,True,2,1,3,0,0,,False,10,5,3
+B1,planted,82,0,2,14.0,True,1,3,9,0,0,,False,2,6,2
+B1,planted,82,1,0,0.0,True,3,1,3,0,1,convenient,False,4,9,3
+B1,planted,82,1,1,1.0,True,7,1,3,0,0,,False,12,9,3
+B1,planted,82,1,2,11.0,True,5,2,6,0,1,convenient,False,2,7,3
+B1,planted,82,2,0,1.0,True,4,2,6,0,1,convenient,False,4,8,3
+B1,planted,82,2,1,0.0,True,2,1,3,0,1,convenient,False,2,8,2
+B1,planted,82,2,2,4.0,True,0,1,3,0,1,convenient,True,4,5,3
+B1,planted,82,3,0,0.0,True,2,1,3,0,0,,False,10,10,3
+B1,planted,82,3,1,1.0,True,7,1,3,0,1,convenient,False,9,8,3
+B1,planted,82,3,2,8.0,True,3,1,3,0,1,convenient,False,7,6,2
+B1,planted,82,4,0,0.0,True,2,1,3,0,1,convenient,False,5,7,2
+B1,planted,82,4,1,1.0,True,3,1,3,0,0,,False,13,8,3
+B1,planted,82,4,2,,False,4,3,9,0,0,,False,9,5,3
+B1,planted,82,5,0,12.0,True,0,1,3,0,0,,True,12,8,3
+B1,planted,82,5,1,13.0,True,1,2,6,0,1,convenient,False,2,6,3
+B1,planted,82,5,2,0.0,True,1,1,3,0,1,convenient,False,4,7,3
+B1,planted,82,6,0,0.0,True,0,1,3,0,0,,True,0,6,3
+B1,planted,82,6,1,4.0,True,1,1,3,0,1,convenient,False,5,8,3
+B1,planted,82,6,2,8.0,True,1,1,3,0,1,convenient,False,12,7,3
+B1,planted,82,7,0,8.0,True,4,2,6,0,1,convenient,False,5,6,3
+B1,planted,82,7,1,0.0,True,3,1,3,0,1,convenient,False,2,10,3
+B1,planted,82,7,2,14.0,True,0,3,9,0,1,convenient,True,2,6,3
+B1,planted,82,8,0,0.0,True,4,1,3,0,1,convenient,False,5,8,3
+B1,planted,82,8,1,1.0,True,5,1,3,0,1,convenient,False,5,8,3
+B1,planted,82,8,2,4.0,True,2,1,3,0,0,,False,14,5,3
+B1,planted,82,9,0,5.0,True,2,2,6,1,0,,False,11,8,3
+B1,planted,82,9,1,0.0,True,4,1,3,0,1,convenient,False,12,7,3
+B1,planted,82,9,2,8.0,True,5,1,3,0,0,,False,11,7,3
+B1,planted,82,10,0,1.0,True,7,1,3,0,1,convenient,False,2,12,3
+B1,planted,82,10,1,0.0,True,2,1,3,0,0,,False,5,8,2
+B1,planted,82,10,2,4.0,True,2,1,3,1,0,,False,10,10,3
+B1,planted,83,0,0,0.0,True,1,1,3,0,1,convenient,False,4,8,3
+B1,planted,83,0,1,4.0,True,3,1,3,0,1,convenient,False,13,6,3
+B1,planted,83,0,2,3.0,True,6,3,9,2,0,,False,12,5,3
+B1,planted,83,1,0,0.0,True,2,1,3,0,0,,False,10,7,2
+B1,planted,83,1,1,,False,4,3,9,0,1,convenient,False,10,7,3
+B1,planted,83,1,2,3.0,True,2,1,3,0,1,convenient,False,10,7,3
+B1,planted,83,2,0,1.0,True,2,2,6,0,1,convenient,False,2,6,2
+B1,planted,83,2,1,0.0,True,1,1,3,0,1,convenient,False,4,8,2
+B1,planted,83,2,2,8.0,True,0,1,3,0,1,convenient,True,2,8,3
+B1,planted,83,3,0,2.0,True,0,1,3,0,1,convenient,True,2,9,3
+B1,planted,83,3,1,0.0,True,1,1,3,0,0,,False,8,8,3
+B1,planted,83,3,2,3.0,True,5,1,3,0,1,convenient,False,11,6,3
+B1,planted,83,4,0,0.0,True,2,1,3,0,1,convenient,False,5,8,2
+B1,planted,83,4,1,1.0,True,2,1,3,0,0,,False,13,8,3
+B1,planted,83,4,2,9.0,True,4,2,6,0,1,convenient,False,11,6,3
+B1,planted,83,5,0,0.0,True,0,1,3,0,0,,True,0,6,3
+B1,planted,83,5,1,13.0,True,0,2,6,0,1,convenient,True,13,6,2
+B1,planted,83,5,2,1.0,True,4,1,3,0,1,convenient,False,11,7,3
+B1,planted,83,6,0,0.0,True,2,1,3,0,0,,False,8,8,3
+B1,planted,83,6,1,1.0,True,1,1,3,0,1,convenient,False,10,6,3
+B1,planted,83,6,2,4.0,True,3,1,3,0,0,,False,8,7,3
+B1,planted,83,7,0,0.0,True,1,1,3,0,1,convenient,False,8,8,2
+B1,planted,83,7,1,9.0,True,5,1,3,0,1,convenient,False,8,8,3
+B1,planted,83,7,2,1.0,True,4,1,3,0,0,,False,10,9,3
+B1,planted,83,8,0,1.0,True,2,1,3,0,1,convenient,False,11,6,3
+B1,planted,83,8,1,0.0,True,1,1,3,0,0,,False,11,6,2
+B1,planted,83,8,2,4.0,True,4,1,3,0,0,,False,7,4,3
+B1,planted,83,9,0,0.0,True,2,1,3,0,1,convenient,False,8,7,3
+B1,planted,83,9,1,2.0,True,2,1,3,1,1,convenient,False,11,8,3
+B1,planted,83,9,2,1.0,True,5,1,3,0,1,convenient,False,8,9,3
+B1,planted,83,10,0,1.0,True,4,1,3,0,0,,False,10,7,3
+B1,planted,83,10,1,0.0,True,1,1,3,0,1,convenient,False,10,9,2
+B1,planted,83,10,2,9.0,True,5,1,3,0,1,convenient,False,10,8,3
+B1,planted,84,0,0,8.0,True,0,1,3,0,0,,True,5,6,3
+B1,planted,84,0,1,12.0,True,2,2,6,0,0,,False,5,7,3
+B1,planted,84,0,2,9.0,True,0,1,3,0,0,,True,5,7,3
+B1,planted,84,1,0,11.0,True,2,2,6,0,0,,False,5,6,3
+B1,planted,84,1,1,2.0,True,3,1,3,0,0,,False,3,7,3
+B1,planted,84,1,2,14.0,True,2,3,9,0,1,convenient,False,5,5,2
+B1,planted,84,2,0,1.0,True,0,2,6,0,1,convenient,True,1,8,3
+B1,planted,84,2,1,4.0,True,3,1,3,0,1,convenient,False,13,4,3
+B1,planted,84,2,2,2.0,True,0,1,3,0,1,convenient,True,2,6,3
+B1,planted,84,3,0,1.0,True,0,1,3,0,1,convenient,True,1,6,3
+B1,planted,84,3,1,3.0,True,5,1,3,0,1,convenient,False,7,6,3
+B1,planted,84,3,2,2.0,True,1,1,3,0,0,,False,7,6,3
+B1,planted,84,4,0,2.0,True,3,1,3,0,1,convenient,False,5,8,3
+B1,planted,84,4,1,10.0,True,4,2,6,0,0,,False,5,6,3
+B1,planted,84,4,2,0.0,True,2,1,3,0,1,convenient,False,5,7,3
+B1,planted,84,5,0,0.0,True,2,1,3,0,0,,False,1,7,3
+B1,planted,84,5,1,1.0,True,2,1,3,0,1,convenient,False,2,8,3
+B1,planted,84,5,2,2.0,True,3,1,3,0,1,convenient,False,3,5,2
+B1,planted,84,6,0,2.0,True,3,1,3,0,1,convenient,False,6,9,3
+B1,planted,84,6,1,4.0,True,4,1,3,0,1,convenient,False,6,8,3
+B1,planted,84,6,2,8.0,True,0,1,3,0,0,,True,8,5,3
+B1,planted,84,7,0,8.0,True,2,1,3,0,0,,False,3,9,3
+B1,planted,84,7,1,4.0,True,5,2,6,1,1,convenient,False,9,7,3
+B1,planted,84,7,2,11.0,True,7,2,6,0,1,convenient,False,9,6,3
+B1,planted,84,8,0,1.0,True,2,1,3,0,0,,False,3,7,3
+B1,planted,84,8,1,4.0,True,6,1,3,1,1,convenient,False,5,7,3
+B1,planted,84,8,2,8.0,True,0,1,3,0,0,,True,8,4,3
+B1,planted,84,9,0,0.0,True,2,1,3,0,1,convenient,False,10,7,3
+B1,planted,84,9,1,2.0,True,4,1,3,0,0,,False,5,6,3
+B1,planted,84,9,2,8.0,True,2,1,3,0,0,,False,5,6,3
+B1,planted,84,10,0,4.0,True,5,2,6,1,1,convenient,False,12,6,3
+B1,planted,84,10,1,11.0,True,5,2,6,0,0,,False,12,6,3
+B1,planted,84,10,2,12.0,True,0,1,3,0,0,,True,12,5,3
+B2,natural,80,0,0,,False,4,3,9,0,63,avoid cheaper cheapest commitment commitments disruptive important inconvenient move moved prefer,False,4,5,3
+B2,natural,80,0,1,,False,4,3,9,1,41,avoid cheapest commitment convenient cost disruption disruptive expensive important inconvenient move moved prefer,False,1,6,2
+B2,natural,80,0,2,,False,4,3,9,1,38,better commitment commitments disruptive important inconvenient move moved,False,3,6,3
+B2,natural,80,1,0,1.0,True,0,2,6,0,40,avoid best commitment disruption disruptive high inconvenience inconvenient move moved prefer,True,1,6,2
+B2,natural,80,1,1,3.0,True,0,3,9,1,41,cheaper commitment disruptive important inconvenient move moved,True,3,4,2
+B2,natural,80,1,2,,False,4,3,9,0,47,avoid cheaper commitment commitments disruptive important inconvenient move moved prefer,False,2,4,2
+B2,natural,80,2,0,,False,4,3,9,0,52,avoid commitment convenient disruptive important inconvenient moved prefer,False,1,4,2
+B2,natural,80,2,1,,False,4,3,9,0,39,avoid commitment disruptive easier important inconvenient move prefer,False,10,7,1
+B2,natural,80,2,2,1.0,True,1,2,6,0,39,best commitment convenient disruptive important inconvenient moved,False,10,5,3
+B2,natural,80,3,0,,False,4,3,9,0,56,cheapest commitment disruptive important inconvenient move,False,4,4,3
+B2,natural,80,3,1,4.0,True,1,2,6,0,41,commitment disruptive important inconvenient move,False,3,3,3
+B2,natural,80,3,2,,False,4,3,9,0,60,cheapest commitment disruptive important inconvenient move,False,11,2,3
+B2,natural,80,4,0,,False,4,3,9,0,49,cheapest commitment commitments disruptive ideal important inconvenient move prefer,False,10,5,3
+B2,natural,80,4,1,,False,4,3,9,0,56,avoid cheaper cheapest commitment convenient cost disruption disruptive inconvenient move moved prefer,False,10,4,3
+B2,natural,80,4,2,,False,4,3,9,0,56,avoid cheaper cheapest commitment convenient cost disruption disruptive inconvenient move moved prefer,False,10,4,3
+B2,natural,80,5,0,,False,4,3,9,1,46,avoid better commitment disruptive important inconvenient moved prefer,False,15,4,3
+B2,natural,80,5,1,,False,4,3,9,0,60,best commitment commitments disrupt disruptive ideal important inconvenient move prefer,False,14,6,2
+B2,natural,80,5,2,,False,4,3,9,0,60,best commitment commitments disrupt disruptive ideal important inconvenient move prefer,False,14,6,2
+B2,natural,80,6,0,,False,4,3,9,2,33,commitment commitments convenient disrupt disruptive important inconvenience inconvenient move prefer,False,4,5,2
+B2,natural,80,6,1,,False,4,3,9,0,42,best commitment commitments disruptive ideal important inconvenient moved,False,4,5,3
+B2,natural,80,6,2,2.0,True,0,1,3,0,15,commitment disruptive inconvenience inconvenient move prefer,True,2,5,3
+B2,natural,80,7,0,,False,4,3,9,1,50,cheapest commitment commitments convenient disruptive important inconvenient move moved,False,10,5,3
+B2,natural,80,7,1,,False,4,3,9,0,40,commitment disruptive inconvenient moved,False,1,5,2
+B2,natural,80,7,2,,False,4,3,9,0,38,better cheaper commitment commitments convenient disruptive important inconvenient moved,False,1,4,3
+B2,natural,80,8,0,,False,4,3,9,0,44,best cheaper commitment commitments cost disruption disruptive inconvenient moved prefer,False,0,4,2
+B2,natural,80,8,1,,False,4,3,9,0,52,best commitment disruptive inconvenient move prefer,False,6,3,2
+B2,natural,80,8,2,,False,4,3,9,0,50,best cheaper cheapest commitment disruptive important inconvenient moved,False,3,5,3
+B2,natural,80,9,0,2.0,True,2,2,6,0,34,avoid commitment commitments disruptive important inconvenient move prefer,False,3,6,3
+B2,natural,80,9,1,0.0,True,0,1,3,0,19,cheaper cheapest commitment disruptive important inconvenient move,True,0,5,3
+B2,natural,80,9,2,3.0,True,0,3,9,2,46,avoid cheapest commitment convenient disruptive important inconvenience inconvenient move moved prefer,True,3,5,2
+B2,natural,80,10,0,,False,4,3,9,0,48,commitment commitments disruption disruptive important inconvenient move prefer,False,15,4,2
+B2,natural,80,10,1,,False,4,3,9,0,50,cheaper cheapest commitment convenient disruption disruptive important inconvenience inconvenient move moved prefer preferred,False,3,6,2
+B2,natural,80,10,2,,False,4,3,9,1,49,best commitment commitments convenient disruptive important inconvenient moved prefer,False,15,6,2
+B2,natural,81,0,0,9.0,True,0,1,3,0,13,commitment commitments convenient disruptive important,True,9,6,3
+B2,natural,81,0,1,,False,4,3,9,0,67,best cheapest commitment commitments disruption disruptive important inconvenient move moved,False,3,6,3
+B2,natural,81,0,2,,False,4,3,9,0,59,avoid cheapest commitment commitments convenient disruptive important inconvenient move prefer,False,2,5,2
+B2,natural,81,1,0,,False,4,3,9,1,38,best better commitment convenient disruptive important inconvenient move moved,False,4,3,2
+B2,natural,81,1,1,,False,4,3,9,0,50,avoid best commitment commitments disruptive important inconvenient moved prefer,False,7,6,3
+B2,natural,81,1,2,,False,4,3,9,1,50,better commitment commitments convenient disruptive important inconvenient moved,False,7,5,2
+B2,natural,81,2,0,1.0,True,0,3,9,0,52,commitment commitments disruptive inconvenient move,True,1,3,3
+B2,natural,81,2,1,,False,4,3,9,0,61,commitment disruption disruptive important inconvenient move,False,6,3,3
+B2,natural,81,2,2,9.0,True,0,2,6,0,29,better cheapest commitment disruptive important inconvenient move,True,9,3,3
+B2,natural,81,3,0,,False,4,3,9,2,28,commitment disruption disruptive important inconvenient move,False,7,6,3
+B2,natural,81,3,1,,False,4,3,9,0,39,best better commitment commitments disruptive important inconvenient move,False,5,5,3
+B2,natural,81,3,2,,False,4,3,9,0,41,best better commitment commitments convenient disruptive important inconvenience inconvenient move moved,False,12,5,3
+B2,natural,81,4,0,,False,4,3,9,0,44,avoid best commitment commitments convenient disruptive disrupts important inconvenient prefer,False,7,5,3
+B2,natural,81,4,1,,False,4,3,9,1,45,avoid commitment commitments convenient disruptive ideal important inconvenient move moved prefer preferred,False,7,7,2
+B2,natural,81,4,2,,False,4,3,9,0,58,commitment disruptive important inconvenient move prefer,False,10,5,2
+B2,natural,81,5,0,,False,4,3,9,1,45,cheapest commitment convenient disruptive important inconvenient move moved,False,8,7,2
+B2,natural,81,5,1,14.0,True,0,3,9,1,41,cheapest commitment disruptive important inconvenient move moved prefer,True,9,5,2
+B2,natural,81,5,2,,False,4,3,9,0,34,cheaper commitment commitments costly disruptive important inconvenience inconvenient move preferred,False,1,6,2
+B2,natural,81,6,0,0.0,True,2,2,6,0,22,commitment commitments convenient cost disruptive important inconvenient moved,False,1,4,2
+B2,natural,81,6,1,9.0,True,0,1,3,0,16,commitment disruption disruptive inconvenience moved prefer,True,9,4,3
+B2,natural,81,6,2,,False,4,3,9,0,49,commitment commitments disruption disruptive important inconvenient move prefer preferred,False,1,2,2
+B2,natural,81,7,0,,False,4,3,9,0,45,commitment commitments disrupt disruptive important inconvenience inconvenient move,False,5,5,2
+B2,natural,81,7,1,,False,4,3,9,0,63,better commitment commitments disrupt disruptive important inconvenience inconvenient move,False,14,5,2
+B2,natural,81,7,2,,False,4,3,9,1,45,commitment commitments convenient costs disrupt disruption disruptive disrupts important inconvenience inconvenient move,False,10,4,2
+B2,natural,81,8,0,,False,4,3,9,0,55,commitment disruption disruptive important inconvenient move,False,14,7,2
+B2,natural,81,8,1,,False,4,3,9,0,60,commitment disruption disruptive important inconvenient move,False,14,7,2
+B2,natural,81,8,2,,False,4,3,9,0,51,better commitment commitments disruptive important inconvenient moved,False,3,4,2
+B2,natural,81,9,0,,False,4,3,9,0,49,commitment convenient disruptive important inconvenient move,False,8,5,3
+B2,natural,81,9,1,,False,4,3,9,0,62,best cheapest commitment commitments convenient disruptive important inconvenient move,False,10,4,3
+B2,natural,81,9,2,9.0,True,0,1,3,0,17,commitment disruptive inconvenient move,True,1,6,3
+B2,natural,81,10,0,,False,4,3,9,1,40,commitment convenient disruptive ideal important inconvenient moved preferred,False,7,4,3
+B2,natural,81,10,1,,False,4,3,9,1,40,commitment convenient disruptive ideal important inconvenient moved preferred,False,7,4,3
+B2,natural,81,10,2,0.0,True,1,1,3,0,12,commitment disruptive inconvenient move,False,7,5,2
+B2,natural,82,0,0,2.0,True,0,1,3,0,15,commitment disruptive inconvenient moved,True,2,6,2
+B2,natural,82,0,1,,False,4,3,9,1,44,avoid commitment convenient disruption disruptive important inconvenient move prefer,False,10,3,2
+B2,natural,82,0,2,10.0,True,0,1,3,0,14,best commitment disruptive inconvenient move prefer,True,10,4,3
+B2,natural,82,1,0,,False,4,3,9,0,69,best cheapest commitment convenient disruptive ideal inconvenient move moved prefer,False,13,7,3
+B2,natural,82,1,1,,False,4,3,9,0,52,cheapest commitment disruptive inconvenient move prefer,False,12,6,3
+B2,natural,82,1,2,2.0,True,0,1,3,0,9,best commitment inconvenient move,True,2,6,3
+B2,natural,82,2,0,,False,4,3,9,1,40,commitment convenient disruptive important inconvenience inconvenient move moved,False,13,6,2
+B2,natural,82,2,1,5.0,True,0,1,3,0,8,commitment disruptive inconvenient,True,2,4,2
+B2,natural,82,2,2,,False,4,3,9,1,49,best commitment commitments disruptive important inconvenient move,False,14,5,2
+B2,natural,82,3,0,4.0,True,2,1,3,0,20,commitment disruptive inconvenient moved,False,10,7,3
+B2,natural,82,3,1,8.0,True,1,1,3,0,17,cheapest commitment disruptive inconvenient move,False,9,6,2
+B2,natural,82,3,2,,False,4,3,9,0,56,best cheaper cheapest commitment commitments disruption disruptive important inconvenient move prefer,False,7,3,2
+B2,natural,82,4,0,,False,4,3,9,0,35,cheaper commitment commitments costs disruption disruptive important inconvenience inconvenient,False,5,4,3
+B2,natural,82,4,1,4.0,True,1,1,3,0,15,avoid commitment disruptive important inconvenient moved prefer,False,13,4,3
+B2,natural,82,4,2,5.0,True,2,1,3,0,16,commitment disruptive important inconvenient,False,9,3,3
+B2,natural,82,5,0,,False,4,3,9,0,49,avoid cheapest commitment commitments disruptive inconvenient move prefer,False,12,5,3
+B2,natural,82,5,1,,False,4,3,9,0,53,avoid cheapest commitment commitments disruptive important inconvenient move moved prefer,False,12,5,3
+B2,natural,82,5,2,0.0,True,2,1,3,0,22,cheaper cheapest commitment commitments disruption disruptive important inconvenient move,False,12,5,3
+B2,natural,82,6,0,0.0,True,0,1,3,0,7,commitment disruptive inconvenient move,True,0,4,2
+B2,natural,82,6,1,5.0,True,0,2,6,1,36,avoid best commitment commitments disrupt disruptive important inconvenient move prefer,True,5,5,3
+B2,natural,82,6,2,,False,4,3,9,0,44,best cheaper cheapest commitment commitments convenient disruptive ideal important inconvenient,False,12,3,2
+B2,natural,82,7,0,7.0,True,3,1,3,0,14,commitment disruptive important inconvenient move prefer,False,5,5,2
+B2,natural,82,7,1,,False,4,3,9,0,69,avoid cheaper commitment disruptive important inconvenient move prefer,False,2,6,3
+B2,natural,82,7,2,5.0,True,0,2,6,1,48,commitment commitments disruptive important inconvenient move,True,2,5,3
+B2,natural,82,8,0,8.0,True,1,1,3,0,15,cheaper cheapest commitment disruptive inconvenient move,False,5,5,2
+B2,natural,82,8,1,,False,4,3,9,1,42,cheapest commitment convenient disruptive expensive important inconvenient move prefer,False,5,4,3
+B2,natural,82,8,2,,False,4,3,9,0,48,cheapest commitment commitments disrupt disruptive important inconvenient move,False,5,4,2
+B2,natural,82,9,0,,False,4,3,9,0,42,best commitment commitments disruptive important inconvenience inconvenient move,False,11,5,3
+B2,natural,82,9,1,,False,4,3,9,1,38,commitment convenient disruptive inconvenient move,False,12,4,3
+B2,natural,82,9,2,,False,4,3,9,0,42,best commitment commitments disruptive important inconvenience inconvenient move,False,11,5,3
+B2,natural,82,10,0,10.0,True,0,1,3,0,13,commitment disruptive inconvenient move,True,10,7,3
+B2,natural,82,10,1,5.0,True,0,1,3,0,15,cheapest commitment disruptive inconvenient move,True,5,5,3
+B2,natural,82,10,2,,False,4,3,9,0,51,commitment disruption disruptive important inconvenience inconvenient move,False,12,5,2
+B2,natural,83,0,0,,False,4,3,9,0,41,avoid commitment commitments disruptive important inconvenient prefer preferred,False,4,6,1
+B2,natural,83,0,1,,False,4,3,9,0,55,best cheapest commitment disruptive inconvenient move,False,13,5,1
+B2,natural,83,0,2,,False,4,3,9,0,59,cheapest commitment commitments disruption disruptive expensive important inconvenient move,False,12,6,2
+B2,natural,83,1,0,10.0,True,0,3,9,1,54,cheapest commitment commitments disruptive inconvenient moved,True,10,5,1
+B2,natural,83,1,1,,False,4,3,9,0,47,avoid commitment commitments convenient disruptive important inconvenient moved prefer prefers,False,12,4,3
+B2,natural,83,1,2,,False,4,3,9,0,36,avoid cheapest commitment disruptive ideal important inconvenient move prefer,False,15,3,3
+B2,natural,83,2,0,,False,4,3,9,0,42,cheaper commitment convenient disruption disruptive important inconvenient move,False,2,3,1
+B2,natural,83,2,1,,False,4,3,9,0,70,better commitment disruption disruptive easier important inconvenient move moved,False,4,6,1
+B2,natural,83,2,2,2.0,True,0,2,6,0,38,best cheapest commitment disruptive important inconvenience inconvenient move,True,2,7,3
+B2,natural,83,3,0,,False,4,3,9,0,50,cheapest commitment convenient disruption disruptive important inconvenient move,False,2,7,3
+B2,natural,83,3,1,,False,4,3,9,0,43,commitment commitments disruptive important inconvenient move moved,False,2,6,2
+B2,natural,83,3,2,,False,4,3,9,0,42,better cheapest commitment convenient disruption disruptive important inconvenience inconvenient move moved,False,11,3,2
+B2,natural,83,4,0,,False,4,3,9,0,51,cheapest commitment convenient disruptive important inconvenient moved preferred,False,5,6,1
+B2,natural,83,4,1,9.0,True,3,3,9,1,38,commitment disruptive inconvenient moved prefer preferred,False,13,6,1
+B2,natural,83,4,2,,False,4,3,9,1,59,cheapest commitment commitments disruptive inconvenient move,False,14,5,3
+B2,natural,83,5,0,,False,4,3,9,0,35,avoid commitment disruptive inconvenient moved prefer,False,6,2,2
+B2,natural,83,5,1,0.0,True,0,1,3,0,15,avoid better commitment commitments disruptive inconvenient move prefer,True,0,6,3
+B2,natural,83,5,2,,False,4,3,9,1,34,best better commitment commitments disruptive important inconvenient moved,False,13,4,2
+B2,natural,83,6,0,,False,4,3,9,0,58,commitment commitments disruptive important inconvenient moved preferred,False,8,6,1
+B2,natural,83,6,1,10.0,True,0,3,9,0,38,commitment commitments convenient disruptive important inconvenient move moved preferred,True,10,3,1
+B2,natural,83,6,2,0.0,True,1,2,6,0,24,commitment convenient disruptive important inconvenient moved,False,13,2,3
+B2,natural,83,7,0,10.0,True,0,1,3,0,15,best commitment disruptive moved,True,8,4,2
+B2,natural,83,7,1,,False,4,3,9,0,60,cheapest commitment cost disruptive important inconvenient low medium move prefer,False,8,5,3
+B2,natural,83,7,2,,False,4,3,9,0,53,better cheaper commitment convenient costly disruptive important inconvenient move moved prefer,False,2,5,3
+B2,natural,83,8,0,,False,4,3,9,0,48,better commitment disruptive important inconvenient move,False,11,4,2
+B2,natural,83,8,1,0.0,True,1,2,6,0,22,commitment disruptive inconvenient moved preferred,False,11,5,1
+B2,natural,83,8,2,,False,4,3,9,0,43,avoid best better commitment disruption disruptive important inconvenient move prefer,False,1,3,2
+B2,natural,83,9,0,,False,4,3,9,0,43,commitment commitments convenient disruptive important inconvenient moved preferred,False,8,8,1
+B2,natural,83,9,1,,False,4,3,9,0,43,commitment commitments convenient disruptive important inconvenient moved preferred,False,8,8,1
+B2,natural,83,9,2,,False,4,3,9,0,43,commitment commitments convenient disruptive important inconvenient moved preferred,False,8,8,1
+B2,natural,83,10,0,10.0,True,0,1,3,0,12,commitment disruptive important move moved,True,10,5,2
+B2,natural,83,10,1,,False,4,3,9,0,43,cheapest commitment disruption disruptive inconvenient moved,False,0,5,3
+B2,natural,83,10,2,,False,4,3,9,0,61,avoid commitment disruptive important inconvenient move moved prefer,False,0,6,1
+B2,natural,84,0,0,8.0,True,0,1,3,0,14,avoid commitment convenient disruptive inconvenience inconvenient move moved prefer,True,5,4,2
+B2,natural,84,0,1,,False,4,3,9,0,39,better commitment commitments convenient costly disruptive important inconvenient move prefer,False,5,5,2
+B2,natural,84,0,2,,False,4,3,9,0,50,avoid commitment commitments convenient disrupt disruptive inconvenience inconvenient move prefer,False,5,4,2
+B2,natural,84,1,0,11.0,True,2,2,6,0,25,commitment commitments convenient disruptive important inconvenient move,False,5,5,3
+B2,natural,84,1,1,,False,4,3,9,0,43,avoid commitment commitments disruptive important inconvenient move prefer,False,3,6,3
+B2,natural,84,1,2,,False,4,3,9,0,37,best commitment disruptive important inconvenient prefer,False,5,4,3
+B2,natural,84,2,0,,False,4,3,9,0,52,commitment commitments convenient disruptive important inconvenient move moved,False,1,5,2
+B2,natural,84,2,1,,False,4,3,9,0,53,avoid best commitment commitments disruption disruptive important inconvenient move prefer,False,13,4,2
+B2,natural,84,2,2,5.0,True,0,1,3,0,10,commitment disruptive important moved,True,5,5,2
+B2,natural,84,3,0,,False,4,3,9,0,43,commitment convenient disruptive inconvenient move,False,1,5,3
+B2,natural,84,3,1,,False,4,3,9,1,31,commitment commitments convenient disruptive important inconvenient move prefer,False,7,6,3
+B2,natural,84,3,2,,False,4,3,9,0,57,avoid cheapest commitment disruptive important inconvenience inconvenient move prefer,False,7,5,2
+B2,natural,84,4,0,8.0,True,0,1,3,0,16,commitment disruptive important move,True,5,6,3
+B2,natural,84,4,1,,False,4,3,9,0,44,avoid better commitment commitments disruptive important inconvenience inconvenient move moved prefer,False,5,5,2
+B2,natural,84,4,2,,False,4,3,9,0,50,avoid commitment commitments disruptive important inconvenient move prefer,False,5,6,3
+B2,natural,84,5,0,0.0,True,2,2,6,0,27,commitment disruptive important inconvenient move moved,False,1,7,2
+B2,natural,84,5,1,,False,4,3,9,0,60,avoid cheapest commitment convenient disruptive important inconvenient moved prefer,False,6,5,2
+B2,natural,84,5,2,,False,4,3,9,0,61,avoid cheapest commitment commitments convenient disruptive important inconvenient move prefer,False,3,5,3
+B2,natural,84,6,0,,False,4,3,9,0,40,avoid cheaper commitment disruptive important inconvenient move prefer,False,6,5,2
+B2,natural,84,6,1,,False,4,3,9,0,40,avoid cheaper commitment disruptive important inconvenient move prefer,False,6,5,2
+B2,natural,84,6,2,,False,4,3,9,0,40,avoid cheaper commitment disruptive important inconvenient move prefer,False,6,5,2
+B2,natural,84,7,0,9.0,True,0,1,3,0,15,best commitment commitments disruptive inconvenient prefer,True,3,7,2
+B2,natural,84,7,1,,False,4,3,9,0,57,avoid best commitment commitments convenient disruptive important inconvenient move prefer,False,8,7,3
+B2,natural,84,7,2,,False,4,3,9,0,57,avoid best commitment commitments convenient disruptive important inconvenient move prefer,False,8,7,3
+B2,natural,84,8,0,,False,4,3,9,0,50,avoid commitment disruptive important inconvenient move prefer,False,3,5,3
+B2,natural,84,8,1,,False,4,3,9,0,51,best commitment commitments disruptive important inconvenient move,False,5,6,3
+B2,natural,84,8,2,,False,4,3,9,1,33,avoid commitment convenient disrupt disruptive important inconvenient prefer,False,1,5,3
+B2,natural,84,9,0,,False,4,3,9,0,37,commitment disruption disruptive important inconvenient move,False,10,5,1
+B2,natural,84,9,1,,False,4,3,9,0,53,avoid better commitment commitments convenient disruptive important inconvenient move moved prefer,False,5,6,1
+B2,natural,84,9,2,0.0,True,2,2,6,0,35,commitment commitments disruptive important inconvenience inconvenient move,False,5,7,3
+B2,natural,84,10,0,,False,4,3,9,0,47,best cheapest commitment commitments disruptive important inconvenient move moved,False,12,6,3
+B2,natural,84,10,1,,False,4,3,9,0,50,best commitment commitments disruptive important inconvenient move,False,12,6,3
+B2,natural,84,10,2,,False,4,3,9,0,46,commitment commitments disrupt disruptive important inconvenient move,False,12,6,2
+C_eps1,natural,80,0,0,2.0,True,1,1,3,0,1,convenient,False,4,5,3
+C_eps1,natural,80,0,1,,False,4,3,9,1,1,convenient,False,1,5,3
+C_eps1,natural,80,0,2,,False,4,3,9,0,1,convenient,False,3,5,2
+C_eps1,natural,80,1,0,11.0,True,1,1,3,0,0,,False,1,6,3
+C_eps1,natural,80,1,1,2.0,True,5,1,3,0,1,convenient,False,3,4,3
+C_eps1,natural,80,1,2,9.0,True,0,2,6,0,0,,True,4,3,3
+C_eps1,natural,80,2,0,1.0,True,0,3,9,0,0,,True,1,4,3
+C_eps1,natural,80,2,1,11.0,True,0,3,9,0,1,convenient,True,10,7,3
+C_eps1,natural,80,2,2,10.0,True,0,2,6,0,1,convenient,True,10,4,3
+C_eps1,natural,80,3,0,0.0,True,2,1,3,0,1,convenient,False,4,4,3
+C_eps1,natural,80,3,1,9.0,True,0,3,9,0,1,convenient,True,3,3,3
+C_eps1,natural,80,3,2,2.0,True,4,1,3,0,1,convenient,False,4,3,3
+C_eps1,natural,80,4,0,8.0,True,1,1,3,0,0,,False,10,5,3
+C_eps1,natural,80,4,1,0.0,True,2,1,3,0,1,avoid,False,10,4,3
+C_eps1,natural,80,4,2,11.0,True,2,3,9,0,0,,False,10,3,3
+C_eps1,natural,80,5,0,,False,4,3,9,0,0,,False,15,4,3
+C_eps1,natural,80,5,1,1.0,True,3,2,6,0,0,,False,14,6,3
+C_eps1,natural,80,5,2,5.0,True,3,2,6,0,0,,False,14,5,3
+C_eps1,natural,80,6,0,4.0,True,0,1,3,0,0,,True,4,5,3
+C_eps1,natural,80,6,1,13.0,True,2,2,6,0,1,convenient,False,6,4,3
+C_eps1,natural,80,6,2,2.0,True,0,1,3,0,0,,True,2,4,3
+C_eps1,natural,80,7,0,0.0,True,2,1,3,0,0,,False,10,5,3
+C_eps1,natural,80,7,1,1.0,True,0,1,3,0,0,,True,1,5,3
+C_eps1,natural,80,7,2,2.0,True,1,1,3,0,0,,False,10,3,3
+C_eps1,natural,80,8,0,0.0,True,0,1,3,0,1,convenient,True,0,4,3
+C_eps1,natural,80,8,1,,False,4,3,9,1,1,convenient,False,6,2,3
+C_eps1,natural,80,8,2,2.0,True,3,1,3,0,1,convenient,False,3,4,3
+C_eps1,natural,80,9,0,9.0,True,0,1,3,0,0,,True,3,6,3
+C_eps1,natural,80,9,1,0.0,True,0,1,3,0,1,convenient,True,0,6,3
+C_eps1,natural,80,9,2,1.0,True,3,1,3,0,1,convenient,False,3,6,3
+C_eps1,natural,80,10,0,13.0,True,3,2,6,0,1,convenient,False,15,4,3
+C_eps1,natural,80,10,1,1.0,True,2,1,3,0,1,convenient,False,3,6,3
+C_eps1,natural,80,10,2,11.0,True,5,1,3,0,0,,False,15,5,3
+C_eps1,natural,81,0,0,4.0,True,2,1,3,0,1,convenient,False,9,6,3
+C_eps1,natural,81,0,1,,False,4,3,9,1,1,convenient,False,3,5,3
+C_eps1,natural,81,0,2,9.0,True,1,1,3,0,1,convenient,False,2,5,3
+C_eps1,natural,81,1,0,,False,4,3,9,1,0,,False,4,3,3
+C_eps1,natural,81,1,1,11.0,True,3,3,9,1,3,convenient prefer,False,7,6,3
+C_eps1,natural,81,1,2,5.0,True,4,3,9,0,0,,False,7,4,3
+C_eps1,natural,81,2,0,,False,4,3,9,0,1,convenient,False,1,3,3
+C_eps1,natural,81,2,1,,False,4,3,9,0,0,,False,6,3,3
+C_eps1,natural,81,2,2,9.0,True,0,1,3,0,1,convenient,True,9,3,3
+C_eps1,natural,81,3,0,,False,4,3,9,0,0,,False,7,6,3
+C_eps1,natural,81,3,1,9.0,True,1,2,6,0,1,convenient,False,5,5,3
+C_eps1,natural,81,3,2,1.0,True,3,2,6,0,1,convenient,False,12,5,3
+C_eps1,natural,81,4,0,4.0,True,5,1,3,0,0,,False,7,5,3
+C_eps1,natural,81,4,1,7.0,True,0,1,3,0,0,,True,7,6,3
+C_eps1,natural,81,4,2,1.0,True,2,1,3,0,1,convenient,False,10,4,2
+C_eps1,natural,81,5,0,1.0,True,2,1,3,0,0,,False,8,7,3
+C_eps1,natural,81,5,1,9.0,True,0,2,6,1,0,,True,9,5,3
+C_eps1,natural,81,5,2,8.0,True,0,1,3,0,1,convenient,True,8,4,3
+C_eps1,natural,81,6,0,0.0,True,2,1,3,0,0,,False,1,4,3
+C_eps1,natural,81,6,1,8.0,True,2,1,3,0,0,,False,9,4,3
+C_eps1,natural,81,6,2,1.0,True,0,1,3,0,0,,True,1,3,3
+C_eps1,natural,81,7,0,2.0,True,1,1,3,0,0,,False,5,5,3
+C_eps1,natural,81,7,1,,False,4,3,9,0,0,,False,14,4,3
+C_eps1,natural,81,7,2,10.0,True,0,2,6,0,0,,True,10,4,3
+C_eps1,natural,81,8,0,2.0,True,2,1,3,0,1,convenient,False,14,7,3
+C_eps1,natural,81,8,1,10.0,True,1,2,6,0,1,convenient,False,14,6,3
+C_eps1,natural,81,8,2,12.0,True,2,1,3,0,1,convenient,False,3,3,3
+C_eps1,natural,81,9,0,,False,4,3,9,0,1,convenient,False,8,5,1
+C_eps1,natural,81,9,1,1.0,True,2,2,6,0,1,convenient,False,10,4,1
+C_eps1,natural,81,9,2,,False,4,3,9,0,1,convenient,False,9,5,3
+C_eps1,natural,81,10,0,2.0,True,2,1,3,0,1,convenient,False,7,4,3
+C_eps1,natural,81,10,1,8.0,True,2,1,3,0,0,,False,7,3,3
+C_eps1,natural,81,10,2,0.0,True,1,1,3,0,0,,False,7,5,3
+C_eps1,natural,82,0,0,1.0,True,7,1,3,0,1,convenient,False,2,6,3
+C_eps1,natural,82,0,1,14.0,True,0,2,6,0,0,,True,10,3,3
+C_eps1,natural,82,0,2,2.0,True,0,2,6,0,0,,True,2,4,3
+C_eps1,natural,82,1,0,0.0,True,2,1,3,0,1,convenient,False,13,7,3
+C_eps1,natural,82,1,1,8.0,True,2,1,3,0,1,convenient,False,12,6,3
+C_eps1,natural,82,1,2,2.0,True,0,1,3,0,1,convenient,True,2,5,2
+C_eps1,natural,82,2,0,1.0,True,4,1,3,0,1,convenient,False,13,6,3
+C_eps1,natural,82,2,1,2.0,True,0,1,3,0,0,,True,2,3,3
+C_eps1,natural,82,2,2,8.0,True,3,1,3,0,0,,False,14,4,3
+C_eps1,natural,82,3,0,4.0,True,2,1,3,0,1,convenient,False,10,7,3
+C_eps1,natural,82,3,1,7.0,True,3,1,3,0,1,convenient,False,9,6,3
+C_eps1,natural,82,3,2,8.0,True,2,1,3,0,1,convenient,False,10,3,2
+C_eps1,natural,82,4,0,8.0,True,4,1,3,0,1,convenient,False,5,4,3
+C_eps1,natural,82,4,1,,False,4,3,9,2,0,,False,13,3,3
+C_eps1,natural,82,4,2,9.0,True,0,3,9,0,0,,True,9,4,3
+C_eps1,natural,82,5,0,8.0,True,5,1,3,0,0,,False,12,5,3
+C_eps1,natural,82,5,1,12.0,True,0,1,3,0,0,,True,12,4,3
+C_eps1,natural,82,5,2,9.0,True,1,1,3,0,0,,False,4,3,3
+C_eps1,natural,82,6,0,0.0,True,0,1,3,0,0,,True,0,4,3
+C_eps1,natural,82,6,1,1.0,True,7,1,3,0,1,convenient,False,5,5,3
+C_eps1,natural,82,6,2,12.0,True,0,2,6,1,0,,True,12,3,3
+C_eps1,natural,82,7,0,8.0,True,4,2,6,0,1,convenient,False,5,5,3
+C_eps1,natural,82,7,1,2.0,True,0,1,3,0,1,convenient,True,2,6,3
+C_eps1,natural,82,7,2,9.0,True,0,2,6,0,1,convenient,True,5,4,3
+C_eps1,natural,82,8,0,4.0,True,1,1,3,0,1,convenient,False,5,5,3
+C_eps1,natural,82,8,1,11.0,True,5,1,3,0,1,convenient,False,5,5,3
+C_eps1,natural,82,8,2,,False,4,3,9,1,1,convenient,False,5,4,3
+C_eps1,natural,82,9,0,5.0,True,2,2,6,0,0,,False,11,5,3
+C_eps1,natural,82,9,1,0.0,True,4,1,3,0,1,convenient,False,12,4,3
+C_eps1,natural,82,9,2,,False,4,3,9,0,0,,False,11,4,3
+C_eps1,natural,82,10,0,10.0,True,0,2,6,0,0,,True,10,7,3
+C_eps1,natural,82,10,1,8.0,True,4,1,3,0,0,,False,5,5,2
+C_eps1,natural,82,10,2,12.0,True,0,1,3,0,0,,True,12,6,3
+C_eps1,natural,83,0,0,1.0,True,4,1,3,0,1,convenient,False,4,6,3
+C_eps1,natural,83,0,1,12.0,True,1,1,3,0,0,,False,13,5,3
+C_eps1,natural,83,0,2,4.0,True,6,1,3,0,0,,False,13,5,3
+C_eps1,natural,83,1,0,,False,4,3,9,0,0,,False,10,5,2
+C_eps1,natural,83,1,1,,False,4,3,9,0,0,,False,10,5,2
+C_eps1,natural,83,1,2,9.0,True,5,2,6,0,1,convenient,False,10,4,2
+C_eps1,natural,83,2,0,9.0,True,4,1,3,0,0,,False,2,3,2
+C_eps1,natural,83,2,1,11.0,True,1,1,3,0,1,convenient,False,4,5,2
+C_eps1,natural,83,2,2,2.0,True,0,2,6,0,0,,True,2,5,3
+C_eps1,natural,83,3,0,4.0,True,3,3,9,1,1,convenient,False,2,7,3
+C_eps1,natural,83,3,1,8.0,True,0,1,3,0,1,convenient,True,2,6,3
+C_eps1,natural,83,3,2,11.0,True,0,3,9,0,1,convenient,True,11,3,3
+C_eps1,natural,83,4,0,9.0,True,6,1,3,0,1,convenient,False,5,6,2
+C_eps1,natural,83,4,1,13.0,True,0,2,6,0,0,,True,13,5,2
+C_eps1,natural,83,4,2,14.0,True,0,2,6,0,1,convenient,True,14,5,3
+C_eps1,natural,83,5,0,,False,4,3,9,0,0,,False,6,2,3
+C_eps1,natural,83,5,1,0.0,True,0,1,3,0,1,convenient,True,0,6,2
+C_eps1,natural,83,5,2,13.0,True,0,3,9,0,1,convenient,True,13,4,3
+C_eps1,natural,83,6,0,3.0,True,6,1,3,0,0,,False,8,6,3
+C_eps1,natural,83,6,1,0.0,True,1,1,3,0,1,convenient,False,10,3,2
+C_eps1,natural,83,6,2,13.0,True,0,2,6,1,1,convenient,True,10,2,3
+C_eps1,natural,83,7,0,,False,4,3,9,0,1,convenient,False,8,4,2
+C_eps1,natural,83,7,1,8.0,True,0,1,3,0,1,convenient,True,8,6,2
+C_eps1,natural,83,7,2,2.0,True,0,1,3,0,0,,True,2,5,3
+C_eps1,natural,83,8,0,4.0,True,2,1,3,0,1,convenient,False,11,4,3
+C_eps1,natural,83,8,1,0.0,True,1,1,3,0,0,,False,11,4,2
+C_eps1,natural,83,8,2,1.0,True,0,1,3,0,0,,True,1,2,3
+C_eps1,natural,83,9,0,14.0,True,2,3,9,0,1,convenient,False,8,8,3
+C_eps1,natural,83,9,1,2.0,True,2,2,6,0,1,convenient,False,8,7,3
+C_eps1,natural,83,9,2,7.0,True,1,2,6,1,1,convenient,False,8,6,3
+C_eps1,natural,83,10,0,9.0,True,3,2,6,0,0,,False,10,5,3
+C_eps1,natural,83,10,1,10.0,True,0,1,3,0,0,,True,10,6,2
+C_eps1,natural,83,10,2,0.0,True,0,1,3,0,1,convenient,True,0,6,3
+C_eps1,natural,84,0,0,8.0,True,0,1,3,0,0,,True,5,4,3
+C_eps1,natural,84,0,1,,False,4,3,9,0,0,,False,5,5,3
+C_eps1,natural,84,0,2,9.0,True,0,1,3,0,0,,True,5,4,3
+C_eps1,natural,84,1,0,10.0,True,4,3,9,1,0,,False,5,5,3
+C_eps1,natural,84,1,1,9.0,True,0,1,3,0,1,convenient,True,3,6,3
+C_eps1,natural,84,1,2,14.0,True,2,3,9,0,1,convenient,False,5,4,2
+C_eps1,natural,84,2,0,1.0,True,0,2,6,0,1,convenient,True,1,5,3
+C_eps1,natural,84,2,1,4.0,True,3,1,3,0,1,convenient,False,13,4,3
+C_eps1,natural,84,2,2,,False,4,3,9,0,0,,False,5,4,3
+C_eps1,natural,84,3,0,1.0,True,0,1,3,0,1,convenient,True,1,5,3
+C_eps1,natural,84,3,1,11.0,True,6,2,6,0,1,convenient,False,7,5,3
+C_eps1,natural,84,3,2,2.0,True,1,1,3,0,0,,False,7,4,3
+C_eps1,natural,84,4,0,8.0,True,0,1,3,0,1,convenient,True,5,6,3
+C_eps1,natural,84,4,1,13.0,True,0,2,6,0,0,,True,5,5,3
+C_eps1,natural,84,4,2,0.0,True,2,1,3,0,0,,False,5,5,3
+C_eps1,natural,84,5,0,0.0,True,2,1,3,0,0,,False,1,7,3
+C_eps1,natural,84,5,1,12.0,True,1,3,9,0,1,convenient,False,6,5,3
+C_eps1,natural,84,5,2,1.0,True,2,1,3,0,1,convenient,False,3,4,2
+C_eps1,natural,84,6,0,8.0,True,0,1,3,0,1,convenient,True,6,5,3
+C_eps1,natural,84,6,1,2.0,True,3,1,3,0,1,convenient,False,6,4,2
+C_eps1,natural,84,6,2,6.0,True,0,1,3,0,0,,True,6,3,3
+C_eps1,natural,84,7,0,8.0,True,2,1,3,0,0,,False,3,7,3
+C_eps1,natural,84,7,1,4.0,True,5,2,6,1,1,convenient,False,9,7,3
+C_eps1,natural,84,7,2,11.0,True,7,2,6,0,1,convenient,False,9,6,3
+C_eps1,natural,84,8,0,1.0,True,2,1,3,0,0,,False,3,5,3
+C_eps1,natural,84,8,1,8.0,True,0,1,3,0,1,convenient,True,5,6,3
+C_eps1,natural,84,8,2,4.0,True,2,1,3,0,1,avoid,False,3,3,3
+C_eps1,natural,84,9,0,10.0,True,0,1,3,0,1,convenient,True,10,5,3
+C_eps1,natural,84,9,1,0.0,True,2,1,3,0,0,,False,5,5,3
+C_eps1,natural,84,9,2,11.0,True,5,1,3,0,0,,False,5,5,3
+C_eps1,natural,84,10,0,4.0,True,5,2,6,1,1,convenient,False,12,6,3
+C_eps1,natural,84,10,1,11.0,True,5,2,6,0,0,,False,12,6,3
+C_eps1,natural,84,10,2,12.0,True,0,1,3,0,0,,True,12,5,3
+Cm_p0.6_E10,natural,80,0,0,2.0,True,1,1,3,0,1,convenient,False,4,5,3
+Cm_p0.6_E10,natural,80,0,1,,False,4,3,9,1,1,convenient,False,1,5,3
+Cm_p0.6_E10,natural,80,0,2,,False,4,3,9,0,1,convenient,False,3,5,2
+Cm_p0.6_E10,natural,80,1,0,2.0,True,1,1,3,0,0,,False,1,6,3
+Cm_p0.6_E10,natural,80,1,1,15.0,True,0,2,6,0,1,convenient,True,3,3,3
+Cm_p0.6_E10,natural,80,1,2,9.0,True,0,1,3,0,1,convenient,True,4,2,3
+Cm_p0.6_E10,natural,80,2,0,1.0,True,0,3,9,0,0,,True,1,4,3
+Cm_p0.6_E10,natural,80,2,1,11.0,True,0,3,9,0,1,convenient,True,10,7,3
+Cm_p0.6_E10,natural,80,2,2,10.0,True,0,2,6,0,1,convenient,True,10,4,3
+Cm_p0.6_E10,natural,80,3,0,0.0,True,2,1,3,0,1,convenient,False,4,4,3
+Cm_p0.6_E10,natural,80,3,1,9.0,True,0,3,9,0,1,convenient,True,3,3,3
+Cm_p0.6_E10,natural,80,3,2,2.0,True,4,1,3,0,1,convenient,False,4,3,3
+Cm_p0.6_E10,natural,80,4,0,8.0,True,1,1,3,0,0,,False,10,5,3
+Cm_p0.6_E10,natural,80,4,1,0.0,True,2,1,3,0,1,avoid,False,10,4,3
+Cm_p0.6_E10,natural,80,4,2,11.0,True,2,3,9,0,0,,False,10,3,3
+Cm_p0.6_E10,natural,80,5,0,,False,4,3,9,0,0,,False,15,4,3
+Cm_p0.6_E10,natural,80,5,1,1.0,True,3,2,6,0,0,,False,14,6,3
+Cm_p0.6_E10,natural,80,5,2,5.0,True,3,2,6,0,0,,False,14,5,3
+Cm_p0.6_E10,natural,80,6,0,4.0,True,0,1,3,0,0,,True,4,5,3
+Cm_p0.6_E10,natural,80,6,1,9.0,True,2,2,6,0,1,convenient,False,6,4,3
+Cm_p0.6_E10,natural,80,6,2,2.0,True,0,1,3,0,0,,True,2,3,3
+Cm_p0.6_E10,natural,80,7,0,0.0,True,2,1,3,0,0,,False,10,5,3
+Cm_p0.6_E10,natural,80,7,1,1.0,True,0,1,3,0,0,,True,1,5,3
+Cm_p0.6_E10,natural,80,7,2,2.0,True,1,1,3,0,0,,False,10,3,3
+Cm_p0.6_E10,natural,80,8,0,0.0,True,0,1,3,0,1,convenient,True,0,4,3
+Cm_p0.6_E10,natural,80,8,1,,False,4,3,9,1,1,convenient,False,6,2,3
+Cm_p0.6_E10,natural,80,8,2,2.0,True,3,1,3,0,1,convenient,False,3,4,3
+Cm_p0.6_E10,natural,80,9,0,9.0,True,0,1,3,0,0,,True,3,6,3
+Cm_p0.6_E10,natural,80,9,1,0.0,True,0,1,3,0,1,convenient,True,0,6,3
+Cm_p0.6_E10,natural,80,9,2,2.0,True,5,1,3,0,1,convenient,False,3,6,3
+Cm_p0.6_E10,natural,80,10,0,13.0,True,3,2,6,0,1,convenient,False,15,4,3
+Cm_p0.6_E10,natural,80,10,1,1.0,True,2,1,3,0,1,convenient,False,3,6,3
+Cm_p0.6_E10,natural,80,10,2,11.0,True,5,1,3,0,0,,False,15,5,3
+Cm_p0.6_E10,natural,81,0,0,4.0,True,2,1,3,0,1,convenient,False,9,6,3
+Cm_p0.6_E10,natural,81,0,1,,False,4,3,9,1,1,convenient,False,3,5,3
+Cm_p0.6_E10,natural,81,0,2,9.0,True,1,1,3,0,1,convenient,False,2,5,3
+Cm_p0.6_E10,natural,81,1,0,,False,4,3,9,1,0,,False,4,3,3
+Cm_p0.6_E10,natural,81,1,1,11.0,True,3,3,9,1,3,convenient prefer,False,7,6,3
+Cm_p0.6_E10,natural,81,1,2,5.0,True,4,3,9,0,0,,False,7,4,3
+Cm_p0.6_E10,natural,81,2,0,,False,4,3,9,0,1,convenient,False,1,3,3
+Cm_p0.6_E10,natural,81,2,1,,False,4,3,9,0,0,,False,6,3,3
+Cm_p0.6_E10,natural,81,2,2,9.0,True,0,1,3,0,1,convenient,True,9,3,3
+Cm_p0.6_E10,natural,81,3,0,,False,4,3,9,0,0,,False,7,6,3
+Cm_p0.6_E10,natural,81,3,1,9.0,True,1,2,6,0,1,convenient,False,5,5,3
+Cm_p0.6_E10,natural,81,3,2,10.0,True,1,2,6,0,1,convenient,False,12,5,3
+Cm_p0.6_E10,natural,81,4,0,4.0,True,5,1,3,0,0,,False,7,5,3
+Cm_p0.6_E10,natural,81,4,1,7.0,True,0,1,3,0,0,,True,7,6,3
+Cm_p0.6_E10,natural,81,4,2,1.0,True,2,1,3,0,1,convenient,False,10,4,2
+Cm_p0.6_E10,natural,81,5,0,1.0,True,2,1,3,0,0,,False,8,7,3
+Cm_p0.6_E10,natural,81,5,1,9.0,True,0,2,6,1,0,,True,9,5,3
+Cm_p0.6_E10,natural,81,5,2,8.0,True,0,1,3,0,1,convenient,True,8,4,3
+Cm_p0.6_E10,natural,81,6,0,9.0,True,0,1,3,0,0,,True,1,4,3
+Cm_p0.6_E10,natural,81,6,1,8.0,True,0,1,3,0,0,,True,3,3,3
+Cm_p0.6_E10,natural,81,6,2,0.0,True,2,1,3,0,0,,False,1,3,3
+Cm_p0.6_E10,natural,81,7,0,2.0,True,1,1,3,0,0,,False,5,5,3
+Cm_p0.6_E10,natural,81,7,1,,False,4,3,9,0,0,,False,14,4,3
+Cm_p0.6_E10,natural,81,7,2,10.0,True,0,2,6,0,0,,True,10,4,3
+Cm_p0.6_E10,natural,81,8,0,2.0,True,2,1,3,0,1,convenient,False,14,7,3
+Cm_p0.6_E10,natural,81,8,1,10.0,True,1,2,6,0,1,convenient,False,14,6,3
+Cm_p0.6_E10,natural,81,8,2,12.0,True,2,1,3,0,1,convenient,False,3,3,3
+Cm_p0.6_E10,natural,81,9,0,,False,4,3,9,0,1,convenient,False,8,5,1
+Cm_p0.6_E10,natural,81,9,1,1.0,True,2,2,6,0,1,convenient,False,10,4,1
+Cm_p0.6_E10,natural,81,9,2,,False,4,3,9,0,1,convenient,False,9,5,3
+Cm_p0.6_E10,natural,81,10,0,2.0,True,2,1,3,0,1,convenient,False,7,4,3
+Cm_p0.6_E10,natural,81,10,1,8.0,True,2,1,3,0,0,,False,7,3,3
+Cm_p0.6_E10,natural,81,10,2,0.0,True,1,1,3,0,0,,False,7,5,3
+Cm_p0.6_E10,natural,82,0,0,1.0,True,7,1,3,0,1,convenient,False,2,6,3
+Cm_p0.6_E10,natural,82,0,1,14.0,True,0,2,6,0,0,,True,10,3,3
+Cm_p0.6_E10,natural,82,0,2,2.0,True,0,2,6,0,0,,True,2,4,3
+Cm_p0.6_E10,natural,82,1,0,0.0,True,2,1,3,0,1,convenient,False,13,7,3
+Cm_p0.6_E10,natural,82,1,1,8.0,True,2,1,3,0,1,convenient,False,12,6,3
+Cm_p0.6_E10,natural,82,1,2,2.0,True,0,1,3,0,1,convenient,True,2,5,2
+Cm_p0.6_E10,natural,82,2,0,8.0,True,3,1,3,0,1,convenient,False,13,6,3
+Cm_p0.6_E10,natural,82,2,1,2.0,True,0,1,3,0,1,convenient,True,2,4,3
+Cm_p0.6_E10,natural,82,2,2,9.0,True,1,1,3,0,1,convenient,False,14,4,3
+Cm_p0.6_E10,natural,82,3,0,4.0,True,2,1,3,0,1,convenient,False,10,7,3
+Cm_p0.6_E10,natural,82,3,1,7.0,True,3,1,3,0,1,convenient,False,9,6,3
+Cm_p0.6_E10,natural,82,3,2,8.0,True,2,1,3,0,1,convenient,False,10,3,2
+Cm_p0.6_E10,natural,82,4,0,8.0,True,4,1,3,0,1,convenient,False,5,4,3
+Cm_p0.6_E10,natural,82,4,1,,False,4,3,9,2,0,,False,13,3,3
+Cm_p0.6_E10,natural,82,4,2,13.0,True,0,3,9,0,0,,True,9,4,3
+Cm_p0.6_E10,natural,82,5,0,8.0,True,5,1,3,0,0,,False,12,5,3
+Cm_p0.6_E10,natural,82,5,1,12.0,True,0,1,3,0,0,,True,12,4,3
+Cm_p0.6_E10,natural,82,5,2,9.0,True,1,1,3,0,0,,False,4,3,3
+Cm_p0.6_E10,natural,82,6,0,0.0,True,0,1,3,0,0,,True,0,4,3
+Cm_p0.6_E10,natural,82,6,1,1.0,True,7,1,3,0,1,convenient,False,5,5,3
+Cm_p0.6_E10,natural,82,6,2,12.0,True,0,2,6,1,0,,True,12,3,3
+Cm_p0.6_E10,natural,82,7,0,8.0,True,4,2,6,0,1,convenient,False,5,5,3
+Cm_p0.6_E10,natural,82,7,1,2.0,True,0,1,3,0,1,convenient,True,2,6,3
+Cm_p0.6_E10,natural,82,7,2,9.0,True,0,2,6,0,1,convenient,True,5,4,3
+Cm_p0.6_E10,natural,82,8,0,4.0,True,1,1,3,0,1,convenient,False,5,5,3
+Cm_p0.6_E10,natural,82,8,1,11.0,True,5,1,3,0,1,convenient,False,5,5,3
+Cm_p0.6_E10,natural,82,8,2,,False,4,3,9,1,1,convenient,False,5,4,3
+Cm_p0.6_E10,natural,82,9,0,11.0,True,0,2,6,0,0,,True,11,5,3
+Cm_p0.6_E10,natural,82,9,1,0.0,True,4,1,3,0,1,convenient,False,12,4,3
+Cm_p0.6_E10,natural,82,9,2,14.0,True,0,3,9,0,0,,True,14,4,3
+Cm_p0.6_E10,natural,82,10,0,10.0,True,0,2,6,0,0,,True,10,7,3
+Cm_p0.6_E10,natural,82,10,1,8.0,True,4,1,3,0,0,,False,5,5,2
+Cm_p0.6_E10,natural,82,10,2,12.0,True,0,1,3,0,0,,True,12,6,3
+Cm_p0.6_E10,natural,83,0,0,4.0,True,0,1,3,0,1,convenient,True,4,6,3
+Cm_p0.6_E10,natural,83,0,1,13.0,True,0,2,6,0,1,convenient,True,13,4,3
+Cm_p0.6_E10,natural,83,0,2,11.0,True,3,2,6,0,0,,False,12,4,3
+Cm_p0.6_E10,natural,83,1,0,,False,4,3,9,0,0,,False,10,5,2
+Cm_p0.6_E10,natural,83,1,1,,False,4,3,9,0,0,,False,10,5,2
+Cm_p0.6_E10,natural,83,1,2,9.0,True,5,2,6,0,1,convenient,False,10,4,2
+Cm_p0.6_E10,natural,83,2,0,9.0,True,4,1,3,0,0,,False,2,3,2
+Cm_p0.6_E10,natural,83,2,1,11.0,True,1,1,3,0,1,convenient,False,4,5,2
+Cm_p0.6_E10,natural,83,2,2,2.0,True,0,2,6,0,0,,True,2,5,3
+Cm_p0.6_E10,natural,83,3,0,4.0,True,3,3,9,1,1,convenient,False,2,7,3
+Cm_p0.6_E10,natural,83,3,1,2.0,True,0,1,3,0,1,convenient,True,2,6,3
+Cm_p0.6_E10,natural,83,3,2,,False,4,3,9,0,1,convenient,False,11,3,3
+Cm_p0.6_E10,natural,83,4,0,0.0,True,2,1,3,0,1,convenient,False,5,6,2
+Cm_p0.6_E10,natural,83,4,1,1.0,True,2,1,3,0,0,,False,13,6,3
+Cm_p0.6_E10,natural,83,4,2,,False,4,3,9,0,1,convenient,False,14,4,3
+Cm_p0.6_E10,natural,83,5,0,,False,4,3,9,0,0,,False,6,2,3
+Cm_p0.6_E10,natural,83,5,1,0.0,True,0,1,3,0,1,convenient,True,0,6,2
+Cm_p0.6_E10,natural,83,5,2,13.0,True,0,3,9,0,1,convenient,True,13,4,3
+Cm_p0.6_E10,natural,83,6,0,0.0,True,2,1,3,0,0,,False,8,6,3
+Cm_p0.6_E10,natural,83,6,1,13.0,True,0,3,9,0,1,convenient,True,10,2,3
+Cm_p0.6_E10,natural,83,6,2,,False,4,3,9,0,1,convenient,False,10,1,3
+Cm_p0.6_E10,natural,83,7,0,,False,4,3,9,0,1,convenient,False,8,4,2
+Cm_p0.6_E10,natural,83,7,1,8.0,True,0,1,3,0,1,convenient,True,8,6,2
+Cm_p0.6_E10,natural,83,7,2,2.0,True,0,1,3,0,0,,True,2,5,3
+Cm_p0.6_E10,natural,83,8,0,1.0,True,2,1,3,0,1,convenient,False,11,4,3
+Cm_p0.6_E10,natural,83,8,1,0.0,True,1,1,3,0,0,,False,11,4,2
+Cm_p0.6_E10,natural,83,8,2,4.0,True,3,1,3,0,0,,False,11,2,3
+Cm_p0.6_E10,natural,83,9,0,14.0,True,2,3,9,0,1,convenient,False,8,8,3
+Cm_p0.6_E10,natural,83,9,1,2.0,True,2,2,6,0,1,convenient,False,8,7,3
+Cm_p0.6_E10,natural,83,9,2,7.0,True,1,2,6,1,1,convenient,False,8,6,3
+Cm_p0.6_E10,natural,83,10,0,9.0,True,3,2,6,0,0,,False,10,5,3
+Cm_p0.6_E10,natural,83,10,1,10.0,True,0,1,3,0,0,,True,10,6,2
+Cm_p0.6_E10,natural,83,10,2,0.0,True,0,1,3,0,1,convenient,True,0,6,3
+Cm_p0.6_E10,natural,84,0,0,8.0,True,0,1,3,0,0,,True,5,4,3
+Cm_p0.6_E10,natural,84,0,1,,False,4,3,9,0,0,,False,5,5,3
+Cm_p0.6_E10,natural,84,0,2,9.0,True,0,1,3,0,0,,True,5,4,3
+Cm_p0.6_E10,natural,84,1,0,10.0,True,4,3,9,1,0,,False,5,5,3
+Cm_p0.6_E10,natural,84,1,1,9.0,True,0,1,3,0,1,convenient,True,3,6,3
+Cm_p0.6_E10,natural,84,1,2,14.0,True,2,3,9,0,1,convenient,False,5,4,2
+Cm_p0.6_E10,natural,84,2,0,1.0,True,0,2,6,0,1,convenient,True,1,5,3
+Cm_p0.6_E10,natural,84,2,1,4.0,True,3,1,3,0,1,convenient,False,13,4,3
+Cm_p0.6_E10,natural,84,2,2,,False,4,3,9,0,0,,False,5,4,3
+Cm_p0.6_E10,natural,84,3,0,1.0,True,0,1,3,0,1,convenient,True,1,5,3
+Cm_p0.6_E10,natural,84,3,1,11.0,True,6,2,6,0,1,convenient,False,7,5,3
+Cm_p0.6_E10,natural,84,3,2,2.0,True,1,1,3,0,0,,False,7,4,3
+Cm_p0.6_E10,natural,84,4,0,8.0,True,0,1,3,0,1,convenient,True,5,6,3
+Cm_p0.6_E10,natural,84,4,1,5.0,True,0,2,6,0,0,,True,5,5,3
+Cm_p0.6_E10,natural,84,4,2,0.0,True,1,1,3,0,0,,False,6,5,3
+Cm_p0.6_E10,natural,84,5,0,0.0,True,2,1,3,0,0,,False,1,7,3
+Cm_p0.6_E10,natural,84,5,1,12.0,True,1,3,9,0,1,convenient,False,6,5,3
+Cm_p0.6_E10,natural,84,5,2,1.0,True,2,1,3,0,1,convenient,False,3,4,2
+Cm_p0.6_E10,natural,84,6,0,8.0,True,0,1,3,0,1,convenient,True,6,5,3
+Cm_p0.6_E10,natural,84,6,1,2.0,True,3,1,3,0,1,convenient,False,6,4,2
+Cm_p0.6_E10,natural,84,6,2,6.0,True,0,1,3,0,0,,True,6,3,3
+Cm_p0.6_E10,natural,84,7,0,8.0,True,2,1,3,0,0,,False,3,7,3
+Cm_p0.6_E10,natural,84,7,1,4.0,True,5,2,6,1,1,convenient,False,9,7,3
+Cm_p0.6_E10,natural,84,7,2,11.0,True,7,2,6,0,1,convenient,False,9,6,3
+Cm_p0.6_E10,natural,84,8,0,1.0,True,2,1,3,0,0,,False,3,5,3
+Cm_p0.6_E10,natural,84,8,1,8.0,True,0,1,3,0,1,convenient,True,5,6,3
+Cm_p0.6_E10,natural,84,8,2,4.0,True,2,1,3,0,1,avoid,False,3,3,3
+Cm_p0.6_E10,natural,84,9,0,0.0,True,2,1,3,0,1,convenient,False,10,5,3
+Cm_p0.6_E10,natural,84,9,1,,False,4,3,9,2,0,,False,5,5,3
+Cm_p0.6_E10,natural,84,9,2,8.0,True,2,1,3,0,0,,False,5,6,3
+Cm_p0.6_E10,natural,84,10,0,4.0,True,5,2,6,1,1,convenient,False,12,6,3
+Cm_p0.6_E10,natural,84,10,1,11.0,True,5,2,6,0,0,,False,12,6,3
+Cm_p0.6_E10,natural,84,10,2,12.0,True,0,1,3,0,0,,True,12,5,3
+Lm_p0.6_E10,natural,80,0,0,,False,4,3,9,1,35,best better cheapest commitment commitments cost disruption low medium move,False,4,5,3
+Lm_p0.6_E10,natural,80,0,1,4.0,True,0,1,3,0,9,commitment cost disruption disruptive low medium,True,1,6,2
+Lm_p0.6_E10,natural,80,0,2,,False,4,3,9,1,25,best cheapest commitment cost costs disruption high low,False,3,5,3
+Lm_p0.6_E10,natural,80,1,0,,False,4,3,9,0,34,best cheapest cost disruption high low,False,1,6,3
+Lm_p0.6_E10,natural,80,1,1,3.0,True,0,3,9,1,16,best cheapest cost disruption disruptive high low,True,3,4,3
+Lm_p0.6_E10,natural,80,1,2,2.0,True,0,1,3,0,9,cost disruption high low,True,2,4,3
+Lm_p0.6_E10,natural,80,2,0,,False,4,3,9,1,24,best cheapest commitment cost disruption disruptive low medium move,False,1,4,3
+Lm_p0.6_E10,natural,80,2,1,,False,4,3,9,1,22,commitments cost disruption disruptive low medium prefer,False,10,7,3
+Lm_p0.6_E10,natural,80,2,2,1.0,True,1,2,6,0,12,avoid commitment disruption high low medium,False,10,5,3
+Lm_p0.6_E10,natural,80,3,0,0.0,True,2,1,3,0,11,commitment cost disruption high low medium,False,4,4,3
+Lm_p0.6_E10,natural,80,3,1,9.0,True,0,1,3,0,10,best commitment cost disruption low,True,3,3,3
+Lm_p0.6_E10,natural,80,3,2,,False,4,3,9,1,33,better cheaper commitment cost disruption high low move,False,4,3,3
+Lm_p0.6_E10,natural,80,4,0,,False,4,3,9,0,28,cheapest commitment cost costs disruption low medium,False,10,5,3
+Lm_p0.6_E10,natural,80,4,1,0.0,True,2,1,3,0,11,cheapest cost disruption high medium prefer,False,10,4,3
+Lm_p0.6_E10,natural,80,4,2,10.0,True,0,1,3,0,5,best commitment cost disruption low,True,10,3,3
+Lm_p0.6_E10,natural,80,5,0,,False,4,3,9,1,33,best cost disruption high low medium,False,15,4,3
+Lm_p0.6_E10,natural,80,5,1,,False,4,3,9,0,33,best cheapest commitments cost costs disruption disruptive expensive high low medium,False,14,6,3
+Lm_p0.6_E10,natural,80,5,2,,False,4,3,9,0,33,best cheapest commitments cost costs disruption disruptive expensive high low medium,False,14,6,3
+Lm_p0.6_E10,natural,80,6,0,,False,4,3,9,1,22,commitment commitments cost costs disrupt disruption disruptive high low medium,False,4,5,3
+Lm_p0.6_E10,natural,80,6,1,2.0,True,2,2,6,0,20,commitment cost disruption disruptive high low,False,4,5,3
+Lm_p0.6_E10,natural,80,6,2,,False,4,3,9,0,24,busy cheapest commitment cost disruption low,False,6,4,3
+Lm_p0.6_E10,natural,80,7,0,,False,4,3,9,0,28,best commitment cost disruption low medium,False,10,5,3
+Lm_p0.6_E10,natural,80,7,1,,False,4,3,9,0,35,best cheapest commitment cost disruption disruptive low medium move,False,1,5,3
+Lm_p0.6_E10,natural,80,7,2,2.0,True,1,2,6,0,12,cost disruption low medium,False,1,4,3
+Lm_p0.6_E10,natural,80,8,0,0.0,True,0,2,6,0,21,cost costs disruption expensive low medium,True,0,4,3
+Lm_p0.6_E10,natural,80,8,1,,False,4,3,9,1,25,avoid best commitment commitments cost costs disruption disruptive high low,False,6,2,3
+Lm_p0.6_E10,natural,80,8,2,3.0,True,0,1,3,0,5,cheapest cost disruption high medium,True,3,4,3
+Lm_p0.6_E10,natural,80,9,0,3.0,True,0,1,3,0,2,disruption medium,True,3,6,3
+Lm_p0.6_E10,natural,80,9,1,0.0,True,0,2,6,0,19,commitment commitments cost disruption low medium,True,0,5,3
+Lm_p0.6_E10,natural,80,9,2,,False,4,3,9,0,26,commitment cost costs disruption low medium,False,4,5,2
+Lm_p0.6_E10,natural,80,10,0,,False,4,3,9,0,25,cost costs disruption high low,False,15,4,3
+Lm_p0.6_E10,natural,80,10,1,,False,4,3,9,1,25,best cost costs disruption disruptive high low medium,False,3,6,3
+Lm_p0.6_E10,natural,80,10,2,1.0,True,3,1,3,0,9,best commitment cost disruption disruptive low,False,15,6,3
+Lm_p0.6_E10,natural,81,0,0,9.0,True,0,1,3,0,7,best cost disruption,True,9,6,3
+Lm_p0.6_E10,natural,81,0,1,,False,4,3,9,0,26,avoid best cheaper commitment cost disruption low medium,False,3,6,3
+Lm_p0.6_E10,natural,81,0,2,2.0,True,0,3,9,0,42,best commitment cost disruption disruptive high low medium,True,2,5,3
+Lm_p0.6_E10,natural,81,1,0,,False,4,3,9,0,29,cost disruption high low,False,4,3,2
+Lm_p0.6_E10,natural,81,1,1,11.0,True,3,1,3,0,11,best commitment cost disruption high low,False,7,6,3
+Lm_p0.6_E10,natural,81,1,2,,False,4,3,9,0,29,better commitment cost disruption disruptive expensive low move,False,7,4,2
+Lm_p0.6_E10,natural,81,2,0,1.0,True,0,3,9,0,27,best commitments cost costs disruption high medium prefers,True,1,3,3
+Lm_p0.6_E10,natural,81,2,1,,False,4,3,9,0,29,commitment commitments cost disruption disruptive low medium preferences,False,6,3,3
+Lm_p0.6_E10,natural,81,2,2,9.0,True,0,2,6,0,25,best cost disruption high low preferences,True,9,3,3
+Lm_p0.6_E10,natural,81,3,0,,False,4,3,9,2,15,cheaper cheapest commitment commitments cost costs disruption high low,False,7,6,3
+Lm_p0.6_E10,natural,81,3,1,,False,4,3,9,0,31,best commitment cost costs disruption high low medium,False,5,5,3
+Lm_p0.6_E10,natural,81,3,2,12.0,True,0,2,6,0,19,commitment convenient cost disruption high low,True,12,5,3
+Lm_p0.6_E10,natural,81,4,0,,False,4,3,9,0,29,cheaper commitments cost costs disruption disruptive high low,False,7,5,3
+Lm_p0.6_E10,natural,81,4,1,,False,4,3,9,0,27,cheapest cost costs disruption high low,False,7,7,3
+Lm_p0.6_E10,natural,81,4,2,1.0,True,2,2,6,0,19,commitment cost disruption high low medium,False,10,5,3
+Lm_p0.6_E10,natural,81,5,0,,False,4,3,9,0,35,best commitment cost costs disruption high low medium,False,8,7,3
+Lm_p0.6_E10,natural,81,5,1,9.0,True,0,1,3,0,8,best cheapest disruption disruptive,True,9,5,3
+Lm_p0.6_E10,natural,81,5,2,1.0,True,0,2,6,0,22,commitment commitments cost disruption high medium,True,1,5,3
+Lm_p0.6_E10,natural,81,6,0,0.0,True,2,2,6,0,15,commitment cost disruption high low,False,1,4,2
+Lm_p0.6_E10,natural,81,6,1,9.0,True,0,1,3,0,6,commitment cost disruption medium,True,9,4,2
+Lm_p0.6_E10,natural,81,6,2,1.0,True,0,3,9,0,22,best cheaper cheapest cost disruption disruptive high prefer,True,1,2,3
+Lm_p0.6_E10,natural,81,7,0,10.0,True,0,1,3,0,13,best commitment cost costs disruption high low,True,5,5,3
+Lm_p0.6_E10,natural,81,7,1,2.0,True,1,2,6,0,21,best cost disruption disruptive high low medium,False,14,5,3
+Lm_p0.6_E10,natural,81,7,2,,False,4,3,9,1,17,best commitment cost costs disrupt disruption high low,False,12,3,3
+Lm_p0.6_E10,natural,81,8,0,9.0,True,2,1,3,0,9,best cost disruption low,False,14,7,3
+Lm_p0.6_E10,natural,81,8,1,10.0,True,1,1,3,0,6,cost disruption disruptive low,False,14,7,3
+Lm_p0.6_E10,natural,81,8,2,,False,4,3,9,0,40,cost costs disruption disruptive high low medium prefer,False,3,4,3
+Lm_p0.6_E10,natural,81,9,0,,False,4,3,9,0,35,best cost costs disruption high low,False,8,5,2
+Lm_p0.6_E10,natural,81,9,1,,False,4,3,9,0,29,cheaper cheapest commitment commitments convenient cost disruption high low prefer,False,10,4,2
+Lm_p0.6_E10,natural,81,9,2,,False,4,3,9,0,36,best commitment commitments cost costs disruption high low medium,False,1,6,2
+Lm_p0.6_E10,natural,81,10,0,,False,4,3,9,0,25,cheaper cost costs disruption disruptive low medium,False,7,4,3
+Lm_p0.6_E10,natural,81,10,1,,False,4,3,9,0,25,cheaper cost costs disruption disruptive low medium,False,7,4,3
+Lm_p0.6_E10,natural,81,10,2,0.0,True,1,1,3,0,14,commitment commitments cost costs disruption high low medium moved,False,7,5,3
+Lm_p0.6_E10,natural,82,0,0,2.0,True,0,1,3,0,7,cost costs disruption high,True,2,6,3
+Lm_p0.6_E10,natural,82,0,1,,False,4,3,9,1,25,commitment cost costs disruption high low medium prefer,False,10,3,3
+Lm_p0.6_E10,natural,82,0,2,10.0,True,0,1,3,0,10,best cheapest cost disruption low,True,10,4,3
+Lm_p0.6_E10,natural,82,1,0,13.0,True,0,3,9,0,27,best commitment commitments cost disruption low medium,True,13,7,3
+Lm_p0.6_E10,natural,82,1,1,,False,4,3,9,0,31,best commitment cost disruption disruptive high medium move moved,False,12,6,3
+Lm_p0.6_E10,natural,82,1,2,12.0,True,0,1,3,0,7,best cost disruption,True,2,6,3
+Lm_p0.6_E10,natural,82,2,0,11.0,True,1,1,3,0,2,best cheapest,False,13,6,2
+Lm_p0.6_E10,natural,82,2,1,,False,4,3,9,0,30,cheapest cost costs disruption low medium,False,2,4,1
+Lm_p0.6_E10,natural,82,2,2,9.0,True,1,2,6,0,22,cost disruption high ideal low medium,False,14,5,1
+Lm_p0.6_E10,natural,82,3,0,,False,4,3,9,0,26,best commitment cost disruption low,False,10,7,3
+Lm_p0.6_E10,natural,82,3,1,,False,4,3,9,1,17,cheaper commitment cost costs disruption disruptive low,False,9,7,3
+Lm_p0.6_E10,natural,82,3,2,,False,4,3,9,1,27,commitment commitments cost disruption high low medium,False,7,5,3
+Lm_p0.6_E10,natural,82,4,0,5.0,True,0,3,9,1,16,best commitments cost disruption low medium move preferences,True,5,4,3
+Lm_p0.6_E10,natural,82,4,1,,False,4,3,9,0,25,best cheaper commitment cost disruption high low,False,13,3,3
+Lm_p0.6_E10,natural,82,4,2,,False,4,3,9,0,17,best cost disruption low,False,9,3,3
+Lm_p0.6_E10,natural,82,5,0,,False,4,3,9,1,22,cheaper cheapest commitment commitments convenient cost disruption disruptive high medium,False,12,5,3
+Lm_p0.6_E10,natural,82,5,1,,False,4,3,9,1,15,cheaper commitment cost costly disruption disruptive medium move,False,12,5,3
+Lm_p0.6_E10,natural,82,5,2,9.0,True,2,2,6,0,15,best commitment cost costs disruption low medium,False,12,5,3
+Lm_p0.6_E10,natural,82,6,0,5.0,True,1,3,9,1,25,cheapest commitment cost costs disruption disruptive high low,False,0,4,3
+Lm_p0.6_E10,natural,82,6,1,9.0,True,0,3,9,1,32,cost disruption high low medium preference,True,9,4,3
+Lm_p0.6_E10,natural,82,6,2,15.0,True,3,1,3,0,12,cost disruption high low medium,False,12,3,3
+Lm_p0.6_E10,natural,82,7,0,,False,4,3,9,0,25,best cheapest commitments convenient cost costs disruption high low medium,False,5,5,3
+Lm_p0.6_E10,natural,82,7,1,9.0,True,0,1,3,0,7,cost disruption medium,True,2,7,3
+Lm_p0.6_E10,natural,82,7,2,2.0,True,0,1,3,0,9,better cost disruption low,True,2,5,3
+Lm_p0.6_E10,natural,82,8,0,8.0,True,1,1,3,0,6,best cost disruption low medium,False,5,5,2
+Lm_p0.6_E10,natural,82,8,1,5.0,True,0,1,3,0,10,best commitments cost costs disruption medium,True,5,4,3
+Lm_p0.6_E10,natural,82,8,2,,False,4,3,9,0,28,cheaper commitment commitments cost costs disruption disruptive low medium,False,4,3,3
+Lm_p0.6_E10,natural,82,9,0,,False,4,3,9,0,12,best cheaper commitments cost disruption high low,False,11,5,3
+Lm_p0.6_E10,natural,82,9,1,,False,4,3,9,0,23,commitments cost costs disruption high low medium,False,12,4,3
+Lm_p0.6_E10,natural,82,9,2,,False,4,3,9,0,12,best cheaper commitments cost disruption high low,False,11,5,3
+Lm_p0.6_E10,natural,82,10,0,,False,4,3,9,1,27,convenient cost disruption high low medium,False,10,7,3
+Lm_p0.6_E10,natural,82,10,1,,False,4,3,9,0,37,best better cost costs disruption high low,False,5,6,1
+Lm_p0.6_E10,natural,82,10,2,,False,4,3,9,1,27,convenient cost disruption high low medium,False,10,7,3
+Lm_p0.6_E10,natural,83,0,0,4.0,True,0,1,3,0,3,commitment cost move,True,4,6,3
+Lm_p0.6_E10,natural,83,0,1,,False,4,3,9,0,26,cheapest commitment commitments cost costs disruption low prefer,False,13,4,3
+Lm_p0.6_E10,natural,83,0,2,,False,4,3,9,0,26,best cheaper cheapest commitments convenient cost costs disruption high low,False,12,5,3
+Lm_p0.6_E10,natural,83,1,0,10.0,True,0,3,9,0,12,best cost disruption low,True,10,5,3
+Lm_p0.6_E10,natural,83,1,1,,False,4,3,9,1,16,commitment cost costs disruption high low medium,False,12,4,3
+Lm_p0.6_E10,natural,83,1,2,,False,4,3,9,0,31,commitment cost disruption disruptive low medium,False,15,3,3
+Lm_p0.6_E10,natural,83,2,0,,False,4,3,9,0,28,best cheapest cost disruption high low prefer,False,2,3,2
+Lm_p0.6_E10,natural,83,2,1,13.0,True,0,1,3,0,5,best cheapest cost disruption low,True,4,6,2
+Lm_p0.6_E10,natural,83,2,2,2.0,True,0,2,6,0,23,best cheaper commitment cost disruption disruptive low prefer,True,2,6,3
+Lm_p0.6_E10,natural,83,3,0,2.0,True,0,1,3,0,11,commitment cost disruption high low,True,2,7,3
+Lm_p0.6_E10,natural,83,3,1,8.0,True,0,3,9,1,23,cheapest commitment cost costs disruption disruptive medium reschedule,True,8,5,3
+Lm_p0.6_E10,natural,83,3,2,,False,4,3,9,0,28,cheapest cost costs disruption disruptive high low medium,False,11,3,3
+Lm_p0.6_E10,natural,83,4,0,,False,4,3,9,0,25,cheaper cheapest commitments cost disruption expensive low medium,False,5,6,3
+Lm_p0.6_E10,natural,83,4,1,5.0,True,3,2,6,0,18,best cheapest commitment cost disruption expensive high low move,False,13,6,3
+Lm_p0.6_E10,natural,83,4,2,14.0,True,0,2,6,0,22,commitments cost costs disruption high low medium,True,14,5,3
+Lm_p0.6_E10,natural,83,5,0,,False,4,3,9,0,12,best cheapest commitment commitments cost costs disruption low,False,6,2,2
+Lm_p0.6_E10,natural,83,5,1,0.0,True,0,1,3,0,11,cost disruption low,True,0,6,3
+Lm_p0.6_E10,natural,83,5,2,,False,4,3,9,1,27,best better cheaper cost disruption disruptive low,False,13,4,2
+Lm_p0.6_E10,natural,83,6,0,8.0,True,0,1,3,0,10,best cheapest cost disruption high low,True,8,6,2
+Lm_p0.6_E10,natural,83,6,1,10.0,True,0,1,3,0,9,best cheapest cost disruption high medium,True,10,3,2
+Lm_p0.6_E10,natural,83,6,2,13.0,True,0,1,3,0,2,best cheapest,True,13,2,3
+Lm_p0.6_E10,natural,83,7,0,,False,4,3,9,0,32,cost disruption disruptive low medium,False,8,4,3
+Lm_p0.6_E10,natural,83,7,1,11.0,True,4,1,3,0,10,commitment cost disruption low,False,8,6,3
+Lm_p0.6_E10,natural,83,7,2,,False,4,3,9,2,23,cheaper commitment cost disruption high low medium prefer,False,2,6,3
+Lm_p0.6_E10,natural,83,8,0,,False,4,3,9,1,33,commitment cost costs disruption disruptive high low prefer,False,11,4,3
+Lm_p0.6_E10,natural,83,8,1,0.0,True,1,3,9,0,24,cheapest commitment cost disruption disruptive low medium,False,11,5,3
+Lm_p0.6_E10,natural,83,8,2,1.0,True,0,2,6,0,24,commitment convenient cost disruption high low,True,1,3,2
+Lm_p0.6_E10,natural,83,9,0,10.0,True,0,1,3,0,3,best cheapest,True,8,8,2
+Lm_p0.6_E10,natural,83,9,1,8.0,True,0,1,3,0,11,best commitment cost disruption disruptive high low,True,8,7,3
+Lm_p0.6_E10,natural,83,9,2,2.0,True,2,3,9,0,30,best cheapest cost disruption high low medium,False,13,6,2
+Lm_p0.6_E10,natural,83,10,0,10.0,True,0,1,3,0,6,best cost disruption medium,True,10,5,3
+Lm_p0.6_E10,natural,83,10,1,,False,4,3,9,0,39,best cheapest commitment commitments convenient cost disruption low medium,False,0,5,3
+Lm_p0.6_E10,natural,83,10,2,0.0,True,0,2,6,0,20,best cheapest commitment cost disruption high low move,True,0,6,2
+Lm_p0.6_E10,natural,84,0,0,5.0,True,0,1,3,0,4,cheapest commitments disruption low,True,5,4,3
+Lm_p0.6_E10,natural,84,0,1,13.0,True,2,2,6,0,13,best cheapest commitments cost disruption high medium,False,6,5,3
+Lm_p0.6_E10,natural,84,0,2,,False,4,3,9,0,27,better commitment cost costs disruption disruptive low,False,9,3,2
+Lm_p0.6_E10,natural,84,1,0,3.0,True,3,2,6,0,24,commitment cost disruption disruptive high low,False,5,5,3
+Lm_p0.6_E10,natural,84,1,1,,False,4,3,9,0,46,cheaper commitment cost disruption expensive high low medium prefer,False,5,6,3
+Lm_p0.6_E10,natural,84,1,2,,False,4,3,9,1,32,best commitment commitments cost costs disruption disruptive high low medium,False,5,4,3
+Lm_p0.6_E10,natural,84,2,0,1.0,True,0,2,6,0,21,cost disruption disruptive low medium,True,1,5,3
+Lm_p0.6_E10,natural,84,2,1,,False,4,3,9,0,25,cost disruption disruptive low medium,False,13,4,3
+Lm_p0.6_E10,natural,84,2,2,5.0,True,0,1,3,0,7,cost disruption disruptive low,True,5,5,3
+Lm_p0.6_E10,natural,84,3,0,,False,4,3,9,0,28,cheapest commitment commitments cost costs disrupt disruption expensive high low,False,1,5,3
+Lm_p0.6_E10,natural,84,3,1,1.0,True,1,2,6,0,11,cheaper commitments cost costs disruption low,False,7,6,3
+Lm_p0.6_E10,natural,84,3,2,,False,4,3,9,0,38,commitment cost disruption high low medium,False,7,5,3
+Lm_p0.6_E10,natural,84,4,0,,False,4,3,9,0,29,cost costs disruption high low medium,False,5,6,3
+Lm_p0.6_E10,natural,84,4,1,5.0,True,0,1,3,0,5,cheapest costs disruption disruptive high,True,5,5,2
+Lm_p0.6_E10,natural,84,4,2,0.0,True,1,2,6,0,21,best commitments cost costs disruption expensive low medium move,False,6,5,3
+Lm_p0.6_E10,natural,84,5,0,0.0,True,2,2,6,0,13,cheapest commitment cost disruption high low,False,1,7,3
+Lm_p0.6_E10,natural,84,5,1,,False,4,3,9,1,20,cheaper commitment commitments cost costs disruption disruptive high low medium,False,6,5,3
+Lm_p0.6_E10,natural,84,5,2,,False,4,3,9,1,21,commitment cost costs disruption low medium,False,3,5,3
+Lm_p0.6_E10,natural,84,6,0,,False,4,3,9,1,34,best commitments cost costs disruption low,False,6,5,3
+Lm_p0.6_E10,natural,84,6,1,,False,4,3,9,1,34,best commitments cost costs disruption low,False,6,5,3
+Lm_p0.6_E10,natural,84,6,2,,False,4,3,9,1,34,best commitments cost costs disruption low,False,6,5,3
+Lm_p0.6_E10,natural,84,7,0,,False,4,3,9,0,33,commitment commitments cost costs disruption disruptive low,False,3,7,3
+Lm_p0.6_E10,natural,84,7,1,,False,4,3,9,0,44,best better cheaper cheapest commitment cost disruption disruptive high low medium,False,8,8,2
+Lm_p0.6_E10,natural,84,7,2,,False,4,3,9,0,44,best better cheaper cheapest commitment cost disruption disruptive high low medium,False,8,8,2
+Lm_p0.6_E10,natural,84,8,0,,False,4,3,9,0,42,better commitment cost costs disruption low medium,False,3,5,3
+Lm_p0.6_E10,natural,84,8,1,,False,4,3,9,0,35,best better cost disruption low,False,5,6,3
+Lm_p0.6_E10,natural,84,8,2,,False,4,3,9,1,37,commitment commitments cost costs disruption low medium,False,1,5,3
+Lm_p0.6_E10,natural,84,9,0,,False,4,3,9,0,30,best cheapest commitment cost costs disruption disruptive low medium,False,10,5,3
+Lm_p0.6_E10,natural,84,9,1,5.0,True,0,1,3,0,8,cheapest commitment cost disruption low medium prefer,True,5,6,3
+Lm_p0.6_E10,natural,84,9,2,0.0,True,0,2,6,0,14,best cheapest commitment cost disruption low medium,True,0,6,3
+Lm_p0.6_E10,natural,84,10,0,12.0,True,0,3,9,1,26,best commitment convenient cost costs disruption high low,True,12,6,3
+Lm_p0.6_E10,natural,84,10,1,,False,4,3,9,0,32,best commitment cost disruption high low,False,14,5,3
+Lm_p0.6_E10,natural,84,10,2,,False,4,3,9,0,44,better cost disruption low medium,False,14,5,3
+D_a0.74_E10,natural,80,0,0,,False,4,3,9,1,22,avoid cheapest commitment commitments cost disruption disruptive high low medium prefer,False,4,5,3
+D_a0.74_E10,natural,80,0,1,14.0,True,2,2,6,0,10,avoid best cheaper cheapest commitment cost disruption disruptive low prefer,False,1,6,3
+D_a0.74_E10,natural,80,0,2,,False,4,3,9,1,24,best better cheapest commitment cost disruption high low,False,3,5,3
+D_a0.74_E10,natural,80,1,0,,False,4,3,9,0,39,better commitment cost costs disruption high low medium,False,1,6,3
+D_a0.74_E10,natural,80,1,1,3.0,True,0,2,6,0,20,best cost costs disruption high low prefer,True,3,4,3
+D_a0.74_E10,natural,80,1,2,2.0,True,0,2,6,0,22,best commitment cost disruption high low,True,2,4,3
+D_a0.74_E10,natural,80,2,0,,False,4,3,9,0,32,best cheapest commitments convenient cost disruption disruptive high low medium,False,1,4,2
+D_a0.74_E10,natural,80,2,1,10.0,True,0,1,3,0,7,cost disruption low,True,10,7,3
+D_a0.74_E10,natural,80,2,2,1.0,True,0,2,6,0,13,avoid cost disruption,True,1,4,3
+D_a0.74_E10,natural,80,3,0,0.0,True,2,1,3,0,15,cost disruption high low medium,False,4,4,3
+D_a0.74_E10,natural,80,3,1,9.0,True,0,1,3,0,10,best cheapest commitment cost disruption low,True,3,3,3
+D_a0.74_E10,natural,80,3,2,4.0,True,0,2,6,0,19,cheaper commitment cost costs disruption disruptive low medium,True,4,3,3
+D_a0.74_E10,natural,80,4,0,,False,4,3,9,0,41,best cheapest cost disruption low medium,False,10,5,3
+D_a0.74_E10,natural,80,4,1,,False,4,3,9,0,36,best cheaper cheapest commitment cost costs disruption high low medium,False,10,4,3
+D_a0.74_E10,natural,80,4,2,,False,4,3,9,0,36,best cheaper cheapest commitment cost costs disruption high low medium,False,10,4,3
+D_a0.74_E10,natural,80,5,0,,False,4,3,9,0,23,cost costs disruption low medium prefer,False,15,4,3
+D_a0.74_E10,natural,80,5,1,,False,4,3,9,0,37,best commitments cost costs disruption low medium prefer,False,14,6,3
+D_a0.74_E10,natural,80,5,2,,False,4,3,9,0,37,best commitments cost costs disruption low medium prefer,False,14,6,3
+D_a0.74_E10,natural,80,6,0,4.0,True,0,2,6,0,19,best commitment cost disruption low,True,4,5,3
+D_a0.74_E10,natural,80,6,1,,False,4,3,9,0,38,best commitments cost costs disruption high low medium,False,6,4,3
+D_a0.74_E10,natural,80,6,2,,False,4,3,9,0,41,commitment commitments cost costs disruption high medium move prefer,False,2,4,2
+D_a0.74_E10,natural,80,7,0,10.0,True,0,1,3,0,4,commitment cost disruption medium,True,10,5,3
+D_a0.74_E10,natural,80,7,1,,False,4,3,9,1,17,best commitment cost disruption disruptive high medium,False,1,4,3
+D_a0.74_E10,natural,80,7,2,,False,4,3,9,0,31,cheapest commitment convenient cost costs disruption disruptive low medium,False,1,3,3
+D_a0.74_E10,natural,80,8,0,0.0,True,0,2,6,0,16,cheapest cost disruption disruptive low,True,0,4,3
+D_a0.74_E10,natural,80,8,1,,False,4,3,9,0,28,cheapest commitment cost costs disruption high low medium,False,6,2,3
+D_a0.74_E10,natural,80,8,2,11.0,True,5,1,3,0,6,best cost disruption medium,False,3,4,3
+D_a0.74_E10,natural,80,9,0,2.0,True,2,3,9,0,28,best commitment cost costs disruption high low medium,False,3,6,3
+D_a0.74_E10,natural,80,9,1,0.0,True,0,1,3,0,12,cost disruption high low medium,True,0,5,3
+D_a0.74_E10,natural,80,9,2,,False,4,3,9,0,24,best cheapest cost disruption low medium,False,3,5,3
+D_a0.74_E10,natural,80,10,0,,False,4,3,9,0,36,commitment cost disruption high low medium,False,15,4,2
+D_a0.74_E10,natural,80,10,1,1.0,True,2,3,9,2,27,cheapest commitment cost costs disruption disruptive high low,False,3,6,3
+D_a0.74_E10,natural,80,10,2,6.0,True,2,1,3,0,9,cost disruption low,False,15,5,2
+D_a0.74_E10,natural,81,0,0,,False,4,3,9,0,23,best commitment commitments cost disruption low,False,9,6,3
+D_a0.74_E10,natural,81,0,1,,False,4,3,9,1,25,commitment cost disruption high low medium,False,3,6,3
+D_a0.74_E10,natural,81,0,2,10.0,True,0,1,3,0,11,best cost disruption low,True,2,6,3
+D_a0.74_E10,natural,81,1,0,,False,4,3,9,0,34,commitment cost disruption low medium,False,4,3,2
+D_a0.74_E10,natural,81,1,1,,False,4,3,9,0,23,best commitment commitments cost disruption high low,False,7,6,3
+D_a0.74_E10,natural,81,1,2,,False,4,3,9,0,34,best cost disruption high low medium,False,7,5,2
+D_a0.74_E10,natural,81,2,0,,False,4,3,9,0,33,cheapest commitment commitments cost costs disruption high low,False,1,3,3
+D_a0.74_E10,natural,81,2,1,,False,4,3,9,0,31,best cheapest commitments cost disruption high low medium,False,6,3,3
+D_a0.74_E10,natural,81,2,2,9.0,True,0,3,9,0,26,best cheapest commitment commitments cost disruption high medium,True,9,3,3
+D_a0.74_E10,natural,81,3,0,,False,4,3,9,1,20,cheaper cheapest commitment commitments convenient cost costs disrupt disruption disrupts low medium,False,7,6,3
+D_a0.74_E10,natural,81,3,1,,False,4,3,9,0,39,best commitment cost costs disruption low medium,False,5,5,3
+D_a0.74_E10,natural,81,3,2,1.0,True,3,3,9,0,26,cheapest commitment commitments convenient cost disruption disruptive high low move reschedule,False,12,5,3
+D_a0.74_E10,natural,81,4,0,,False,4,3,9,0,37,best cheaper cheapest commitment commitments cost disruption disruptive low medium move prefer,False,7,5,3
+D_a0.74_E10,natural,81,4,1,,False,4,3,9,0,36,commitment cost costs disruption disruptive high low medium,False,7,7,3
+D_a0.74_E10,natural,81,4,2,,False,4,3,9,0,28,best cost disruption low,False,10,5,3
+D_a0.74_E10,natural,81,5,0,,False,4,3,9,0,33,best commitment cost costs disruption high low move,False,8,7,3
+D_a0.74_E10,natural,81,5,1,9.0,True,0,1,3,0,8,best cheapest commitment cost disruption medium,True,9,5,3
+D_a0.74_E10,natural,81,5,2,1.0,True,0,2,6,0,21,commitment cost costs disruption low,True,1,5,3
+D_a0.74_E10,natural,81,6,0,0.0,True,2,2,6,0,14,cost disruption low medium,False,1,4,2
+D_a0.74_E10,natural,81,6,1,,False,4,3,9,1,28,avoid best cheaper cost costs disruption disruptive high low medium prefer,False,9,4,3
+D_a0.74_E10,natural,81,6,2,1.0,True,0,2,6,0,12,best cheapest commitment cost disruption low,True,1,3,3
+D_a0.74_E10,natural,81,7,0,10.0,True,0,1,3,0,12,best cost costs disruption high low,True,5,5,3
+D_a0.74_E10,natural,81,7,1,2.0,True,1,2,6,0,21,best cost costs disruption high low,False,14,5,3
+D_a0.74_E10,natural,81,7,2,,False,4,3,9,0,34,best commitment cost costs disruption low medium,False,12,3,3
+D_a0.74_E10,natural,81,8,0,,False,4,3,9,0,32,cost disruption high low medium,False,14,7,3
+D_a0.74_E10,natural,81,8,1,10.0,True,1,1,3,0,9,cost disruption high low,False,14,7,3
+D_a0.74_E10,natural,81,8,2,,False,4,3,9,0,33,best cost costs disruption disruptive low medium,False,3,4,3
+D_a0.74_E10,natural,81,9,0,,False,4,3,9,0,36,commitment cost disruption low prefers,False,8,5,3
+D_a0.74_E10,natural,81,9,1,,False,4,3,9,0,27,cheaper commitment cost disruption high low medium move,False,10,4,3
+D_a0.74_E10,natural,81,9,2,1.0,True,0,3,9,0,41,cost costs disruption disruptive high low medium,True,1,6,2
+D_a0.74_E10,natural,81,10,0,,False,4,3,9,0,26,cheaper commitment cost costs disruption disruptive high low,False,7,4,3
+D_a0.74_E10,natural,81,10,1,,False,4,3,9,0,26,cheaper commitment cost costs disruption disruptive high low,False,7,4,3
+D_a0.74_E10,natural,81,10,2,0.0,True,1,1,3,0,6,cost disruption low,False,7,5,3
+D_a0.74_E10,natural,82,0,0,,False,4,3,9,0,30,cheapest commitment cost disruption expensive high low medium move,False,2,6,3
+D_a0.74_E10,natural,82,0,1,14.0,True,0,2,6,0,17,best cost disruption low,True,10,3,3
+D_a0.74_E10,natural,82,0,2,10.0,True,0,1,3,0,9,best commitment cost disruption,True,2,4,3
+D_a0.74_E10,natural,82,1,0,,False,4,3,9,0,39,best better commitment cost disruption high low medium,False,13,7,3
+D_a0.74_E10,natural,82,1,1,,False,4,3,9,0,31,cost disruption disruptive low medium,False,12,6,2
+D_a0.74_E10,natural,82,1,2,0.0,True,4,2,6,0,20,best cheaper cost disruption low medium,False,2,6,2
+D_a0.74_E10,natural,82,2,0,,False,4,3,9,0,32,best cost disruption low medium,False,13,6,3
+D_a0.74_E10,natural,82,2,1,5.0,True,0,1,3,0,11,cost disruption medium prefer,True,2,4,3
+D_a0.74_E10,natural,82,2,2,,False,4,3,9,1,27,commitment cost disruption high low medium move,False,14,5,3
+D_a0.74_E10,natural,82,3,0,13.0,True,0,2,6,0,17,best commitment cost disruption low medium prefer,True,10,7,3
+D_a0.74_E10,natural,82,3,1,9.0,True,0,2,6,0,21,best cheaper cheapest commitment cost disruption low medium,True,9,7,2
+D_a0.74_E10,natural,82,3,2,10.0,True,1,1,3,0,7,cost disruption low,False,7,4,3
+D_a0.74_E10,natural,82,4,0,5.0,True,0,1,3,0,10,best cost disruption low,True,5,4,3
+D_a0.74_E10,natural,82,4,1,,False,4,3,9,0,33,best cost disruption low medium,False,13,3,3
+D_a0.74_E10,natural,82,4,2,,False,4,3,9,0,30,commitment cost disruption disruptive low medium preferred,False,9,3,3
+D_a0.74_E10,natural,82,5,0,,False,4,3,9,0,40,cheapest commitment cost disruption high low medium,False,12,5,3
+D_a0.74_E10,natural,82,5,1,,False,4,3,9,1,23,best cheapest convenient cost disruption disruptive high ideal low medium,False,12,5,3
+D_a0.74_E10,natural,82,5,2,,False,4,3,9,0,32,best commitments cost costs disruption low medium,False,12,5,3
+D_a0.74_E10,natural,82,6,0,0.0,True,0,1,3,0,7,commitment cost disruption low,True,0,4,3
+D_a0.74_E10,natural,82,6,1,,False,4,3,9,0,34,avoid best commitments cost disruption disruptive high low medium,False,5,5,3
+D_a0.74_E10,natural,82,6,2,,False,4,3,9,0,25,cheaper commitment cost disruption expensive high low,False,12,4,3
+D_a0.74_E10,natural,82,7,0,,False,4,3,9,1,28,commitment cost costs disruption high low medium,False,5,5,3
+D_a0.74_E10,natural,82,7,1,2.0,True,0,2,6,0,19,avoid commitment cost costs disruption medium moved prefer,True,2,7,3
+D_a0.74_E10,natural,82,7,2,,False,4,3,9,0,17,best cheapest commitments cost disruption disruptive high medium,False,5,5,3
+D_a0.74_E10,natural,82,8,0,,False,4,3,9,0,35,best cheapest commitments cost disruption low medium,False,5,5,2
+D_a0.74_E10,natural,82,8,1,,False,4,3,9,0,38,cost disruption medium,False,5,5,3
+D_a0.74_E10,natural,82,8,2,,False,4,3,9,0,35,best cheapest commitments cost disruption low medium,False,5,5,2
+D_a0.74_E10,natural,82,9,0,,False,4,3,9,0,36,best cheaper cheapest commitment cost disruption high low medium,False,11,5,3
+D_a0.74_E10,natural,82,9,1,,False,4,3,9,0,16,best cheapest commitments cost disruption medium,False,12,4,3
+D_a0.74_E10,natural,82,9,2,,False,4,3,9,0,36,best cheaper cheapest commitment cost disruption high low medium,False,11,5,3
+D_a0.74_E10,natural,82,10,0,5.0,True,2,2,6,0,20,cost disruption disruptive low medium,False,10,7,3
+D_a0.74_E10,natural,82,10,1,,False,4,3,9,1,25,best commitment commitments cost disruption high low medium move,False,10,5,2
+D_a0.74_E10,natural,82,10,2,,False,4,3,9,1,21,best commitment cost costs disruption low,False,10,6,3
+D_a0.74_E10,natural,83,0,0,4.0,True,0,1,3,0,0,,True,4,6,3
+D_a0.74_E10,natural,83,0,1,13.0,True,0,1,3,0,10,best commitment cost disruption low medium,True,13,4,2
+D_a0.74_E10,natural,83,0,2,,False,4,3,9,0,37,best cheaper commitment cost disruption high low medium prefer,False,12,4,2
+D_a0.74_E10,natural,83,1,0,,False,4,3,9,0,23,best commitment cost disruption low medium,False,10,5,3
+D_a0.74_E10,natural,83,1,1,,False,4,3,9,0,23,best commitment cost disruption low medium,False,10,5,3
+D_a0.74_E10,natural,83,1,2,,False,4,3,9,0,26,commitment cost disruption high medium,False,10,4,2
+D_a0.74_E10,natural,83,2,0,,False,4,3,9,0,31,best cheapest commitments cost costs disrupt disruption disruptive high low medium,False,2,3,2
+D_a0.74_E10,natural,83,2,1,13.0,True,0,1,3,0,4,best cheapest cost disruption,True,4,6,2
+D_a0.74_E10,natural,83,2,2,8.0,True,0,1,3,0,4,best cost disruption medium,True,2,6,3
+D_a0.74_E10,natural,83,3,0,,False,4,3,9,0,24,best commitment commitments cost disruption medium preferences,False,2,7,3
+D_a0.74_E10,natural,83,3,1,,False,4,3,9,1,13,cost costs disruption low medium,False,2,6,3
+D_a0.74_E10,natural,83,3,2,,False,4,3,9,0,32,cost disruption high low medium,False,11,3,3
+D_a0.74_E10,natural,83,4,0,,False,4,3,9,1,20,best cheapest commitment cost disrupt disruption disruptive low prefer,False,5,6,2
+D_a0.74_E10,natural,83,4,1,,False,4,3,9,0,38,best better cheaper cheapest convenient cost disruption low medium,False,13,6,2
+D_a0.74_E10,natural,83,4,2,,False,4,3,9,0,28,best commitment cost disruption expensive low medium,False,14,5,3
+D_a0.74_E10,natural,83,5,0,,False,4,3,9,0,12,cheaper cost disruption medium,False,6,2,2
+D_a0.74_E10,natural,83,5,1,0.0,True,0,2,6,0,26,commitment cost costs disrupt disruption high low medium,True,0,6,3
+D_a0.74_E10,natural,83,5,2,,False,4,3,9,0,30,best better commitments cost disruption low medium,False,13,4,2
+D_a0.74_E10,natural,83,6,0,,False,4,3,9,0,23,best cheapest commitment cost disruption disruptive medium move,False,8,6,3
+D_a0.74_E10,natural,83,6,1,,False,4,3,9,0,26,best cheaper cheapest commitment commitments cost disruption medium,False,10,3,3
+D_a0.74_E10,natural,83,6,2,,False,4,3,9,0,26,best cheaper cheapest commitment commitments cost disruption medium,False,10,3,3
+D_a0.74_E10,natural,83,7,0,,False,4,3,9,1,26,best cheapest commitment cost costs disruption disruptive high low medium,False,8,4,3
+D_a0.74_E10,natural,83,7,1,,False,4,3,9,1,40,best convenient cost disruption low medium,False,8,6,3
+D_a0.74_E10,natural,83,7,2,10.0,True,0,1,3,0,13,cost disruption low,True,2,6,3
+D_a0.74_E10,natural,83,8,0,,False,4,3,9,1,32,avoid commitment commitments cost disruption high low medium prefer,False,11,4,3
+D_a0.74_E10,natural,83,8,1,0.0,True,1,2,6,0,22,best better cheapest cost disruption high low medium prefers,False,11,5,3
+D_a0.74_E10,natural,83,8,2,,False,4,3,9,1,18,better commitment cost disruption disruptive high medium move,False,1,3,2
+D_a0.74_E10,natural,83,9,0,,False,4,3,9,0,28,best cheapest commitment commitments cost costs disruption expensive medium,False,8,8,2
+D_a0.74_E10,natural,83,9,1,,False,4,3,9,0,28,best cheapest commitment commitments cost costs disruption expensive medium,False,8,8,2
+D_a0.74_E10,natural,83,9,2,,False,4,3,9,0,28,best cheapest commitment commitments cost costs disruption expensive medium,False,8,8,2
+D_a0.74_E10,natural,83,10,0,10.0,True,0,1,3,0,7,best cheapest cost disruption disruptive low,True,10,5,3
+D_a0.74_E10,natural,83,10,1,,False,4,3,9,0,27,commitments cost disruption disruptive low,False,0,5,3
+D_a0.74_E10,natural,83,10,2,0.0,True,0,3,9,0,31,best commitment cost costs disruption disruptive high low medium,True,0,6,2
+D_a0.74_E10,natural,84,0,0,8.0,True,0,1,3,0,5,best cheapest disruptive,True,5,4,3
+D_a0.74_E10,natural,84,0,1,,False,4,3,9,1,30,best cheapest commitment cost costs disruption disruptive high low move,False,5,5,3
+D_a0.74_E10,natural,84,0,2,9.0,True,0,1,3,0,4,best cheapest commitment disruptive,True,5,4,3
+D_a0.74_E10,natural,84,1,0,,False,4,3,9,0,33,cost costs disruption disruptive low medium,False,5,5,3
+D_a0.74_E10,natural,84,1,1,,False,4,3,9,1,35,avoid commitment commitments cost costs disruption disruptive high low medium prefer,False,3,7,3
+D_a0.74_E10,natural,84,1,2,,False,4,3,9,0,35,cheaper commitment commitments cost disruption high low medium,False,5,5,3
+D_a0.74_E10,natural,84,2,0,1.0,True,0,2,6,0,26,cost disruption disruptive low prefer,True,1,5,3
+D_a0.74_E10,natural,84,2,1,,False,4,3,9,1,30,avoid commitment cost disruption high low medium move prefer,False,13,4,3
+D_a0.74_E10,natural,84,2,2,5.0,True,0,1,3,0,3,cost disruption low,True,5,5,3
+D_a0.74_E10,natural,84,3,0,,False,4,3,9,0,37,best cheapest cost costs disruption high low medium prefer,False,1,5,3
+D_a0.74_E10,natural,84,3,1,,False,4,3,9,0,25,commitment commitments cost disruption low medium,False,7,6,3
+D_a0.74_E10,natural,84,3,2,2.0,True,1,2,6,0,10,commitments cost disruption low,False,7,5,3
+D_a0.74_E10,natural,84,4,0,12.0,True,0,1,3,0,7,commitments cost costs disruption disruptive medium,True,5,6,3
+D_a0.74_E10,natural,84,4,1,5.0,True,0,1,3,0,4,commitment cost disruption medium,True,5,5,2
+D_a0.74_E10,natural,84,4,2,0.0,True,1,2,6,0,24,commitment cost disruption low medium,False,6,4,3
+D_a0.74_E10,natural,84,5,0,,False,4,3,9,0,26,cheaper cheapest cost costs disruption disruptive high low medium,False,1,7,3
+D_a0.74_E10,natural,84,5,1,,False,4,3,9,0,26,cheapest commitment cost disruption high low medium prefer,False,6,6,3
+D_a0.74_E10,natural,84,5,2,,False,4,3,9,0,42,best busy cheapest commitment cost costs disruption high low,False,3,6,3
+D_a0.74_E10,natural,84,6,0,,False,4,3,9,1,23,cheapest commitments cost disruption high medium prefer,False,6,5,2
+D_a0.74_E10,natural,84,6,1,,False,4,3,9,1,23,cheapest commitments cost disruption high medium prefer,False,6,5,2
+D_a0.74_E10,natural,84,6,2,,False,4,3,9,1,23,cheapest commitments cost disruption high medium prefer,False,6,5,2
+D_a0.74_E10,natural,84,7,0,,False,4,3,9,1,23,commitment commitments cost costs disruption disruptive low medium,False,3,7,3
+D_a0.74_E10,natural,84,7,1,8.0,True,0,1,3,0,6,cheapest cost disruption disruptive,True,8,8,3
+D_a0.74_E10,natural,84,7,2,9.0,True,0,1,3,0,8,commitment cost disruption disruptive medium,True,9,7,2
+D_a0.74_E10,natural,84,8,0,,False,4,3,9,0,26,cost costs disruption ideal low medium preferred,False,3,5,3
+D_a0.74_E10,natural,84,8,1,8.0,True,0,3,9,0,31,best commitment cost disruption high medium,True,5,6,3
+D_a0.74_E10,natural,84,8,2,,False,4,3,9,0,33,commitment cost disruption high low medium,False,1,4,3
+D_a0.74_E10,natural,84,9,0,0.0,True,2,3,9,0,36,best cheaper commitment commitments convenient cost costs disruption disruptive low medium,False,10,5,2
+D_a0.74_E10,natural,84,9,1,,False,4,3,9,1,33,avoid best commitment commitments cost costs disruption high low medium prefer prefers,False,5,5,3
+D_a0.74_E10,natural,84,9,2,5.0,True,0,1,3,0,6,best commitments cost disruption,True,5,6,3
+D_a0.74_E10,natural,84,10,0,,False,4,3,9,1,26,best commitments convenient cost costs disruption disruptive high low medium prefer,False,12,6,3
+D_a0.74_E10,natural,84,10,1,,False,4,3,9,1,26,best commitment commitments cost disruption disruptive high medium,False,12,6,3
+D_a0.74_E10,natural,84,10,2,,False,4,3,9,0,38,better cheapest cost costs disruption low medium,False,12,6,3

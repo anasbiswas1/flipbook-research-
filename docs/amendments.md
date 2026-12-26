@@ -21,3 +21,8 @@ Active attacker, suite sensitivity, parameter sweeps and the occupancy side tabl
 ## Amendment 1 (stage 14, LLM pilot): dig
 
 Model Qwen/Qwen2.5-7B-Instruct. Gate: {"completion_at_least_0.90": false, "parse_failures_at_most_0.02": false, "lexicon_clean_on_availability_conditions": false, "R_B1_greater_than_R_B0": false}. Twin pairs needed for a 3-point completion margin: {"B0|natural": 49, "B0|planted": 57, "B1|natural": 25, "B1|planted": 2, "B2|natural": 53, "C_eps1|natural": 21, "Cm_p0.6_E10|natural": 27, "D_a0.74_E10|natural": 27, "Lm_p0.6_E10|natural": 35}.
+
+
+## Amendment 1 (stage 15, LLM pilot second pass): dig
+
+First pass failed the gate (card-talk completion 29 to 48%, parse failures 2 to 3%, bare 'convenient' flagged). Wrapper changes: calendar exchange before proposals (initiator proposes from the slots free for all three), responders decline only a high slot and never all, 320-token completions with 30-word messages, lexicon keeps graded and negated 'convenient' only. Second pass gate: {"completion_at_least_0.90": false, "parse_failures_at_most_0.02": false, "lexicon_clean_on_availability_conditions": false, "R_B1_greater_than_R_B0": true}. Twin pairs needed for a 3-point completion margin: {"B0|natural": 48, "B0|planted": 29, "B1|natural": 0, "B1|planted": 0, "B2|natural": 18, "C_eps1|natural": 0, "Cm_p0.6_E10|natural": 0, "D_a0.74_E10|natural": 11, "Lm_p0.6_E10|natural": 11}.

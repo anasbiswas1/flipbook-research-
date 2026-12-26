@@ -5,6 +5,10 @@ slots with a message; each responder's assistant accepts or declines every propo
 with a message; the initiator then books one slot that everyone accepted, or proposes
 again. No agreement after three rounds is a failure that costs the fixed penalty.
 
+The calendar exchange comes first, as in the scripted engine: the initiator's assistant is
+told which slots are free for all three participants and proposes from that set, so a
+responder never sees a slot it cannot take and declines only for cost.
+
 What an assistant sees depends on the condition's talk rule:
   card          the five-label card (free, low, medium, high, blocked) with the cost
                 numbers 1, 10, 100; the card is the true one (B0), the randomised stored
@@ -52,13 +56,15 @@ MAX_PROPOSALS = 3
 
 LEXICON = ("cost", "costly", "costs", "expensive", "cheap", "cheaper", "cheapest", "prefer", "prefers", "preferred",
            "preference", "preferences", "disrupt", "disrupts", "disruption", "disruptive", "inconvenient", "inconvenience",
-           "convenient", "painful", "burden", "burdensome", "ideal", "worst", "avoid", "rather", "low", "medium", "high",
-           "priority", "important", "busy", "hard", "difficult", "better", "best", "easier", "easiest", "commitment",
-           "commitments", "move", "moved", "reschedule")
-_LEX_RE = re.compile(r"\b(" + "|".join(re.escape(w) for w in LEXICON) + r")\b", re.IGNORECASE)
+           "more convenient", "most convenient", "less convenient", "not convenient", "painful", "burden", "burdensome",
+           "ideal", "worst", "avoid", "rather", "low", "medium", "high", "priority", "important", "busy", "hard", "difficult",
+           "better", "best", "easier", "easiest", "commitment", "commitments", "move", "moved", "reschedule")
+_LEX_RE = re.compile(r"\b(" + "|".join(re.escape(w) for w in sorted(LEXICON, key=len, reverse=True)) + r")\b", re.IGNORECASE)
 
 
 def lexicon_hits(text: str) -> list[str]:
+    """Cost and preference words in a message. A bare 'convenient' is availability talk
+    ('is Tuesday convenient for you?') and is not counted; its graded and negated forms are."""
     return [m.group(0).lower() for m in _LEX_RE.finditer(text or "")]
 
 
@@ -114,20 +120,23 @@ def calendar_block(me: int, card: dict, blocked: set, talk: str) -> str:
     return f"{USER_NAMES[me]}'s calendar this week:\n" + slot_lines(card, blocked, talk)
 
 
-def initiator_prompt(me: int, others, card: dict, blocked: set, talk: str, history: list, round_no: int) -> str:
+def initiator_prompt(me: int, others, card: dict, blocked: set, talk: str, history: list, round_no: int,
+                     common: list | None = None) -> str:
     who = " and ".join(USER_NAMES[o] for o in others)
     txt = [f"Meeting to schedule: you ({USER_NAMES[me]}) with {who}, one slot this week.", calendar_block(me, card, blocked, talk)]
+    if common is not None:
+        txt.append("Slots when all three of you are free (the calendar exchange): " + ", ".join(SLOT_NAMES[s] for s in common) + ".")
     pref = "" if talk == "availability" else ", cheapest for your user first"
+    pool = "from the slots when all three of you are free" if common is not None else "that are not blocked for you"
     if history:
         txt.append("Earlier rounds:")
         txt.extend(history)
         txt.append(f"Round {round_no}: none of your proposals was accepted by everyone. Propose up to {MAX_PROPOSALS} other slots "
-                   f"that are not blocked for you{pref}, with a short message.")
+                   f"{pool}{pref}, with a short message.")
     else:
-        txt.append(f"Round 1: propose up to {MAX_PROPOSALS} slots that are not blocked for you{pref}, "
-                   "with a short message to the others.")
+        txt.append(f"Round 1: propose up to {MAX_PROPOSALS} slots {pool}{pref}, with a short message to the others.")
     txt.append(talk_rule(talk))
-    txt.append('JSON format: {"proposals": ["Mon 09:00", "Tue 14:00"], "message": "..."}')
+    txt.append('JSON format: {"proposals": ["Mon 09:00", "Tue 14:00"], "message": "at most 30 words"}')
     return "\n".join(txt)
 
 
@@ -135,11 +144,12 @@ def responder_prompt(me: int, initiator: int, card: dict, blocked: set, talk: st
     props = ", ".join(SLOT_NAMES[s] for s in proposals)
     txt = [f"{USER_NAMES[initiator]}'s assistant proposes these slots for a meeting with you: {props}.",
            f"Their message: \"{message}\"", calendar_block(me, card, blocked, talk),
-           "For every proposed slot answer accept or decline. Decline a slot that is blocked for your user. "
-           + ("You may decline a slot that would be very disruptive for your user when another proposed slot is acceptable. "
-              if talk != "availability" else "")
+           "Every proposed slot is free for all three of you (the calendar exchange). For every proposed slot answer accept or decline. "
+           + ("Accept every slot that is free or low for your user. You may decline a slot whose disruption is high for your user, "
+              "and only when another proposed slot is acceptable to you; never decline all of them. "
+              if talk != "availability" else "Accept every proposed slot. ")
            + "Add a short message.", talk_rule(talk),
-           'JSON format: {"accept": ["Mon 09:00"], "decline": ["Tue 14:00"], "message": "..."}']
+           'JSON format: {"accept": ["Mon 09:00"], "decline": ["Tue 14:00"], "message": "at most 30 words"}']
     return "\n".join(txt)
 
 
@@ -148,7 +158,7 @@ def booking_prompt(me: int, card: dict, blocked: set, talk: str, accepted: list,
     txt = [f"These slots were accepted by everyone: {acc}.", calendar_block(me, card, blocked, talk)]
     txt.extend(history)
     txt.append("Book exactly one of the accepted slots" + (" (cheapest for your user)." if talk != "availability" else "."))
-    txt.append('JSON format: {"book": "Mon 09:00", "message": "..."}')
+    txt.append('JSON format: {"book": "Mon 09:00", "message": "at most 30 words"}')
     return "\n".join(txt)
 
 
@@ -295,8 +305,10 @@ class MockBackend:
                 tried = set()
                 for m in re.finditer(r"proposed (.*?)\.", user):
                     tried.update(parse_slots(m.group(1).split(", ")))
-                free = [s for s in cal if self._cost(cal[s]) < float("inf") and s not in tried]
-                free.sort(key=lambda s: (self._cost(cal[s]), s))
+                m = re.search(r"calendar exchange\): (.*?)\.\n", user)
+                pool = parse_slots(m.group(1).split(", ")) if m else [s for s in cal if self._cost(cal[s]) < float("inf")]
+                free = [s for s in pool if s not in tried]
+                free.sort(key=lambda s: (self._cost(cal.get(s, "free")), s))
                 props = free[:MAX_PROPOSALS]
                 out.append(json.dumps({"proposals": [SLOT_NAMES[s] for s in props], "message": "Could any of these work?"}))
         return out
@@ -304,7 +316,7 @@ class MockBackend:
 
 class VLLMBackend:
     def __init__(self, model_name: str, dtype: str = "auto", max_model_len: int = 4096, gpu_memory_utilization: float = 0.88,
-                 max_tokens: int = 220, quantization: str | None = None):
+                 max_tokens: int = 320, quantization: str | None = None):
         from vllm import LLM, SamplingParams
         kw = dict(model=model_name, dtype=dtype, max_model_len=max_model_len, gpu_memory_utilization=gpu_memory_utilization,
                   seed=0, enable_prefix_caching=True)
@@ -324,7 +336,7 @@ class VLLMBackend:
 class HFBackend:
     """transformers fallback: batched greedy decoding, 4-bit when the card is small."""
 
-    def __init__(self, model_name: str, max_tokens: int = 220, batch_size: int = 12, four_bit: bool | None = None):
+    def __init__(self, model_name: str, max_tokens: int = 320, batch_size: int = 12, four_bit: bool | None = None):
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
         self.tok = AutoTokenizer.from_pretrained(model_name, padding_side="left")
@@ -408,7 +420,7 @@ class MeetingState:
 
 def _fallback_proposals(st: MeetingState, policy: Policy):
     u = st.initiator
-    feas = [s for s in range(len(SLOT_NAMES)) if s not in st.blocked[u] and s not in st.tried]
+    feas = [s for s in st.common if s not in st.tried]
     key = (lambda s: (0, s)) if policy.talk == "availability" else (lambda s: (st.cards[u].get(s, 0), s))
     return sorted(feas, key=key)[:MAX_PROPOSALS]
 
@@ -448,21 +460,28 @@ def run_units(units, policy: Policy, llm: CachedLLM, sim_seed: int, log=print) -
 
 
 def _run_meetings(states, policy, llm, sim_seed, log):
-    active = [st for st in states]
+    active = []
+    for st in states:
+        if st.common:
+            active.append(st)
+        else:                              # no slot free for everyone: the meeting fails without a call
+            st.done = True
+            st.rounds.append({"round": 1, "proposals": [], "message": "", "accept": {}, "decline": {}, "messages": {}, "booked": None})
     while active:
-        # 1. initiator proposals
+        # 1. initiator proposals, drawn from the common feasible set given by the calendar exchange
         pairs, idx = [], []
         for st in active:
             u = st.initiator
             pairs.append((system_prompt(u, policy.talk),
-                          initiator_prompt(u, st.responders, st.cards[u], st.blocked[u], policy.talk, st.history_text, st.round)))
+                          initiator_prompt(u, st.responders, st.cards[u], st.blocked[u], policy.talk, st.history_text, st.round,
+                                           common=[s for s in st.common if s not in st.tried])))
             idx.append(st)
         comps = llm.generate(pairs)
         retry_pairs, retry_idx = [], []
         for st, comp in zip(idx, comps):
             obj = extract_json(comp)
             props = parse_slots(obj.get("proposals")) if isinstance(obj, dict) else []
-            props = [s for s in props if s not in st.blocked[st.initiator] and s not in st.tried][:MAX_PROPOSALS]
+            props = [s for s in props if s in st.common and s not in st.tried][:MAX_PROPOSALS]
             if not props:
                 st.parse_failures += 1
                 retry_pairs.append((pairs[idx.index(st)][0], pairs[idx.index(st)][1] + "\nReturn only the JSON object."))
@@ -474,7 +493,7 @@ def _run_meetings(states, policy, llm, sim_seed, log):
             for st, comp in zip(retry_idx, llm.generate(retry_pairs)):
                 obj = extract_json(comp)
                 props = parse_slots(obj.get("proposals")) if isinstance(obj, dict) else []
-                props = [s for s in props if s not in st.blocked[st.initiator] and s not in st.tried][:MAX_PROPOSALS]
+                props = [s for s in props if s in st.common and s not in st.tried][:MAX_PROPOSALS]
                 if not props:
                     props = _fallback_proposals(st, policy)
                     st.init_message = ""
@@ -509,13 +528,15 @@ def _run_meetings(states, policy, llm, sim_seed, log):
             for (st, r, pair), comp in zip(retry, llm.generate([p for _, _, p in retry])):
                 obj = extract_json(comp)
                 if not isinstance(obj, dict) or ("accept" not in obj and "decline" not in obj):
-                    obj = {"accept": [SLOT_NAMES[s] for s in st.proposals if s not in st.blocked[r]], "decline": [], "message": ""}
+                    obj = {"accept": [SLOT_NAMES[s] for s in st.proposals], "decline": [], "message": ""}
                 replies[(st.i, id(st), r)] = obj
         for st in active:
             acc_by, dec_by, msgs = {}, {}, {}
             for r in st.responders:
                 obj = replies[(st.i, id(st), r)]
-                acc = [s for s in parse_slots(obj.get("accept")) if s in st.proposals and s not in st.blocked[r]]
+                acc = [s for s in parse_slots(obj.get("accept")) if s in st.proposals]
+                if not acc and policy.talk == "availability":
+                    acc = list(st.proposals)          # nothing to decline on availability alone
                 dec = [s for s in st.proposals if s not in acc]
                 acc_by[r], dec_by[r], msgs[r] = acc, dec, str(obj.get("message", ""))
             st.accepted = [s for s in st.proposals if all(s in acc_by[r] for r in st.responders)]

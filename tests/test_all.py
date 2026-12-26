@@ -317,7 +317,17 @@ def test_llm_parser_and_fallbacks(tmp_path):
     assert A.parse_slots(["Mon 09:00", "Tue 14:00", "nonsense", "Mon 09:00", 5]) == [0, 6, 5]
     assert A.parse_slots("Thu 16:00") == [15]
     assert A.lexicon_hits("Tuesday works for me, Wednesday does not.") == []
+    assert A.lexicon_hits("Is Tue 14:00 convenient for you?") == []
+    assert A.lexicon_hits("Tue 14:00 is more convenient for me.") == ["more convenient"]
     assert "cost" in A.lexicon_hits("That slot has a high cost for me.")
+    # proposals come from the slots free for everyone, so a responder never sees a blocked slot
+    llm0 = A.CachedLLM(A.MockBackend(), "mock0", tmp_path / "cache0")
+    g0 = rota.make_group(82, "base", weeks=2)
+    for rec in A.run_units([{"group": g0, "gid": 82, "workload": "natural", "week": w, "base_tag": g0["group_id"]} for w in range(2)],
+                           A.llm_policies()["B0"], llm0, C.SEED_SIM, log=lambda *a: None):
+        for d in rec["weeks"][0]["decisions"]:
+            for r in d["rounds"]:
+                assert all(s in d["common"] for s in r["proposals"])
     llm = A.CachedLLM(A.MockBackend(fail_every=3), "mock-fail", tmp_path / "cache")
     g = rota.make_group(81, "base", weeks=2)
     units = [{"group": g, "gid": 81, "workload": "natural", "week": w, "base_tag": g["group_id"]} for w in range(2)]
