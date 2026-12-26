@@ -447,6 +447,7 @@ def test_paper_figures_draw_without_overlaps(tmp_path):
     out = pf.make_all(reports, tmp_path)
     assert all(not v for v in out["overlaps"].values())
     assert len(out["files"]) == 12
+    assert out["certificate_tests"]["cells_total"] > 900 and out["certificate_tests"]["cells_below_0_05"] == 0
     for paths in out["files"].values():
         for p in paths:
             assert Path(p).exists() and Path(p).stat().st_size > 0

@@ -536,7 +536,7 @@ def fig_ceilings(acc_test: pd.DataFrame, attack: pd.DataFrame, out_dir: Path):
 
 
 # ---------------------------------------------------------------- Fig. 5: every measurement against its certificate
-def fig_consistency(acc_test: pd.DataFrame, sweep: pd.DataFrame, attack: pd.DataFrame, out_dir: Path):
+def fig_consistency(acc_test: pd.DataFrame, sweep: pd.DataFrame, attack: pd.DataFrame, out_dir: Path, tests: dict | None = None):
     style()
     fig, ax = plt.subplots(figsize=(4.6, 4.7))
     m = acc_test[acc_test["ceiling"].notna() & (acc_test["ceiling"] < 0.999)].copy()
@@ -558,10 +558,13 @@ def fig_consistency(acc_test: pd.DataFrame, sweep: pd.DataFrame, attack: pd.Data
     n_cells += len(a) + len(sw)
     ax.fill_between([0.45, 1.0], [0.45, 1.0], [1.03, 1.03], color="#fbeaea", lw=0, zorder=0)
     ax.plot([0.45, 1.0], [0.45, 1.0], color=INK, linewidth=0.9, linestyle=(0, (4, 3)))
-    ax.text(0.465, 1.0, "above the dashed line by more than its interval:\nthe certificate would be broken. No point is.", fontsize=6.0, color=DRED, va="top")
+    ax.text(0.465, 1.0, "a point significantly above the dashed line would break the certificate;\nnone is (one-sided binomial test at the 5% level, every cell)", fontsize=6.0, color=DRED, va="top")
     ax.set_xlim(0.45, 1.01); ax.set_ylim(0.45, 1.03)
     ax.set_xlabel("certified ceiling for the prefix"); ax.set_ylabel("measured observer accuracy (bars: 95% Wilson intervals)")
-    ax.set_title(f"{n_cells} measurements against their certificates", loc="left", fontsize=7.2, fontweight="bold", pad=6)
+    if tests:
+        ax.set_title(f"{tests['cells_total']} measurements against their certificates: smallest p = {tests['smallest_p']:.2f}", loc="left", fontsize=7.2, fontweight="bold", pad=6)
+    else:
+        ax.set_title(f"{n_cells} measurements against their certificates", loc="left", fontsize=7.2, fontweight="bold", pad=6)
     ax.legend(fontsize=5.9, loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=2, handletextpad=0.4, columnspacing=1.0)
     fig.subplots_adjust(left=0.12, right=0.98, top=0.94, bottom=0.26)
     return _save(fig, out_dir, "fig5_consistency")
@@ -664,7 +667,7 @@ def fig_side_information(acc_test: pd.DataFrame, attack: pd.DataFrame, out_dir: 
     style()
     fig, axes = plt.subplots(1, 2, figsize=(WIDTH, 3.3))
     ax = axes[0]
-    series = (("O1", "V2", RED, "X", "exact observer, every other card given (O5)"), ("O3", "V2", VIOLET, "o", "learned observer, public record only (O3)"),
+    series = (("O1", "V2", RED, "X", "exact observer, every other card given (O1)"), ("O3", "V2", VIOLET, "o", "learned observer, public record only (O3)"),
               ("O2", "V1", GREY, "v", "most-booked-slot rule, bookings only (O2)"))
     for obs, view, col, mk, lab in series:
         for workload, ls in (("natural", "-"), ("planted", (0, (3, 2)))):
@@ -858,13 +861,15 @@ def make_all(reports: Path, fig_dir: Path) -> dict:
     obs = json.loads((reports / "04_llm_observers.json").read_text())
     u = util_test[util_test.workload == "natural"].set_index("policy")
     s10 = sens[sens.prefix == 10].set_index(["setting", "policy"])
+    from .audit08 import certificate_tests
+    tests = certificate_tests(reports)
     files = {}
     files["fig1"] = fig_framework(fig_dir)
     files["fig2"] = fig_two_worlds(fig_dir, _acc(acc_test, "natural", "B0", "O1", "V2", 20), _acc(acc_test, "natural", "Cm_p0.6_E20", "O1", "V2", 20),
                                    _acc(acc_test, "natural", "D_a0.74_E20", "O1", "V2", 20))
     files["fig3"] = fig_privacy_free(fig_dir, float(u.loc["B0", "decisive_share"]), float(s10.loc[("attack", "B0"), "decisive_share"]), float(u["D_per_decision"].mean()))
     files["fig4"] = fig_ceilings(acc_test, attack, fig_dir)
-    files["fig5"] = fig_consistency(acc_test, sweep, attack, fig_dir)
+    files["fig5"] = fig_consistency(acc_test, sweep, attack, fig_dir, tests=tests)
     files["fig6"] = fig_pareto(sweep, front, util_test, fig_dir)
     files["fig7"] = fig_views(acc_test, fig_dir)
     files["fig8"] = fig_side_information(acc_test, attack, fig_dir)
@@ -875,4 +880,4 @@ def make_all(reports: Path, fig_dir: Path) -> dict:
     bad = {k: v for k, v in OVERLAPS.items() if v}
     if bad:
         raise RuntimeError(f"overlapping labels: {bad}")
-    return {"files": files, "overlaps": OVERLAPS}
+    return {"files": files, "overlaps": OVERLAPS, "certificate_tests": {k: tests[k] for k in ("cells_total", "smallest_p", "cells_below_0_05")}}

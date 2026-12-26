@@ -1,0 +1,178 @@
+{
+ "test": "one-sided exact binomial test of H0: accuracy <= ceiling, per cell, at the cell's number of records",
+ "cells_total": 1020,
+ "smallest_p": 0.11462329862985998,
+ "cells_below_0_05": 0,
+ "point_estimates_above_ceiling": 79,
+ "by_source": [
+  {
+   "source": "LLM grid",
+   "cells": 63,
+   "smallest_p": 0.37523247856291597,
+   "below_0_05": 0
+  },
+  {
+   "source": "active attacker",
+   "cells": 31,
+   "smallest_p": 0.5281742395046283,
+   "below_0_05": 0
+  },
+  {
+   "source": "parameter sweep",
+   "cells": 66,
+   "smallest_p": 0.1460105814395686,
+   "below_0_05": 0
+  },
+  {
+   "source": "scripted test grid",
+   "cells": 752,
+   "smallest_p": 0.11462329862985998,
+   "below_0_05": 0
+  },
+  {
+   "source": "sensitivity settings",
+   "cells": 108,
+   "smallest_p": 0.11618705681429803,
+   "below_0_05": 0
+  }
+ ],
+ "significant_cells": [],
+ "smallest_cells": [
+  {
+   "source": "scripted test grid",
+   "workload": "planted",
+   "policy": "Lctrl_p0.333",
+   "observer": "O3",
+   "view": "V2",
+   "prefix": 5,
+   "setting": null,
+   "accuracy": 0.5449999999999999,
+   "n": 200,
+   "ceiling": 0.5000000000000002,
+   "p_one_sided": 0.11462329862985998
+  },
+  {
+   "source": "sensitivity settings",
+   "workload": null,
+   "policy": "D_a0.74_E20",
+   "observer": null,
+   "view": null,
+   "prefix": 10,
+   "setting": "U3",
+   "accuracy": 0.7916666666666666,
+   "n": 120,
+   "ceiling": 0.74,
+   "p_one_sided": 0.11618705681429803
+  },
+  {
+   "source": "sensitivity settings",
+   "workload": null,
+   "policy": "D_a0.74_E20",
+   "observer": null,
+   "view": null,
+   "prefix": 20,
+   "setting": "U3",
+   "accuracy": 0.7916666666666666,
+   "n": 120,
+   "ceiling": 0.74,
+   "p_one_sided": 0.11618705681429803
+  },
+  {
+   "source": "scripted test grid",
+   "workload": "planted",
+   "policy": "Cf_p0.6",
+   "observer": "O3",
+   "view": "V4",
+   "prefix": 5,
+   "setting": null,
+   "accuracy": 0.955,
+   "n": 200,
+   "ceiling": 0.9332447744,
+   "p_one_sided": 0.1350722608805379
+  },
+  {
+   "source": "scripted test grid",
+   "workload": "planted",
+   "policy": "Lctrl_p0.333",
+   "observer": "O2",
+   "view": "V1",
+   "prefix": 10,
+   "setting": null,
+   "accuracy": 0.5375000000000001,
+   "n": 200,
+   "ceiling": 0.5000000000000004,
+   "p_one_sided": 0.14441024858738585
+  },
+  {
+   "source": "scripted test grid",
+   "workload": "planted",
+   "policy": "Lctrl_p0.333",
+   "observer": "O3",
+   "view": "V4",
+   "prefix": 10,
+   "setting": null,
+   "accuracy": 0.5399999999999999,
+   "n": 200,
+   "ceiling": 0.5000000000000004,
+   "p_one_sided": 0.14441024858738585
+  },
+  {
+   "source": "parameter sweep",
+   "workload": null,
+   "policy": "Cm_p0.5_E5",
+   "observer": null,
+   "view": "V4",
+   "prefix": 20,
+   "setting": null,
+   "accuracy": 0.82,
+   "n": 400,
+   "ceiling": 0.7976150512695312,
+   "p_one_sided": 0.1460105814395686
+  },
+  {
+   "source": "parameter sweep",
+   "workload": null,
+   "policy": "D_a0.6_E5",
+   "observer": null,
+   "view": "V4",
+   "prefix": 20,
+   "setting": null,
+   "accuracy": 0.8175000000000001,
+   "n": 400,
+   "ceiling": 0.7951999999999999,
+   "p_one_sided": 0.1481064577188304
+  },
+  {
+   "source": "sensitivity settings",
+   "workload": null,
+   "policy": "D_a0.74_E20",
+   "observer": null,
+   "view": null,
+   "prefix": 5,
+   "setting": "U3",
+   "accuracy": 0.7833333333333333,
+   "n": 120,
+   "ceiling": 0.74,
+   "p_one_sided": 0.16410384615880996
+  },
+  {
+   "source": "scripted test grid",
+   "workload": "planted",
+   "policy": "Lctrl_p0.333",
+   "observer": "O3",
+   "view": "V3",
+   "prefix": 1,
+   "setting": null,
+   "accuracy": 0.535,
+   "n": 200,
+   "ceiling": 0.5,
+   "p_one_sided": 0.17900154531225126
+  }
+ ],
+ "interval_widths_scripted_grid": {
+  "wilson_mean_width": 0.1209657016883918,
+  "bootstrap_mean_width": 0.07177851562499998,
+  "max_abs_difference_of_bounds": 0.06864037790965483,
+  "cells_above_ceiling_by_more_than_bootstrap_half_width": 8
+ }
+}
