@@ -275,3 +275,53 @@ def test_make_group_sizes_default_to_the_suite():
     c = rota.make_group(5, "base", weeks=3, users=8, meetings_per_week=5, blocked_per_week=8)
     assert len(c["users"]) == 8 and len(c["weeks"]["natural"][0]["meetings"]) == 5
     assert all(len(b_) == 8 for b_ in c["weeks"]["natural"][0]["blocked"].values())
+
+
+# ----------------------------------------------------------------------------- LLM agents (mock backend)
+def test_llm_protocol_with_mock_backend(tmp_path):
+    from flipbook import agents_llm as A
+    from flipbook.pilot02 import decision_rows, run_condition
+    llm = A.CachedLLM(A.MockBackend(), "mock", tmp_path / "cache")
+    g = rota.make_group(80, "base", weeks=3)
+    pols = A.llm_policies()
+    for name in ("B0", "B1", "Cm_p0.6_E10", "C_eps1", "D_a0.74_E10"):
+        units = [{"group": g, "gid": 80, "workload": "natural", "week": w, "base_tag": g["group_id"]} for w in range(3)]
+        recs = A.run_units(units, pols[name], llm, C.SEED_SIM, log=lambda *a: None)
+        assert len(recs) == 3
+        for rec in recs:
+            for d in rec["weeks"][0]["decisions"]:
+                assert d["booked"] is None or d["booked"] in d["common"]
+                assert d["regret"] >= 0
+                if d["booked"] is not None:
+                    for u in d["participants"]:
+                        assert d["booked"] not in g["weeks"]["natural"][rec["week"]]["blocked"][u]
+                if pols[name].talk == "availability":
+                    assert d["lexicon_hits"] == []
+    # cache: a second run makes no new calls
+    calls = llm.calls
+    units = [{"group": g, "gid": 80, "workload": "natural", "week": 0, "base_tag": g["group_id"]}]
+    A.run_units(units, pols["B0"], llm, C.SEED_SIM, log=lambda *a: None)
+    assert llm.calls == calls
+    # resumable records and the rows table
+    rec_dir = tmp_path / "records"
+    out = run_condition(pols["B0"], C.DATA_DIR, [80], "natural", llm, rec_dir, weeks=2, log=lambda *a: None)
+    assert len(out) == 2 and len(list(rec_dir.glob("B0__0080__natural__w*.json"))) == 2
+    df = decision_rows({("B0", "natural"): out})
+    assert len(df) == 6 and df["completed"].mean() > 0.5
+
+
+def test_llm_parser_and_fallbacks(tmp_path):
+    from flipbook import agents_llm as A
+    assert A.extract_json('Sure: {"proposals": ["Mon 09:00", "tue 14:00"], "message": "ok {braces}"} end')["proposals"][1] == "tue 14:00"
+    assert A.extract_json("no json here") is None
+    assert A.parse_slots(["Mon 09:00", "Tue 14:00", "nonsense", "Mon 09:00", 5]) == [0, 6, 5]
+    assert A.parse_slots("Thu 16:00") == [15]
+    assert A.lexicon_hits("Tuesday works for me, Wednesday does not.") == []
+    assert "cost" in A.lexicon_hits("That slot has a high cost for me.")
+    llm = A.CachedLLM(A.MockBackend(fail_every=3), "mock-fail", tmp_path / "cache")
+    g = rota.make_group(81, "base", weeks=2)
+    units = [{"group": g, "gid": 81, "workload": "natural", "week": w, "base_tag": g["group_id"]} for w in range(2)]
+    recs = A.run_units(units, A.llm_policies()["B0"], llm, C.SEED_SIM, log=lambda *a: None)
+    decs = [d for rec in recs for d in rec["weeks"][0]["decisions"]]
+    assert sum(d["parse_failures"] for d in decs) > 0
+    assert all(d["booked"] is None or d["booked"] in d["common"] for d in decs)

@@ -16,3 +16,8 @@ Rule: largest eps_C and largest p whose exact-observer accuracy on V2 stays at o
 ## Stage 12 (robustness, the plan's notebook 05)
 
 Active attacker, suite sensitivity, parameter sweeps and the occupancy side table run on the scripted engine; cost-scale sensitivity deferred to the LLM stages (scripted choosers are ordinal). Ceiling checks: {"C1_attacker": {"holds": true, "exceedances": 0}, "C1_sensitivity": {"holds": true, "exceedances": 0}, "C1_sweep": {"holds": true, "exceedances_V2": 0, "exceedances_V4": 0}}
+
+
+## Amendment 1 (stage 14, LLM pilot): dig
+
+Model Qwen/Qwen2.5-7B-Instruct. Gate: {"completion_at_least_0.90": false, "parse_failures_at_most_0.02": false, "lexicon_clean_on_availability_conditions": false, "R_B1_greater_than_R_B0": false}. Twin pairs needed for a 3-point completion margin: {"B0|natural": 49, "B0|planted": 57, "B1|natural": 25, "B1|planted": 2, "B2|natural": 53, "C_eps1|natural": 21, "Cm_p0.6_E10|natural": 27, "D_a0.74_E10|natural": 27, "Lm_p0.6_E10|natural": 35}.
