@@ -381,7 +381,8 @@ def test_observers_llm_on_mock_grid(tmp_path):
     fit = {k: [r for r in v if r["gid"] in ids[:2]] for k, v in recs.items()}
     acc, util, betas = O.evaluate(asm, C.DATA_DIR, fit_records=fit, llm=llm, o4_prefixes=(1,), log=lambda *a: None)
     tab = O.accuracy_table(acc)
-    assert set(tab["observer"]) == {"O1", "O1m", "O2", "O3", "O4"}
+    assert set(tab["observer"]) == {"O1", "O1b", "O2", "O3", "O4"}
+    assert set(betas["B0"]) >= {"decline", "propose", "beta"} and betas["B0"]["decline"][3] >= betas["B0"]["decline"][0]
     assert (tab["accuracy"].between(0, 1)).all()
     assert set(tab[tab.observer == "O1"]["policy"]) == {"C_eps1", "Cm_p0.6_E10", "B0c", "B1c"}
     ut = O.utility_table(util, tab)

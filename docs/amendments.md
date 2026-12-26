@@ -36,3 +36,8 @@ Second pass: availability-only conditions complete and clean, card-talk completi
 ## Gate reading after amendment 2 (stage 19): proceed
 
 Third pass: clean completion 0.92 to 1.00, parse failures 0, R(B1) > R(B0) and R(B1c) > R(B0c), no cost words on B0c, B1c, FlipBook-C or FlipBook-Cm. The one failed criterion is the lexicon on B1: two bookings in 165 say a colleague's assistant 'prefers' a slot it had listed as available; B1 holds no cost information by construction, so no cost can leak through the word. The gate code is unchanged; the grid proceeds with the exception recorded. Responder guard rate 0.20 to 0.39 of card-talk replies, majority booking 0.02 to 0.08 of card-talk meetings, booking corrections 0.
+
+
+## Amendment 3 (stage 21, observers on the LLM records, second pass)
+
+The first-pass observers (a total-cost logit and views without the negotiation record) missed the decline and own-cost channels of the LLM protocol and read the no-defence baseline at 0.70 on bookings alone. Replaced by O1b (behavioural observer over the mechanism's latent cards: decline, propose and own-card booking rates fitted on the pilot), O3 views carrying proposals, acceptances and declines, and O4 shown the focal assistant's acceptances and declines. No change to mechanisms, records or certificates. Claims on the LLM side: {"C1": true, "C2_bookings_only": true, "C3": {"Cm_p0.6_E10": true, "D_a0.74_E10": true, "C_eps1": false, "Lm_p0.6_E10": true}}.

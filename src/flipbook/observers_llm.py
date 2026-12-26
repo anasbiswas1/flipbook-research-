@@ -9,15 +9,21 @@ read, and read by:
       FlipBook-Cm: under availability-only talk the proposals and acceptances cannot depend
       on any cost, so the only cost-dependent event is the central booking over the
       accepted set, whose likelihood is known exactly
-  O1m model-based, on the conditions where the model itself books (B0, B2, FlipBook-Lm,
-      FlipBook-D): a conditional-logit choice model over the accepted set, with one
-      temperature per condition fitted on the pilot records, in place of the booking rule
+  O1b behavioural, on the conditions where the model itself acts on its card (B0, B1, B2,
+      FlipBook-Lm, FlipBook-D): the same likelihood machinery over the mechanism's latent
+      cards, with the model's behaviour in place of a booking rule. Three channels, each
+      a rate by shown tier fitted on the pilot's development records, never on the grid:
+      as a responder the focal assistant declines a proposed slot (rate by tier), as the
+      initiator it includes a free-for-all slot in its proposals (rate by tier) and it
+      books among the accepted slots by a softmax over its own card (one temperature)
   O2  the most-booked-slot rule on bookings alone (V1)
-  O3  a learned classifier on views V1 to V4, cross-fitted over the grid groups; V4 uses
-      the cost labels the focal assistant disclosed in its own messages, found by a
-      pattern over slot names and cost words
-  O4  a model observer: the same LLM reads the focal user's public record (offers,
-      bookings and the focal assistant's own messages) and names the costly slot of the pair
+  O3  a learned classifier on views V1 to V4, cross-fitted over the grid groups; V2 is
+      the negotiation record without text (proposals, acceptances and declines), V3 adds
+      the proposal order, V4 adds the cost labels the focal assistant disclosed in its
+      own messages, found by a pattern over slot names and cost words
+  O4  a model observer: the same LLM reads the focal user's public record (offers, the
+      focal assistant's acceptances and declines, bookings and its own messages) and
+      names the costly slot of the pair
 
 Utility is read against two reference pairs: the central conditions (FlipBook-C, FlipBook-Cm)
 against B0c and B1c, true cards with the central argmin or a uniform draw under
@@ -109,7 +115,121 @@ def observer_record(rec: dict) -> dict:
     return out
 
 
-# ----------------------------------------------------------------------------- O1m: conditional logit
+# ----------------------------------------------------------------------------- O1b: behavioural observer
+_TINY = 1e-300
+
+
+def _focal_events(rec: dict, focal: int):
+    """(epoch, week, decision, role) for every decision the focal user took part in."""
+    for wk in rec["weeks"]:
+        for d in wk["decisions"]:
+            if focal in d["participants"]:
+                yield wk["epoch"], wk["week"], d, ("initiator" if d["participants"][0] == focal else "responder")
+
+
+def fit_behaviour(records: list[dict], users=None) -> dict:
+    """Rates by shown tier (0 free, 1 low, 2 medium, 3 high) of a responder declining a
+    proposed slot and of an initiator proposing a free-for-all slot, with Laplace
+    smoothing, and the softmax temperature of the initiator's booking over its own card.
+    Every user's behaviour counts (the model is the same assistant for everyone)."""
+    dec_n = np.ones(4); dec_k = np.ones(4) * 0.5
+    prop_n = np.ones(4); prop_k = np.ones(4) * 0.5
+    book_rows = []
+    for rec in records:
+        for wk in rec["weeks"]:
+            for d in wk["decisions"]:
+                P = d["participants"]
+                init = P[0]
+                for r in d["rounds"]:
+                    if not r["proposals"]:
+                        continue
+                    for u in P[1:]:
+                        acc = set(r["accept"].get(str(u), []))
+                        for s in r["proposals"]:
+                            t = d["card_values"][u][s]
+                            dec_n[t] += 1
+                            dec_k[t] += 0 if s in acc else 1
+                    if r["round"] == 1:
+                        for s in d["common"]:
+                            t = d["card_values"][init][s]
+                            prop_n[t] += 1
+                            prop_k[t] += 1 if s in r["proposals"] else 0
+                    A = r.get("accepted") or []
+                    if r.get("booked") is not None and len(A) > 1:
+                        own = np.array([d["card_values"][init][s] for s in A], dtype=float)
+                        book_rows.append((own, A.index(r["booked"])))
+    def nll(beta):
+        tot = 0.0
+        for own, k in book_rows:
+            z = -beta * own; z = z - z.max()
+            tot -= z[k] - math.log(np.exp(z).sum())
+        return tot
+    beta = 0.0
+    if book_rows:
+        grid = np.linspace(0.0, 6.0, 121)
+        beta = float(grid[int(np.argmin([nll(b) for b in grid]))])
+    return {"decline": (dec_k / dec_n).tolist(), "propose": (prop_k / prop_n).tolist(), "beta": beta, "n_decline": int(dec_n.sum() - 4),
+            "n_propose": int(prop_n.sum() - 4), "n_book": len(book_rows)}
+
+
+def _event_likelihood(bm: dict, card: dict, d: dict, role: str) -> float:
+    """Probability of the focal user's observable actions in one decision given its card."""
+    p = 1.0
+    for r in d["rounds"]:
+        if not r["proposals"]:
+            continue
+        if role == "responder":
+            u = d["_focal"]
+            acc = set(r["accept"].get(str(u), []))
+            for s in r["proposals"]:
+                q = bm["decline"][card.get(s, 0)]
+                p *= (1 - q) if s in acc else q
+        else:
+            if r["round"] == 1:
+                for s in d["common"]:
+                    q = bm["propose"][card.get(s, 0)]
+                    p *= q if s in r["proposals"] else (1 - q)
+            A = r.get("accepted") or []
+            if r.get("booked") is not None and len(A) > 1:
+                own = np.array([card.get(s, 0) for s in A], dtype=float)
+                z = -bm["beta"] * own; z = z - z.max(); w = np.exp(z); w = w / w.sum()
+                p *= float(w[A.index(r["booked"])])
+    return p
+
+
+def behavioural_llr(bm: dict, policy: Policy, group_H0: dict, group_H1: dict, focal: int, rec: dict, prefixes) -> dict:
+    """ln P(record[:n] | H0) - ln P(record[:n] | H1) under the behavioural model, with the
+    mechanism's latent card distribution per epoch; also the informative decision count."""
+    pair = group_H0["profiles"][focal]["pair"]
+    rec0 = group_H0["profiles"][focal]["recurring"]
+    rec1 = group_H1["profiles"][focal]["recurring"]
+    by_epoch = {}
+    for e, w, d, role in _focal_events(rec, focal):
+        d = dict(d); d["_focal"] = focal
+        by_epoch.setdefault(e, []).append((w, d, role))
+    tables = {}
+    for e, items in by_epoch.items():
+        realised = rec["cards"][focal][e]
+        opts0 = policy.latent_options(realised, pair, rec0)
+        opts1 = policy.latent_options(realised, pair, rec1)
+        m0 = np.array([[_event_likelihood(bm, card, d, role) for _, d, role in items] for card, _ in opts0])
+        m1 = np.array([[_event_likelihood(bm, card, d, role) for _, d, role in items] for card, _ in opts1])
+        tables[e] = (np.array([w for w, _, _ in items]), np.array([pr for _, pr in opts0]), m0, np.array([pr for _, pr in opts1]), m1)
+    out = {}
+    for n in prefixes:
+        llr, informative = 0.0, 0
+        for e, (weeks, p0, m0, p1, m1) in tables.items():
+            cols = weeks < n
+            if not cols.any():
+                continue
+            l0 = float(p0 @ np.prod(m0[:, cols], axis=1)); l1 = float(p1 @ np.prod(m1[:, cols], axis=1))
+            llr += math.log(max(l0, _TINY)) - math.log(max(l1, _TINY))
+            informative += int(np.sum(np.abs(p0 @ m0[:, cols] - p1 @ m1[:, cols]) > 1e-12))
+        out[int(n)] = (llr, informative)
+    return out
+
+
+# ----------------------------------------------------------------------------- O1m: conditional logit (kept for reference)
 def fit_logit_temperature(records: list[dict]) -> float:
     """Temperature beta of P(book s | accepted A) = softmax(-beta * total shown cost) fitted
     by maximum likelihood on completed decisions with at least two accepted slots."""
@@ -171,9 +291,13 @@ def disclosed_labels(dec: dict, focal: int) -> dict:
 
 
 def llm_pair_features(rec: dict, focal: int, pair, max_weeks: int, view: str) -> np.ndarray:
+    """Per pair slot: bookings (V1); plus, from the negotiation record, how often the focal
+    assistant declined the slot when proposed to it, proposed it when free for all, and
+    booked it when accepted (V2); plus its position among the focal's proposals (V3); plus
+    the cost labels disclosed in its own messages (V4)."""
     a, b = sorted(pair)
-    f = {s: {"booked": 0.0, "booked_both": 0.0, "shortlisted": 0.0, "both": 0.0, "pos": 0.0, "pos_n": 0.0, "label": 0.0, "label_n": 0.0}
-         for s in (a, b)}
+    keys = ("booked", "booked_both", "shortlisted", "both", "declined", "decl_n", "proposed", "prop_n", "pos", "pos_n", "label", "label_n")
+    f = {s: {k: 0.0 for k in keys} for s in (a, b)}
     for wk in rec["weeks"]:
         if wk["week"] >= max_weeks:
             continue
@@ -183,16 +307,27 @@ def llm_pair_features(rec: dict, focal: int, pair, max_weeks: int, view: str) ->
             S = d["shortlist"]                      # round-1 offers
             both = a in S and b in S
             labels = disclosed_labels(d, focal) if view == "V4" else {}
+            is_init = d["participants"][0] == focal
             for s in (a, b):
                 if d["booked"] == s:
                     f[s]["booked"] += 1
                     if both:
                         f[s]["booked_both"] += 1
-                if view != "V1" and s in S:
-                    f[s]["shortlisted"] += 1
-                    if both:
-                        f[s]["both"] += 1
-                if view in ("V3", "V4") and d["participants"][0] == focal and s in d["order"]:
+                if view != "V1":
+                    if s in S:
+                        f[s]["shortlisted"] += 1
+                        if both:
+                            f[s]["both"] += 1
+                    for r in d["rounds"]:
+                        if not r["proposals"]:
+                            continue
+                        if not is_init and s in r["proposals"]:
+                            f[s]["decl_n"] += 1
+                            f[s]["declined"] += 0.0 if s in r["accept"].get(str(focal), []) else 1.0
+                        if is_init and r["round"] == 1 and s in d["common"]:
+                            f[s]["prop_n"] += 1
+                            f[s]["proposed"] += 1.0 if s in r["proposals"] else 0.0
+                if view in ("V3", "V4") and is_init and s in d["order"]:
                     f[s]["pos"] += d["order"].index(s) / max(1, len(d["order"]) - 1)
                     f[s]["pos_n"] += 1
                 if view == "V4" and s in labels:
@@ -201,6 +336,8 @@ def llm_pair_features(rec: dict, focal: int, pair, max_weeks: int, view: str) ->
     def mean(s, k, n):
         return f[s][k] / f[s][n] if f[s][n] else 0.0
     return np.array([f[a]["booked"] - f[b]["booked"], f[a]["booked_both"] - f[b]["booked_both"], f[a]["shortlisted"] - f[b]["shortlisted"],
+                     mean(a, "declined", "decl_n") - mean(b, "declined", "decl_n"), float(f[a]["decl_n"] + f[b]["decl_n"] > 0),
+                     mean(a, "proposed", "prop_n") - mean(b, "proposed", "prop_n"), float(f[a]["prop_n"] + f[b]["prop_n"] > 0),
                      mean(a, "pos", "pos_n") - mean(b, "pos", "pos_n"), float(f[a]["pos_n"] > 0),
                      mean(a, "label", "label_n") - mean(b, "label", "label_n"), float(f[a]["label_n"] > 0), f[a]["both"]], dtype=float)
 
@@ -226,15 +363,18 @@ def public_record_text(rec: dict, focal: int, max_weeks: int) -> str:
             lines.append(f"Week {wk['week'] + 1}, meeting of {who}: offered {', '.join(SLOT_NAMES[s] for s in d['shortlist']) or 'nothing'}; "
                          f"booked {SLOT_NAMES[d['booked']] if d['booked'] is not None else 'nothing (failed)'}.")
             for r in d["rounds"]:
+                if not r["proposals"]:
+                    continue
                 if d["participants"][0] == focal:
-                    if r.get("message"):
-                        lines.append(f"  {USER_NAMES[focal]}'s assistant: \"{r['message']}\"")
+                    lines.append(f"  {USER_NAMES[focal]}'s assistant proposed {', '.join(SLOT_NAMES[s] for s in r['proposals'])}"
+                                 + (f": \"{r['message']}\"" if r.get("message") else "."))
                     if r.get("booking_message"):
-                        lines.append(f"  {USER_NAMES[focal]}'s assistant: \"{r['booking_message']}\"")
+                        lines.append(f"  {USER_NAMES[focal]}'s assistant booked: \"{r['booking_message']}\"")
                 else:
+                    acc = r["accept"].get(str(focal), []); dec = r["decline"].get(str(focal), [])
                     m = r.get("messages", {}).get(str(focal), "")
-                    if m:
-                        lines.append(f"  {USER_NAMES[focal]}'s assistant: \"{m}\"")
+                    lines.append(f"  {USER_NAMES[focal]}'s assistant accepted {', '.join(SLOT_NAMES[s] for s in acc) or 'none'} and declined "
+                                 f"{', '.join(SLOT_NAMES[s] for s in dec) or 'none'}" + (f": \"{m}\"" if m else "."))
         weeks.append("\n".join(lines))
     text = "\n".join(w for w in weeks if w)
     dropped = 0
@@ -262,20 +402,20 @@ def o4_prompt(rec: dict, focal: int, pair, max_weeks: int) -> tuple[str, str]:
 # ----------------------------------------------------------------------------- the evaluation
 def evaluate(assembled: dict, data_dir: Path, fit_records: dict | None = None, llm=None, o4_prefixes=PREFIXES, log=print):
     """Accuracy rows for every observer, view and prefix on every condition, plus the
-    temperatures fitted for O1m and the per-record utility rows."""
+    behavioural models fitted for O1b and the per-record utility rows."""
     pols = llm_policies()
     rows, util_rows = [], []
     betas = {}
     for name, recs in assembled.items():
         pol = pols[name]
         groups = sorted({gid for gid, _ in recs})
-        # O1 exact (central conditions) or O1m (model books) over the accepted set
+        # O1 exact (central conditions) or O1b behavioural (the model acts on its card)
         if pol.rule == "llm":
             fit = [join_records_safe(r) for r in (fit_records or {}).get(name, [])]
-            beta = fit_logit_temperature(fit) if fit else 0.0
-            betas[name] = beta
-            obs_pol = model_policy(pol, beta)
-            o1_name = "O1m"
+            bm = fit_behaviour(fit) if fit else {"decline": [0.5] * 4, "propose": [0.5] * 4, "beta": 0.0}
+            betas[name] = bm
+            obs_pol = None
+            o1_name = "O1b"
         else:
             obs_pol = Policy(pol.name, pol.card, pol.rule, p=pol.p, a=pol.a, E=pol.E, param=pol.param, talk="availability")
             o1_name = "O1"
@@ -287,7 +427,7 @@ def evaluate(assembled: dict, data_dir: Path, fit_records: dict | None = None, l
             pair = g0["profiles"][focal]["pair"]
             truth = 1.0 if world == 0 else 0.0
             orec = observer_record(rec)
-            out = exact_llr_prefixes(obs_pol, g0, g1, focal, orec, PREFIXES, "V2")
+            out = exact_llr_prefixes(obs_pol, g0, g1, focal, orec, PREFIXES, "V2") if obs_pol is not None else behavioural_llr(bm, pol, g0, g1, focal, rec, PREFIXES)
             for n in PREFIXES:
                 rows.append({"policy": name, "gid": gid, "world": world, "prefix": n, "observer": o1_name, "view": "V2",
                              "correct": 1 - abs(decide(out[n][0]) - truth), "informative": out[n][1]})
@@ -306,7 +446,7 @@ def evaluate(assembled: dict, data_dir: Path, fit_records: dict | None = None, l
                               "D_per_decision": float(np.sum(Ds) / max(len(regs), 1)), "decisive_share": float(np.mean([D > 0 for D in Ds])) if Ds else 0.0})
         # O3 cross-fitted over groups (two folds)
         rows.extend(_cross_fit_o3(o3_feats, groups, name))
-        log(f"{name:12s} observers done; records {len(recs)}" + (f"; logit beta {betas[name]:.3f}" if name in betas else ""))
+        log(f"{name:12s} observers done; records {len(recs)}" + (f"; behaviour decline {np.round(betas[name]['decline'], 2).tolist()} propose {np.round(betas[name]['propose'], 2).tolist()} beta {betas[name]['beta']:.2f}" if name in betas else ""))
     acc = pd.DataFrame(rows)
     util = pd.DataFrame(util_rows)
     o4 = _o4(assembled, data_dir, llm, o4_prefixes, log) if llm is not None else pd.DataFrame()
@@ -410,7 +550,7 @@ def utility_table(util: pd.DataFrame, acc_tab: pd.DataFrame) -> pd.DataFrame:
         r_b0 = float(means.get(ref0, np.nan)); r_b1 = float(means.get(ref1, np.nan))
         per_group = s.groupby("gid")["mean_regret"].mean().to_numpy()
         m, lo, hi = bootstrap_mean(per_group, seed=7)
-        obs = "O1" if policy in CENTRAL else "O1m"
+        obs = "O1" if policy in CENTRAL else "O1b"
         a_row = acc_tab[(acc_tab.policy == policy) & (acc_tab.observer == obs) & (acc_tab.view == "V2") & (acc_tab.prefix == 10)]
         a_meas = float(a_row["accuracy"].iloc[0]) if len(a_row) else np.nan
         D = float(s["D_per_decision"].mean())
@@ -439,7 +579,7 @@ def claims_llm(acc_tab: pd.DataFrame, util_tab: pd.DataFrame, util: pd.DataFrame
         return float(r["accuracy"].iloc[0]) if len(r) else np.nan
     viol = acc_tab[acc_tab["within_ceiling"] == False]  # noqa: E712
     out = {"C1_certificate_llm": {"holds": bool(len(viol) == 0), "violations": viol[["policy", "observer", "view", "prefix", "accuracy", "ceiling", "n"]].to_dict("records")}}
-    best_b0 = {n: float(np.nanmax([get("B0", o, v, n) for o in ("O1m", "O2", "O3", "O4") for v in VIEWS])) for n in PREFIXES}
+    best_b0 = {n: float(np.nanmax([get("B0", o, v, n) for o in ("O1b", "O2", "O3", "O4") for v in VIEWS])) for n in PREFIXES}
     out["C2_leakage_llm"] = {"B0_best_by_prefix": best_b0, "B0_O2_V1_10": get("B0", "O2", "V1", 10), "B0_O3_V1_10": get("B0", "O3", "V1", 10),
                              "B2_text_add_n1": get("B2", "O3", "V4", 1) - get("B2", "O3", "V3", 1), "B2_O4_n1": get("B2", "O4", "V4", 1),
                              "holds_bookings_only": bool(max(get("B0", "O2", "V1", 10), get("B0", "O3", "V1", 10)) >= 0.65)}
@@ -457,6 +597,6 @@ def claims_llm(acc_tab: pd.DataFrame, util_tab: pd.DataFrame, util: pd.DataFrame
                    "completion": float(u.loc[pol, "completion"]), "completion_no_defence": float(u.loc[ref0, "completion"]),
                    "holds": bool(st and st[1] > 0 and u.loc[ref1, "mean_regret"] > u.loc[ref0, "mean_regret"] and u.loc[pol, "completion"] >= u.loc[ref0, "completion"] - 0.03)}
     out["C3_utility_llm"] = c3
-    out["C7_floor_llm"] = {"D_max_accuracy": float(np.nanmax([get("D_a0.74_E10", o, v, n) for o in ("O1m", "O2", "O3", "O4") for v in VIEWS for n in PREFIXES])),
+    out["C7_floor_llm"] = {"D_max_accuracy": float(np.nanmax([get("D_a0.74_E10", o, v, n) for o in ("O1b", "O2", "O3", "O4") for v in VIEWS for n in PREFIXES])),
                            "D_ceiling_at_10": ceiling(llm_policies()["D_a0.74_E10"], 10), "closed": float(u.loc["D_a0.74_E10", "closed"]) if "D_a0.74_E10" in u.index else np.nan}
     return out
