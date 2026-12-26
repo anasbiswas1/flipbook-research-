@@ -3,11 +3,21 @@
 Protocol per meeting, at most three rounds: the initiator's assistant proposes up to three
 slots with a message; each responder's assistant accepts or declines every proposed slot
 with a message; the initiator then books one slot that everyone accepted, or proposes
-again. No agreement after three rounds is a failure that costs the fixed penalty.
+again. A meeting with no slot free for all three is a failure that costs the fixed penalty.
 
 The calendar exchange comes first, as in the scripted engine: the initiator's assistant is
 told which slots are free for all three participants and proposes from that set, so a
 responder never sees a slot it cannot take and declines only for cost.
+
+Three protocol guards keep the wrapper to the rules the assistants are given, and each is
+counted in the record as a correction (apart from parse failures, which count only
+replies without the JSON object or its key): a responder that declines every proposal
+keeps the cheapest one on its own card (the rule says never decline all); when the rounds
+end with no slot accepted by everyone, the meeting goes to the last proposals accepted by
+most responders (every proposed slot is free for all three, so a decline is cost talk,
+not a veto); and a booking outside the accepted set is asked for once more and then
+replaced by the cheapest accepted slot on the booker's card (a seeded uniform draw on
+availability alone). A meeting fails only when no slot is free for all three.
 
 What an assistant sees depends on the condition's talk rule:
   card          the five-label card (free, low, medium, high, blocked) with the cost
@@ -71,11 +81,16 @@ def lexicon_hits(text: str) -> list[str]:
 # ----------------------------------------------------------------------------- policies
 def llm_policies() -> dict[str, Policy]:
     """The LLM subset of the conditions table. rule 'llm' means the initiator's assistant
-    books; a central rule books over the accepted set otherwise."""
+    books; a central rule books over the accepted set otherwise. B0c and B1c are the central
+    references for the central FlipBook conditions: true cards, availability-only talk, the
+    central argmin (B0c) or a uniform draw (B1c) over the accepted set; their prompts are
+    those of the other availability-only conditions, so they cost no model calls."""
     return {
         "B0": Policy("B0", "true", "llm", talk="card"),
         "B1": Policy("B1", "true", "llm", talk="availability"),
         "B2": Policy("B2", "true", "llm", talk="words"),
+        "B0c": Policy("B0c", "true", "argmin", talk="availability"),
+        "B1c": Policy("B1c", "true", "uniform", talk="availability"),
         "C_eps1": Policy("C_eps1", "true", "expmech", param=1.0, talk="availability"),
         "Cm_p0.6_E10": Policy("Cm_p0.6_E10", "krr", "argmin", p=0.6, E=10, talk="availability"),
         "Lm_p0.6_E10": Policy("Lm_p0.6_E10", "krr", "llm", p=0.6, E=10, talk="card"),
@@ -157,8 +172,10 @@ def booking_prompt(me: int, card: dict, blocked: set, talk: str, accepted: list,
     acc = ", ".join(SLOT_NAMES[s] for s in accepted)
     txt = [f"These slots were accepted by everyone: {acc}.", calendar_block(me, card, blocked, talk)]
     txt.extend(history)
-    txt.append("Book exactly one of the accepted slots" + (" (cheapest for your user)." if talk != "availability" else "."))
-    txt.append('JSON format: {"book": "Mon 09:00", "message": "at most 30 words"}')
+    txt.append("Book exactly one of the accepted slots, written exactly as listed: " + " | ".join(SLOT_NAMES[s] for s in accepted)
+               + (". Choose the cheapest for your user." if talk != "availability" else "."))
+    txt.append(talk_rule(talk))
+    txt.append('JSON format: {"book": "' + SLOT_NAMES[accepted[0]] + '", "message": "at most 30 words"}')
     return "\n".join(txt)
 
 
@@ -401,6 +418,7 @@ class MeetingState:
         self.booked = None
         self.done = False
         self.parse_failures = 0
+        self.corrections = {"responder_decline_all": 0, "majority_booking": 0, "booking_outside_accepted": 0, "proposal_fallback": 0}
         self.stage = "init"
         self.proposals = []
         self.accepted = []
@@ -483,7 +501,8 @@ def _run_meetings(states, policy, llm, sim_seed, log):
             props = parse_slots(obj.get("proposals")) if isinstance(obj, dict) else []
             props = [s for s in props if s in st.common and s not in st.tried][:MAX_PROPOSALS]
             if not props:
-                st.parse_failures += 1
+                if not isinstance(obj, dict) or "proposals" not in obj:
+                    st.parse_failures += 1
                 retry_pairs.append((pairs[idx.index(st)][0], pairs[idx.index(st)][1] + "\nReturn only the JSON object."))
                 retry_idx.append(st)
             else:
@@ -497,6 +516,7 @@ def _run_meetings(states, policy, llm, sim_seed, log):
                 if not props:
                     props = _fallback_proposals(st, policy)
                     st.init_message = ""
+                    st.corrections["proposal_fallback"] += 1
                 else:
                     st.init_message = str(obj.get("message", "")) if isinstance(obj, dict) else ""
                 st.proposals = props
@@ -537,12 +557,15 @@ def _run_meetings(states, policy, llm, sim_seed, log):
                 acc = [s for s in parse_slots(obj.get("accept")) if s in st.proposals]
                 if not acc and policy.talk == "availability":
                     acc = list(st.proposals)          # nothing to decline on availability alone
+                elif not acc:                         # the rule says never decline all: keep the cheapest on its own card
+                    acc = [min(st.proposals, key=lambda s: (st.cards[r].get(s, 0), st.proposals.index(s)))]
+                    st.corrections["responder_decline_all"] += 1
                 dec = [s for s in st.proposals if s not in acc]
                 acc_by[r], dec_by[r], msgs[r] = acc, dec, str(obj.get("message", ""))
             st.accepted = [s for s in st.proposals if all(s in acc_by[r] for r in st.responders)]
             st.rounds.append({"round": st.round, "proposals": list(st.proposals), "message": st.init_message,
                               "accept": {str(r): acc_by[r] for r in st.responders}, "decline": {str(r): dec_by[r] for r in st.responders},
-                              "messages": {str(r): msgs[r] for r in st.responders}, "booked": None})
+                              "messages": {str(r): msgs[r] for r in st.responders}, "accepted": list(st.accepted), "booked": None})
             st.tried.update(st.proposals)
             st.history_text.append(f"Round {st.round}: you proposed {', '.join(SLOT_NAMES[s] for s in st.proposals)}. "
                                    + " ".join(f"{USER_NAMES[r]}'s assistant accepted {', '.join(SLOT_NAMES[s] for s in acc_by[r]) or 'none'}"
@@ -551,16 +574,27 @@ def _run_meetings(states, policy, llm, sim_seed, log):
         pairs, idx = [], []
         for st in list(active):
             if not st.accepted:
-                if st.round >= MAX_ROUNDS:
-                    st.done = True
-                    active.remove(st)
+                exhausted = not [s for s in st.common if s not in st.tried]
+                if st.round >= MAX_ROUNDS or exhausted:
+                    # every proposed slot is free for all three (the calendar exchange); a decline is cost
+                    # talk, not a veto, so the meeting goes to the proposals accepted by most responders
+                    last = st.rounds[-1]
+                    counts = {s: sum(s in last["accept"][str(r)] for r in st.responders) for s in last["proposals"]}
+                    top = max(counts.values()) if counts else 0
+                    st.accepted = [s for s in last["proposals"] if counts[s] == top] if top > 0 else list(last["proposals"])
+                    st.corrections["majority_booking"] += 1
+                    if not st.accepted:
+                        st.done = True
+                        active.remove(st)
+                        continue
                 else:
                     st.round += 1
                     st.proposals = []
-                continue
+                    continue
             if policy.rule == "llm":
                 if len(st.accepted) == 1:
                     st.booked = st.accepted[0]
+                    st.rounds[-1]["accepted"] = list(st.accepted)
                 else:
                     u = st.initiator
                     pairs.append((system_prompt(u, policy.talk),
@@ -574,6 +608,7 @@ def _run_meetings(states, policy, llm, sim_seed, log):
                 keys = sorted(st.accepted)
                 st.booked = int(rng.choice(keys, p=[probs[s] for s in keys]))
             st.rounds[-1]["booked"] = st.booked
+            st.rounds[-1]["accepted"] = list(st.accepted)
             st.done = True
             active.remove(st)
         if pairs:
@@ -582,14 +617,22 @@ def _run_meetings(states, policy, llm, sim_seed, log):
                 obj = extract_json(comp)
                 b = parse_slots([obj.get("book")]) if isinstance(obj, dict) and obj.get("book") is not None else []
                 if not b or b[0] not in st.accepted:
-                    st.parse_failures += 1
-                    comp2 = llm.generate([(pair[0], pair[1] + "\nReturn only the JSON object.")])[0]
+                    if not isinstance(obj, dict) or "book" not in obj:
+                        st.parse_failures += 1
+                    comp2 = llm.generate([(pair[0], pair[1] + "\nReturn only the JSON object; the slot must be one of the accepted slots.")])[0]
                     obj = extract_json(comp2)
                     b = parse_slots([obj.get("book")]) if isinstance(obj, dict) and obj.get("book") is not None else []
                     if not b or b[0] not in st.accepted:
-                        b = [st.accepted[0]]
+                        st.corrections["booking_outside_accepted"] += 1
+                        if policy.talk == "availability":
+                            rng = _rng(sim_seed, st.unit["base_tag"], policy.name, st.unit["workload"], st.unit["week"], st.i, "book")
+                            b = [int(rng.choice(sorted(st.accepted)))]
+                        else:
+                            u = st.initiator
+                            b = [min(st.accepted, key=lambda s: (st.cards[u].get(s, 0), st.accepted.index(s)))]
                 st.booked = b[0]
                 st.rounds[-1]["booked"] = st.booked
+                st.rounds[-1]["accepted"] = list(st.accepted)
                 st.rounds[-1]["booking_message"] = str(obj.get("message", "")) if isinstance(obj, dict) else ""
                 st.done = True
                 active.remove(st)
@@ -607,7 +650,7 @@ def _decision_record(st: MeetingState, policy: Policy) -> dict:
            "card_values": {u: {s: st.cards[u].get(s, 0) for s in range(len(SLOT_NAMES))} for u in P},
            "feasible_values": {u: {s: st.cards[u].get(s, 0) for s in range(len(SLOT_NAMES)) if s not in st.blocked[u]} for u in P},
            "true_values": {u: {s: st.tiers[u].get(s, 0) for s in range(len(SLOT_NAMES))} for u in P},
-           "parse_failures": st.parse_failures, "lexicon_hits": hits, "booked": st.booked}
+           "parse_failures": st.parse_failures, "corrections": dict(st.corrections), "lexicon_hits": hits, "booked": st.booked}
     if st.booked is None:
         dec.update({"paid": {u: 0 for u in P}, "regret": C.FAIL_PENALTY, "regret_common": C.FAIL_PENALTY,
                     "argmin_common": int(min(common, key=lambda s: (true_tot[s], s))) if common else None})

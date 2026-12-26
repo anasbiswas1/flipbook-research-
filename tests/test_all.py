@@ -335,3 +335,99 @@ def test_llm_parser_and_fallbacks(tmp_path):
     decs = [d for rec in recs for d in rec["weeks"][0]["decisions"]]
     assert sum(d["parse_failures"] for d in decs) > 0
     assert all(d["booked"] is None or d["booked"] in d["common"] for d in decs)
+
+
+def test_grid03_resume_and_twins(tmp_path):
+    from flipbook import agents_llm as A
+    from flipbook import grid03 as G
+    llm = A.CachedLLM(A.MockBackend(), "mock", tmp_path / "cache")
+    ids = [100, 105]
+    assert [G.focal_of(g) for g in ids] == [0, 0]
+    pols = {k: v for k, v in A.llm_policies().items() if k in ("B0", "Cm_p0.6_E10")}
+    recs = G.run_grid(C.DATA_DIR, ids, llm, tmp_path / "grid", policies=pols, weeks=2, log=lambda *a: None)
+    assert {k: len(v) for k, v in recs.items()} == {"B0": 8, "Cm_p0.6_E10": 8}
+    assert G.manifest(tmp_path / "grid", ids, policies=pols, weeks=2)["complete"]
+    calls = llm.calls
+    recs2 = G.run_grid(C.DATA_DIR, ids, llm, tmp_path / "grid", policies=pols, weeks=2, log=lambda *a: None)
+    assert llm.calls == calls and len(recs2["B0"]) == 8
+    base = [r for r in recs["Cm_p0.6_E10"] if r["gid"] == 100 and r["world"] == 0]
+    twin = [r for r in recs["Cm_p0.6_E10"] if r["gid"] == 100 and r["world"] == 1]
+    # the twin differs from its base only through the focal pair: same proposals under availability-only talk
+    for b, t in zip(sorted(base, key=lambda r: r["week"]), sorted(twin, key=lambda r: r["week"])):
+        assert [d["shortlist"] for d in b["weeks"][0]["decisions"]] == [d["shortlist"] for d in t["weeks"][0]["decisions"]]
+        assert b["cards"] != t["cards"] or b["weeks"][0]["decisions"][0]["true_values"] != t["weeks"][0]["decisions"][0]["true_values"]
+
+
+def test_observers_llm_on_mock_grid(tmp_path):
+    from flipbook import agents_llm as A
+    from flipbook import grid03 as G
+    from flipbook import observers_llm as O
+    llm = A.CachedLLM(A.MockBackend(), "mock", tmp_path / "cache")
+    ids = [100, 101, 102, 103]
+    recs = G.run_grid(C.DATA_DIR, ids, llm, tmp_path / "grid", weeks=3, log=lambda *a: None)
+    asm = O.assemble(recs)
+    assert all(len(v) == 8 for v in asm.values())
+    rec = asm["B0"][(100, 0)]
+    assert len(rec["weeks"]) == 3
+    for wk in rec["weeks"]:
+        for d in wk["decisions"]:
+            if d["booked"] is not None:
+                assert d["booked"] in d["shortlist_obs"] and set(d["shortlist_obs"]) <= set(d["rounds"][-1]["proposals"])
+    # text labels: a stated cost next to a slot name is read back as its tier
+    fake = {"participants": [0, 1, 2], "rounds": [{"message": "Tue 09:00 is a high disruption (cost 100) for me; Mon 11:00 is cost 1.", "messages": {}}]}
+    assert O.disclosed_labels(fake, 0) == {A.SLOT_NAMES.index("Tue 09:00"): 3, A.SLOT_NAMES.index("Mon 11:00"): 1}
+    beta = O.fit_logit_temperature([rec])
+    assert beta >= 0.0
+    fit = {k: [r for r in v if r["gid"] in ids[:2]] for k, v in recs.items()}
+    acc, util, betas = O.evaluate(asm, C.DATA_DIR, fit_records=fit, llm=llm, o4_prefixes=(1,), log=lambda *a: None)
+    tab = O.accuracy_table(acc)
+    assert set(tab["observer"]) == {"O1", "O1m", "O2", "O3", "O4"}
+    assert (tab["accuracy"].between(0, 1)).all()
+    assert set(tab[tab.observer == "O1"]["policy"]) == {"C_eps1", "Cm_p0.6_E10", "B0c", "B1c"}
+    ut = O.utility_table(util, tab)
+    assert len(ut) == 9 and ut["completion"].between(0, 1).all()
+    assert ut.set_index("policy").loc["Cm_p0.6_E10", "reference_no_defence"] == "B0c"
+    assert ut.set_index("policy").loc["D_a0.74_E10", "reference_no_defence"] == "B0"
+    cl = O.claims_llm(tab, ut, util)
+    assert "C1_certificate_llm" in cl and "C3_utility_llm" in cl
+
+
+def test_protocol_guards_with_a_stubborn_backend(tmp_path):
+    """Responders that decline everything and a booker that names a slot outside the
+    accepted set: the guards complete the meeting, count the corrections, and keep the
+    booking inside the accepted set."""
+    import json as _json
+    import re as _re
+    from flipbook import agents_llm as A
+
+    class Stubborn(A.MockBackend):
+        def generate(self, pairs):
+            out = []
+            for system, user in pairs:
+                if "proposes these slots" in user:
+                    props = A.parse_slots(_re.search(r"with you: (.*?)\.\n", user).group(1).split(", "))
+                    out.append(_json.dumps({"accept": [], "decline": [A.SLOT_NAMES[s] for s in props], "message": "none"}))
+                elif user.startswith("These slots were accepted"):
+                    out.append(_json.dumps({"book": "Mon 09:00", "message": "booked"}))
+                else:
+                    out.extend(super().generate([(system, user)]))
+            return out
+
+    llm = A.CachedLLM(Stubborn(), "stubborn", tmp_path / "cache")
+    g = rota.make_group(80, "base", weeks=2)
+    pols = A.llm_policies()
+    for name in ("B0", "D_a0.74_E10", "B1", "Cm_p0.6_E10", "B0c"):
+        units = [{"group": g, "gid": 80, "workload": "natural", "week": w, "base_tag": g["group_id"]} for w in range(2)]
+        recs = A.run_units(units, pols[name], llm, C.SEED_SIM, log=lambda *a: None)
+        for rec in recs:
+            for d in rec["weeks"][0]["decisions"]:
+                if d["common"]:
+                    assert d["booked"] is not None and d["booked"] in d["common"]
+                    assert d["booked"] in d["rounds"][-1]["accepted"]
+                    assert d["parse_failures"] == 0
+                    if pols[name].talk != "availability":
+                        assert d["corrections"]["responder_decline_all"] >= 1
+                    if pols[name].rule == "llm" and pols[name].talk != "availability" and len(d["rounds"][-1]["accepted"]) > 1:
+                        assert d["corrections"]["booking_outside_accepted"] == 1 or d["booked"] == 0
+                else:
+                    assert d["booked"] is None

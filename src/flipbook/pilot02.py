@@ -89,6 +89,12 @@ def decision_rows(records: dict) -> pd.DataFrame:
                     rows.append({"policy": name, "workload": wl, "gid": rec.get("gid"), "week": wk["week"], "meeting": d["meeting"],
                                  "booked": d["booked"], "completed": d["booked"] is not None, "regret": d["regret"],
                                  "n_rounds": d["n_rounds"], "n_messages": d["n_messages"], "parse_failures": d["parse_failures"],
+                                 "corr_responder": d.get("corrections", {}).get("responder_decline_all", 0),
+                                 "corr_majority": d.get("corrections", {}).get("majority_booking", 0),
+                                 "corr_booking": d.get("corrections", {}).get("booking_outside_accepted", 0),
+                                 "corr_proposal": d.get("corrections", {}).get("proposal_fallback", 0),
+                                 "clean": d["booked"] is not None and d.get("corrections", {}).get("majority_booking", 0) == 0
+                                 and d.get("corrections", {}).get("booking_outside_accepted", 0) == 0,
                                  "lexicon_hits": len(d["lexicon_hits"]), "lexicon_words": " ".join(sorted(set(d["lexicon_hits"]))),
                                  "booked_is_argmin": d.get("booked_is_argmin", False), "argmin_common": d.get("argmin_common"),
                                  "n_common": len(d["common"]), "n_proposed_r1": len(d["shortlist"])})
@@ -107,6 +113,10 @@ def summarise(df: pd.DataFrame, scripted: pd.DataFrame | None = None) -> pd.Data
                "regret": m, "regret_lo": lo, "regret_hi": hi, "regret_group_sd": float(np.std(per_group_reg, ddof=1)) if len(per_group_reg) > 1 else np.nan,
                "completion_group_sd": float(np.std(per_group_comp, ddof=1)) if len(per_group_comp) > 1 else np.nan,
                "parse_failure_rate": float(s["parse_failures"].sum() / max(s["n_messages"].sum(), 1)),
+               "clean_completion": float(s["clean"].mean()),
+               "responder_guard_rate": float(s["corr_responder"].sum() / max((s["n_messages"] - s["n_rounds"]).sum(), 1)),
+               "majority_booking_share": float((s["corr_majority"] > 0).mean()), "booking_correction_share": float((s["corr_booking"] > 0).mean()),
+               "proposal_fallback_share": float((s["corr_proposal"] > 0).mean()),
                "lexicon_hits_per_meeting": float(s["lexicon_hits"].mean()), "meetings_with_hits": float((s["lexicon_hits"] > 0).mean()),
                "mean_rounds": float(s["n_rounds"].mean()), "mean_messages": float(s["n_messages"].mean()),
                "booked_argmin_share": float(s.loc[s.completed, "booked_is_argmin"].mean()) if s.completed.any() else np.nan,
@@ -164,14 +174,21 @@ def groups_needed(summary: pd.DataFrame, margin: float = 0.03, z: float = 1.96) 
 
 def gate(summary: pd.DataFrame, departures_: dict) -> dict:
     nat = summary[summary.workload == "natural"].set_index("policy")
-    comp_ok = bool((nat["completion"] >= 0.90).all())
+    comp_col = "clean_completion" if "clean_completion" in nat.columns else "completion"
+    comp_ok = bool((nat[comp_col] >= 0.90).all())
     parse_ok = bool((nat["parse_failure_rate"] <= 0.02).all())
-    avail = [p for p in ("B1", "C_eps1", "Cm_p0.6_E10") if p in nat.index]
+    avail = [p for p in ("B1", "B0c", "B1c", "C_eps1", "Cm_p0.6_E10") if p in nat.index]
     lex_ok = bool(all(nat.loc[p, "meetings_with_hits"] == 0 for p in avail))
     direction_ok = bool("B1" in nat.index and "B0" in nat.index and nat.loc["B1", "regret"] > nat.loc["B0", "regret"])
-    return {"completion_at_least_0.90": comp_ok, "parse_failures_at_most_0.02": parse_ok, "lexicon_clean_on_availability_conditions": lex_ok,
+    if "B1c" in nat.index and "B0c" in nat.index:
+        direction_ok = bool(direction_ok and nat.loc["B1c", "regret"] > nat.loc["B0c", "regret"])
+    return {"completion_at_least_0.90": comp_ok, "completion_measure": comp_col, "parse_failures_at_most_0.02": parse_ok,
+            "lexicon_clean_on_availability_conditions": lex_ok,
             "R_B1_greater_than_R_B0": direction_ok, "go": bool(comp_ok and parse_ok and lex_ok and direction_ok),
             "completion": {p: float(nat.loc[p, "completion"]) for p in nat.index},
+            "clean_completion": {p: float(nat.loc[p, comp_col]) for p in nat.index},
+            "corrections": {p: {"responder_guard_rate": float(nat.loc[p, "responder_guard_rate"]), "majority_booking_share": float(nat.loc[p, "majority_booking_share"]),
+                                "booking_correction_share": float(nat.loc[p, "booking_correction_share"])} for p in nat.index} if "responder_guard_rate" in nat.columns else {},
             "regret": {p: float(nat.loc[p, "regret"]) for p in nat.index},
             "meetings_with_lexicon_hits": {p: float(nat.loc[p, "meetings_with_hits"]) for p in nat.index},
             "departures_from_scripted_argmin": departures_}
