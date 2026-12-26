@@ -432,3 +432,21 @@ def test_protocol_guards_with_a_stubborn_backend(tmp_path):
                         assert d["corrections"]["booking_outside_accepted"] == 1 or d["booked"] == 0
                 else:
                     assert d["booked"] is None
+
+
+def test_paper_figures_draw_without_overlaps(tmp_path):
+    """The paper's figures are drawn from the committed reports; every explanatory figure must
+    have no overlapping text labels, and every file must be written as PNG and PDF."""
+    from pathlib import Path
+
+    from flipbook import paper_figures as pf
+
+    reports = Path(__file__).resolve().parents[1] / "reports"
+    if not (reports / "04_llm_observers.json").exists():
+        pytest.skip("committed reports not present")
+    out = pf.make_all(reports, tmp_path)
+    assert all(not v for v in out["overlaps"].values())
+    assert len(out["files"]) == 12
+    for paths in out["files"].values():
+        for p in paths:
+            assert Path(p).exists() and Path(p).stat().st_size > 0
