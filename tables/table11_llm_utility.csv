@@ -1,0 +1,10 @@
+condition,mean regret,95% low,95% high,completion,no-defence reference,no-information reference,half-gap recovered,accuracy at 10 weeks,floor at that accuracy,closed fraction
+"LLM, true card (B0)",1.018181818181818,0.9212121212121211,1.1045454545454547,1.0,"LLM, true card (B0)","Availability only, LLM books (B1)",0.4712121212121212,0.8,0.0009090909090909,0.4809030462347302
+"True card, central argmin (B0c)",0.6151515151515151,0.5151515151515151,0.7151515151515152,1.0,"True card, central argmin (B0c)","Availability only, central draw (B1c)",0.5946969696969698,0.8,0.0033333333333333,0.6603297442799462
+True costs in words (B2),1.1106060606060606,0.9772348484848484,1.2636363636363637,1.0,"LLM, true card (B0)","Availability only, LLM books (B1)",0.3787878787878787,0.8,0.0012121212121212,0.4338076090318589
+"Availability only, LLM books (B1)",1.96060606060606,1.7151136363636366,2.1743181818181814,1.0,"LLM, true card (B0)","Availability only, LLM books (B1)",-0.4712121212121209,0.5,0.0098484848484848,1.1382480718487042e-16
+"Availability only, central draw (B1c)",1.8045454545454545,1.6,2.0151515151515147,1.0,"True card, central argmin (B0c)","Availability only, central draw (B1c)",-0.5946969696969693,0.5,0.0075757575757575,2.4713227529598763e-16
+"FlipBook exp. mechanism, eps = 1",1.559090909090909,1.3817803030303029,1.715151515151515,1.0,"True card, central argmin (B0c)","Availability only, central draw (B1c)",-0.3492424242424241,0.65,0.0042424242424242,0.1363406833866353
+"FlipBook stored card, p = 0.6, E = 10",0.7303030303030302,0.6151515151515151,0.8424242424242424,1.0,"True card, central argmin (B0c)","Availability only, central draw (B1c)",0.4795454545454547,0.8,0.0039393939393939,0.5966004712218109
+"FlipBook stored card, LLM books (Lm)",1.0787878787878786,1.0,1.163674242424242,1.0,"LLM, true card (B0)","Availability only, LLM books (B1)",0.4106060606060606,0.8,0.0009090909090909,0.4499768053193135
+"FlipBook-D, a = 0.74, E = 10",1.0424242424242425,0.940871212121212,1.1333333333333333,1.0,"LLM, true card (B0)","Availability only, LLM books (B1)",0.4469696969696968,0.7,0.0018181818181818,0.4687499999999999

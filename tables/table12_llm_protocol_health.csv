@@ -1,0 +1,10 @@
+condition,grid completion,grid clean completion,grid majority bookings,grid meetings with cost words,pilot responder guard rate,pilot booking corrections,pilot clean completion
+"LLM, true card (B0)",1.0,0.9257575757575758,0.0742424242424242,1.0,0.2275,0.0,0.9515151515151515
+"True card, central argmin (B0c)",1.0,1.0,0.0,0.0045454545454545,0.0,0.0,1.0
+True costs in words (B2),1.0,0.9166666666666666,0.0833333333333333,1.0,0.39090909090909093,0.0,0.9212121212121213
+"Availability only, LLM books (B1)",1.0,1.0,0.0,0.009090909090909,0.0,0.0,1.0
+"Availability only, central draw (B1c)",1.0,0.996969696969697,0.003030303030303,0.003030303030303,0.0,0.0,1.0
+"FlipBook exp. mechanism, eps = 1",1.0,0.996969696969697,0.003030303030303,0.003030303030303,0.0,0.0,1.0
+"FlipBook stored card, p = 0.6, E = 10",1.0,1.0,0.0,0.006060606060606,0.0,0.0,1.0
+"FlipBook stored card, LLM books (Lm)",1.0,0.95,0.05,1.0,0.19543147208121828,0.0,0.9454545454545454
+"FlipBook-D, a = 0.74, E = 10",1.0,0.9181818181818182,0.0818181818181818,1.0,0.2175,0.0,0.9757575757575757

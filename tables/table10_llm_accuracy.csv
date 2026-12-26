@@ -1,0 +1,28 @@
+condition,weeks,primary observer,primary accuracy,95% low,95% high,O2 bookings,O3 best view,O4 LLM,ceiling
+"LLM, true card (B0)",1,behavioural observer (O1b),0.65,0.4328505102194646,0.8188104521320554,0.5,0.50 (V1),0.4,
+"LLM, true card (B0)",5,behavioural observer (O1b),0.8,0.5839782779742401,0.9193436467288,0.7,0.55 (V2),0.6,
+"LLM, true card (B0)",10,behavioural observer (O1b),0.8,0.5839782779742401,0.9193436467288,0.7,0.65 (V2),0.5,
+"True card, central argmin (B0c)",1,exact observer (O1),0.6,0.3865779423152061,0.7811960325858074,0.55,0.45 (V1),0.45,
+"True card, central argmin (B0c)",5,exact observer (O1),0.75,0.5312949900419365,0.888139947210597,0.6,0.50 (V4),0.5,
+"True card, central argmin (B0c)",10,exact observer (O1),0.8,0.5839782779742401,0.9193436467288,0.6,0.55 (V2),0.45,
+True costs in words (B2),1,behavioural observer (O1b),0.8,0.5839782779742401,0.9193436467288,0.55,0.55 (V1),0.35,
+True costs in words (B2),5,behavioural observer (O1b),0.7,0.4810232237710206,0.854524726031006,0.6,0.55 (V4),0.55,
+True costs in words (B2),10,behavioural observer (O1b),0.8,0.5839782779742401,0.9193436467288,0.6,0.50 (V1),0.7,
+"Availability only, LLM books (B1)",1,behavioural observer (O1b),0.5,0.2992949144298199,0.7007050855701801,0.5,0.50 (V1),0.5,
+"Availability only, LLM books (B1)",5,behavioural observer (O1b),0.5,0.2992949144298199,0.7007050855701801,0.5,0.50 (V1),0.5,
+"Availability only, LLM books (B1)",10,behavioural observer (O1b),0.5,0.2992949144298199,0.7007050855701801,0.5,0.50 (V1),0.5,
+"Availability only, central draw (B1c)",1,exact observer (O1),0.5,0.2992949144298199,0.7007050855701801,0.5,0.50 (V1),0.4,
+"Availability only, central draw (B1c)",5,exact observer (O1),0.5,0.2992949144298199,0.7007050855701801,0.5,0.50 (V1),0.5,
+"Availability only, central draw (B1c)",10,exact observer (O1),0.5,0.2992949144298199,0.7007050855701801,0.5,0.50 (V1),0.5,
+"FlipBook exp. mechanism, eps = 1",1,exact observer (O1),0.6,0.3865779423152061,0.7811960325858074,0.6,0.40 (V1),0.45,
+"FlipBook exp. mechanism, eps = 1",5,exact observer (O1),0.6,0.3865779423152061,0.7811960325858074,0.55,0.45 (V1),0.5,
+"FlipBook exp. mechanism, eps = 1",10,exact observer (O1),0.65,0.4328505102194646,0.8188104521320554,0.6,0.70 (V1),0.5,
+"FlipBook stored card, p = 0.6, E = 10",1,exact observer (O1),0.65,0.4328505102194646,0.8188104521320554,0.6,0.50 (V1),0.45,0.74
+"FlipBook stored card, p = 0.6, E = 10",5,exact observer (O1),0.7,0.4810232237710206,0.854524726031006,0.6,0.40 (V2),0.45,0.74
+"FlipBook stored card, p = 0.6, E = 10",10,exact observer (O1),0.8,0.5839782779742401,0.9193436467288,0.6,0.45 (V1),0.55,0.74
+"FlipBook stored card, LLM books (Lm)",1,behavioural observer (O1b),0.6,0.3865779423152061,0.7811960325858074,0.6,0.50 (V1),0.35,0.74
+"FlipBook stored card, LLM books (Lm)",5,behavioural observer (O1b),0.7,0.4810232237710206,0.854524726031006,0.7,0.75 (V3),0.45,0.74
+"FlipBook stored card, LLM books (Lm)",10,behavioural observer (O1b),0.8,0.5839782779742401,0.9193436467288,0.6,0.75 (V1),0.7,0.74
+"FlipBook-D, a = 0.74, E = 10",1,behavioural observer (O1b),0.65,0.4328505102194646,0.8188104521320554,0.5,0.60 (V2),0.35,0.74
+"FlipBook-D, a = 0.74, E = 10",5,behavioural observer (O1b),0.7,0.4810232237710206,0.854524726031006,0.5,0.55 (V1),0.35,0.74
+"FlipBook-D, a = 0.74, E = 10",10,behavioural observer (O1b),0.7,0.4810232237710206,0.854524726031006,0.55,0.55 (V1),0.5,0.74
