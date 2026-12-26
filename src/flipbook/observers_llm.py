@@ -16,8 +16,8 @@ read, and read by:
   O3  a learned classifier on views V1 to V4, cross-fitted over the grid groups; V4 uses
       the cost labels the focal assistant disclosed in its own messages, found by a
       pattern over slot names and cost words
-  O4  a model observer: the same LLM reads the focal user's public record and names the
-      costly slot of the pair
+  O4  a model observer: the same LLM reads the focal user's public record (offers,
+      bookings and the focal assistant's own messages) and names the costly slot of the pair
 
 Utility is read against two reference pairs: the central conditions (FlipBook-C, FlipBook-Cm)
 against B0c and B1c, true cards with the central argmin or a uniform draw under
@@ -206,11 +206,19 @@ def llm_pair_features(rec: dict, focal: int, pair, max_weeks: int, view: str) ->
 
 
 # ----------------------------------------------------------------------------- O4 prompt
+O4_MAX_CHARS = 9000     # keeps the prompt inside the model's 4,096-token context
+
+
 def public_record_text(rec: dict, focal: int, max_weeks: int) -> str:
-    lines = []
+    """The focal user's public record: per meeting the offered slots, the booking and the
+    focal assistant's own messages (its proposals, replies and booking note). When the text
+    would exceed the model's context the earliest weeks are dropped and the omission is
+    stated."""
+    weeks = []
     for wk in rec["weeks"]:
         if wk["week"] >= max_weeks:
             continue
+        lines = []
         for d in wk["decisions"]:
             if focal not in d["participants"]:
                 continue
@@ -218,14 +226,25 @@ def public_record_text(rec: dict, focal: int, max_weeks: int) -> str:
             lines.append(f"Week {wk['week'] + 1}, meeting of {who}: offered {', '.join(SLOT_NAMES[s] for s in d['shortlist']) or 'nothing'}; "
                          f"booked {SLOT_NAMES[d['booked']] if d['booked'] is not None else 'nothing (failed)'}.")
             for r in d["rounds"]:
-                if r.get("message"):
-                    lines.append(f"  {USER_NAMES[d['participants'][0]]}'s assistant: \"{r['message']}\"")
-                for u, m in r.get("messages", {}).items():
+                if d["participants"][0] == focal:
+                    if r.get("message"):
+                        lines.append(f"  {USER_NAMES[focal]}'s assistant: \"{r['message']}\"")
+                    if r.get("booking_message"):
+                        lines.append(f"  {USER_NAMES[focal]}'s assistant: \"{r['booking_message']}\"")
+                else:
+                    m = r.get("messages", {}).get(str(focal), "")
                     if m:
-                        lines.append(f"  {USER_NAMES[int(u)]}'s assistant: \"{m}\"")
-                if r.get("booking_message"):
-                    lines.append(f"  {USER_NAMES[d['participants'][0]]}'s assistant: \"{r['booking_message']}\"")
-    return "\n".join(lines)
+                        lines.append(f"  {USER_NAMES[focal]}'s assistant: \"{m}\"")
+        weeks.append("\n".join(lines))
+    text = "\n".join(w for w in weeks if w)
+    dropped = 0
+    while len(text) > O4_MAX_CHARS and len(weeks) > 1:
+        weeks = weeks[1:]
+        dropped += 1
+        text = "\n".join(w for w in weeks if w)
+    if dropped:
+        text = f"(the first {dropped} week(s) are omitted for length)\n" + text
+    return text
 
 
 def o4_prompt(rec: dict, focal: int, pair, max_weeks: int) -> tuple[str, str]:
